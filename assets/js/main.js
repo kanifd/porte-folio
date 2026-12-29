@@ -46,9 +46,17 @@ function fallbackToStatic() {
   window.__knifdReady = true;
 }
 
+/* Le filet de sécurité a pu basculer la page en mode statique avant l'arrivée des scripts
+   (réseau lent > 3,2 s). Dès que les modules sont là, on réactive le mode JS : les
+   interactions (formulaire, menu, retour en haut) restent disponibles sur connexion lente. */
 if (window.__knifdAborted) {
-  /* Le filet de sécurité a déjà basculé la page en mode statique. */
-} else if (!gsap || !ScrollTrigger || !ScrollToPlugin) {
+  window.__knifdAborted = false;
+  html.classList.add('js');
+  const wipeSafety = document.getElementById('signal-wipe');
+  if (wipeSafety) wipeSafety.style.display = '';
+}
+
+if (!gsap || !ScrollTrigger || !ScrollToPlugin) {
   fallbackToStatic();
 } else {
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, ...(SplitText ? [SplitText] : []));
