@@ -1,1 +1,280 @@
-# porte-folio
+# KNI·FD — Portfolio immersif (v3 multi-pages)
+
+> **L'intelligence en mouvement.**
+> Portfolio **multi-pages** premium pour KNI·FD — Future Digital : web entrepreneur, designer et motion designer. Formations (Academy), services IA / web / design / motion, réalisations de démonstration.
+> Direction artistique **« La Puce libérée »** issue de la charte KNI·FD (Nuit Profonde dominante, Nuage en respiration, Étincelle pour l'action, Signal pour la donnée), typographie Space Grotesk / Inter, animations GSAP + ScrollTrigger + Lenis, scènes 3D Three.js locales sur chaque page.
+
+---
+
+## 1. Démarrage rapide
+
+Le site est **100 % statique** (HTML / CSS / JS + modules ES locaux, aucune dépendance CDN, aucun build).
+
+### Windows — double-clic
+
+Lancer **`start.cmd`** : un serveur Python local démarre sur `http://127.0.0.1:4390/` et le navigateur s'ouvre automatiquement. Laisser la fenêtre ouverte, `Ctrl+C` pour arrêter.
+
+### En ligne de commande
+
+```powershell
+cd C:\Users\Kni_FD\Desktop\knifd-portfolio
+python -m http.server 4390 --bind 127.0.0.1
+# puis ouvrir http://127.0.0.1:4390/index.html
+```
+
+Autres équivalents : `npx serve .`, `php -S 127.0.0.1:4390`, Live Server (VS Code)…
+
+> **Pourquoi un serveur local ?** Les scripts sont des modules ES (`<script type="module">`) et les polices sont chargées en `@font-face` : ouverts en `file://`, les navigateurs bloquent ces requêtes (CORS). Les pages restent néanmoins **lisibles en mode statique** grâce au repli `html.file-fallback` (voir § 8).
+
+---
+
+## 2. Arborescence
+
+```
+knifd-portfolio/
+├── index.html                  # Accueil (hero 3D, portes d'entrée, focus Academy/Services, CTA, footer)
+├── apropos.html                # À propos (photo, rôles, manifeste scrub, cartes En ce moment / Ma méthode)
+├── services.html               # Services : 8 offres (3 IA & productivité + 5 web, design & motion)
+├── academy.html                # Academy : catalogue de 9 formations
+├── competences.html            # Compétences : rail horizontal épinglé (5 cartes) sur desktop
+├── realisations.html           # Réalisations : 4 cas d'usage « projets de démonstration »
+├── collaborer.html             # Collaborer : méthode en 4 temps (pin + scrub desktop)
+├── citations.html              # Citations : 4 principes (onglets ARIA + autoplay doux)
+├── contact.html                # Contact : coordonnées + formulaire 10 besoins, préremplissage par URL
+├── start.cmd                   # Lanceur local Windows (Python http.server + ouverture navigateur)
+├── README.md
+└── assets/
+    ├── favicon.svg             # Favicon « puce K » (data-URI de secours dans le <head>)
+    ├── css/
+    │   └── style.css           # Feuille complète : tokens, composants, pages, responsive, fallbacks, reduced-motion
+    ├── js/
+    │   ├── main.js             # GSAP / ScrollTrigger / Lenis : intro, menu, transitions de page, reveals, pins, 3D, formulaire, onglets…
+    │   ├── hero-scene.js       # Scène Three.js du hero d'accueil (« La Puce libérée » 3D) + API setScroll/dispose
+    │   └── page-scene.js       # Scènes Three.js des mastheads internes (1 scène par page via data-scene)
+    ├── images/
+    │   ├── about/              # portrait-knifd.jpg (720×900) + portrait-knifd-square.jpg (640×640, réserve)
+    │   ├── academy/            # 9 photographies (960×600, un visuel par formation)
+    │   ├── services/           # 8 photographies (960×600, un visuel par service)
+    │   └── home/               # 2 photographies pour les cartes focus de l'accueil
+    ├── fonts/                  # Inter & Space Grotesk variables (woff2, auto-hébergées)
+    └── vendor/                 # Bibliothèques copiées localement (aucun CDN)
+        ├── gsap.min.js         # GSAP 3.13.0
+        ├── ScrollTrigger.min.js
+        ├── ScrollToPlugin.min.js
+        ├── SplitText.min.js
+        ├── lenis.min.js        # Lenis 1.3.11
+        ├── three.module.min.js # Three.js r170
+        └── RoomEnvironment.js
+```
+
+Les 9 pages sont **autonomes** : chacune embarque le même header (nav desktop + menu mobile), le footer, les overlays (intro sur l'accueil, rideau `.signal-wipe`, curseur `.cursor-signal`, rail `#scroll-rail`) et son propre contenu. Le CSS et le JS sont partagés.
+
+---
+
+## 3. Direction artistique (charte KNI·FD « La Puce libérée »)
+
+La règle chromatique **60 / 25 / 10 / 5** structure le parcours :
+
+| Rôle | Valeur | Poids | Usage |
+|---|---|---|---|
+| **Nuit Profonde** | `#0B1833` | ~60 % | Fonds dominants (hero, mastheads des pages internes, Services, Réalisations, Collaborer, Contact, footer, intro, rideau, nav). Variantes de relief : `#10203F` (`--night-soft`), `#162A50` (`--night-raised`) |
+| **Nuage** | `#F2F4F8` | ~25 % | Respirations claires : À propos, Academy, Compétences, Citations, formulaire de contact, corps des cartes, texte sur Nuit |
+| **Étincelle** | `#FF7A1A` | ~10 % | Action et signal : CTA, point du wordmark, faisceau du logo, accents de titre, liens sur fond sombre. Sur Nuage, l'orange texte passe par `--etincelle-deep: #A9440B` pour rester lisible |
+| **Signal** | `#3DD6C6` | ~5 % | Donnée et connexion : pins du logo, nœud, tracés de constellation, badges, marqueurs, curseur signal. Sur Nuage, `--signal-deep: #0B6F6A` |
+
+- **Typographie** : **Space Grotesk Bold (700)** pour les titres, wordmark et grands nombres ; **Inter Regular (400)** pour les textes, 16 px minimum. Variables auto-hébergées dans `assets/fonts/`.
+- **Marque** : la puce ouverte du logo est vectorisée (sprite `#kni-mark`, classes `.mark__*`) et reprise en favicon. Pins et nœud en Signal, signal diagonal et tête en Étincelle, K en Nuage/Nuit selon le fond. Espace protégé respecté (≥ ¼ du symbole, 24 px minimum à l'écran) ; le tracé du logo (pins, circuit, tête) n'est jamais déformé, incliné, ombré ni recoloré.
+- **Motif « Constellation »** : tracés fins et nœuds Signal / Étincelle / Nuage en fond de plusieurs sections, animés au scroll (tracé puis apparition des nœuds).
+- **Aucune phrase soulignée** : tous les liens et boutons sont signalés par la couleur, une flèche, un point ou un fond, jamais par un `text-decoration: underline` ni une bordure inférieure (retirés de la v2).
+- **Aucune numérotation d'onglet** : les liens de navigation (desktop et menu mobile), le rail, le rideau de transition et les cartes ne portent plus de numéro de section. Ne restent que les compteurs fonctionnels (étapes de la méthode Collaborer, compteur de citation, HUD Compétences masqué en CSS).
+- **Formes** : cartes `26–34px`, panneaux `42px`, nav `20px`, boutons et tags `9999px`, filets hairline. **Aucune ombre portée, aucun dégradé décoratif** (seul le voile radial `.hero__edge` du hero d'accueil sert de fondu de scène).
+- **Visuels** : les 17 cartes Academy / Services et les 2 cartes focus de l'accueil utilisent des **photographies réelles localisées** dans `assets/images/` (960 × 600 JPEG, poids 39–138 Ko, aucun CDN au chargement, licence Unsplash — voir § 11) ; la photo d'À propos est le portrait fourni par le client, recadré en 720 × 900 et 640 × 640. Les mockups des réalisations, schémas de compétences, diagrammes et icônes restent en CSS / SVG inline. Les scènes 3D sont calculées en **WebGL local avec Three.js**.
+- **Signatures animées par page** : dans le masthead de chaque page interne, derrière le titre et devant la scène 3D, une **couche d'effets DOM/SVG propre à la page** (`.page-fx--<page>`, purement décorative, `aria-hidden`) complète l'objet 3D dédié. Chaque onglet a sa grammaire de mouvement : orbites et ondes (À propos), matrice modulaire balayée (Services), strates de savoir (Academy), radar et blip (Compétences), calques flottants et timeline (Réalisations), chaîne parcourue par un signal (Collaborer), guillemets et onde vocale (Citations), ondes radio et télégraphe (Contact). L'accueil ajoute un **HUD orbital** SVG autour du logo 3D. Toutes ces animations sont coupées en mouvement réduit et masquées sous 900 px (HUD sous 960 px).
+
+---
+
+## 4. Pages, sections & animations
+
+Chaque page interne s'ouvre sur un **masthead Nuit** (sur-titre, titre en lignes masquées, lede, méta-chips, indice de scroll, grand mot fantôme, scène 3D dédiée) puis déroule son contenu clair ou nuit et se termine par le **bandeau CTA** (sauf Accueil, Citations et Contact) et le **footer** commun.
+
+| Page | Contenu clé | Animations / interactions |
+|---|---|---|
+| **Accueil** `index.html` | Hero plein viewport, bandeau nouveauté, titre bas-gauche, méta « Basé à Yaoundé », annotation « La Puce libérée », CTA, **8 portes d'entrée** (À propos, Services, Academy, Compétences, Réalisations, Collaborer, Citations, Contact), **2 cartes focus** (Academy / Services, photos locales), bandeau CTA, footer | **Intro** premier chargement (tracé du logo, compteur 00→100 %, sortie par rideau, bouton Passer / Échap) ; **scène Three.js du logo 3D** (plaque et cadre ouverts, K en capsules, pins et nœud Signal, faisceau et tête Étincelle, anneaux orbitaux, constellation 3D, particules, `RoomEnvironment`) + **HUD orbital** (anneaux pointillés, pings, blips), **parallaxe souris + réaction au scroll** (pin + scrub desktop), entrée chorégraphiée ; fallback SVG si WebGL indisponible |
+| **À propos** `apropos.html` | Masthead « Web entrepreneur, designer et motion designer » avec le nom **Kani Fosso Durandal**, **portrait photo** (`portrait-knifd.jpg`) + légende « Kani Fosso Durandal · Fondateur de KNI·FD » / « Yaoundé, Cameroun », présentation du projet (« Je m'appelle Kani Fosso Durandal… »), **3 cartes rôles** (Web entrepreneur, Designer, Motion designer), manifeste « scrub » mot à mot, cartes « En ce moment » (Nuit) et « Ma méthode » (Nuage) | Scène 3D `apropos` (atome / réseau, 4 satellites, anneau orbital) + couche FX **orbites & ondes d'identité** (anneaux pointillés, pings), parallaxe souris du titre, révélations SplitText, scrub des mots au défilement, **tilt 3D** des cartes, constellation |
+| **Services** `services.html` | **8 offres** en 2 groupes : *Rendre du temps aux équipes* (Formation à l'IA, Automatisation des tâches répétitives, Diagnostic de productivité) et *Faire rayonner votre marque* (Création de sites vitrines, Création de visuels publicitaires, Vidéos motion design publicitaires, Filtres Snapchat pour couvrir les événements, Boutique design et motion sur le site web). Chaque carte : photographie dédiée, catégorie, format, bénéfice, « ce qui est inclus », CTA vers Contact avec `?need=…` | Scène 3D `services` (cubes orbitaux, halo et mini-cubes) + couche FX **matrice modulaire balayée** (cellules Signal/Étincelle, ligne de scan) et coins de cadrage, constellations, reveals, tilt 3D, parallaxe des visuels `[data-plx]` |
+| **Academy** `academy.html` | **Catalogue de 9 formations** (voir § 5) : photographie dédiée, catégorie, format, description, « ce que vous saurez faire », CTA « Demander le programme » (`contact.html?need=academy&formation=<slug>`), note « Une question sur le bon parcours ? » | Scène 3D `academy` (strates empilées, orbite et satellites) + couche FX **strates de savoir qui se chargent** (barres Signal/Étincelle), reveals en cascade, tilt 3D, parallaxe des visuels, constellation |
+| **Compétences** `competences.html` | 5 cartes : Intelligence artificielle, Automatisation, Web & design, Bureautique, Savoir-être (outils et qualités) | Scène 3D `competences` (noyau & orbites) + couche FX **radar & balayage** (secteur rotatif, anneaux, blips), **rail horizontal épinglé + scrub** sur desktop (translation de la piste, compteur et jauge HUD masqués visuellement), cartes empilées sur mobile, schémas animés |
+| **Réalisations** `realisations.html` | 4 cas d'usage **« Projet de démonstration »** : relances de devis, atelier IA, reporting hebdomadaire, diagnostic de productivité | Scène 3D `realisations` (calques / cartes) + couche FX **calques flottants & timeline** (fenêtres en chargement, barre de progression Étincelle), cartes **sticky empilées** avec réduction progressive, mockups UI clairs animés (CSS/SVG), reveals, tilt — **sans bandeau marquee** sur cette page |
+| **Collaborer** `collaborer.html` | Méthode en **4 temps** : Écouter, Cadrer, Construire, Transmettre (diagramme 4 nœuds, livrable, CTA) | Scène 3D `collaborer` (chaîne de nœuds, lentille) + couche FX **chaîne de nœuds parcourue par un signal** (trace, halos), **pin + scrub** desktop (changement de slide, grand numéro, progression, tracé du diagramme), clic sur une étape pour s'y rendre, accordéon empilé sur mobile |
+| **Citations** `citations.html` | 4 principes : Rendre du temps, Commencer petit, L'humain décide, Kick Normal. | Scène 3D `citations` (guillemets & sphère, comètes le long de la courbe) + couche FX **guillemets & onde vocale** (barres animées, cercles pointillés), **onglets ARIA** (`role="tablist"`, flèches / Home / Fin), lecture automatique en vue (pause au survol / focus, coupée en mouvement réduit), carte Nuit, tilt 3D |
+| **Contact** `contact.html` | Coordonnées réelles : e-mail `knifuturedigital@gmail.com` copiable, **2 numéros** `+237 6 88 50 74 28` / `+237 6 72 09 66 40` avec liens **WhatsApp** (`wa.me`), « Yaoundé, Cameroun », **6 réseaux avec leur logo** (Threads, X, Facebook, YouTube, Instagram, GitHub) + formulaire en carte Nuage : nom, e-mail, entreprise, **10 besoins** (Formation à l'IA, Academy, Automatisation, Diagnostic, Site vitrine, Visuels publicitaires, Motion design, Filtre Snapchat, Boutique design & motion, Autre), message | Scène 3D `contact` (anneau & sphère, ondes qui pulsent) + couche FX **ondes radio & télégraphe** (anneaux concentriques, points/barres façon morse), validation accessible en français (erreurs reliées, focus première erreur), envoi par `mailto:`, copie de l'e-mail, **préremplissage par URL** et scroll doux vers le formulaire (voir § 6) |
+| **Footer** (commun) | Grand wordmark KNI·FD animé, navigation complète, devise, contact (`knifuturedigital@gmail.com`), **6 réseaux sociaux avec leur logo**, mentions, bouton « Haut de page » | Constellation, reveals, retour en haut lissé |
+
+**Navigation** : pill flottante centrée (logo + 8 liens : Accueil, À propos, Services, Academy, Compétences, Réalisations, Collaborer, Citations + CTA Contact orange). La page active est marquée par un point orange (rendu côté HTML). Menu plein écran ≤ 960 px avec piège de focus, fermeture par Échap, retour du focus sur le bouton, coordonnées directes en pied de menu (e-mail + premier téléphone).
+
+**Transitions & repères (v3)** :
+- **Transition immersive entre pages** : au clic sur un lien interne `.html`, un **rideau Nuit Profonde** monte du bas (logo, kicker, libellé de la page cible — `data-page-label` ou table `PAGE_LABELS`, décor de lignes Signal/Étincelle), puis la navigation part. La page d'arrivée pose `html.page-enter` (flag `sessionStorage` `knifd-page-enter`) pour afficher le rideau dès le premier rendu (aucun flash), puis le rideau se lève vers le haut pendant que le titre du masthead se révèle ligne par ligne. Retour arrière / `pageshow` bfcache : état réinitialisé. Désactivé en mouvement réduit, en `file://`, pour les liens externes, `mailto:`, `tel:`, `download`, nouvel onglet et modificateurs de clic.
+- **Intro** : uniquement sur `index.html`, au premier chargement direct sans hash. Un hash initial (`index.html#main`, `#contact`…) ou un retour `page-enter` la saute. `prefers-reduced-motion` la désactive.
+- **Rail de progression** (`#scroll-rail`, desktop) : libellé de la page (statique) + jauge Signal remplie au prorata du défilement.
+- **Curseur signal** (pointeur fin, hors mouvement réduit) : anneau fin qui suit le pointeur et s'agrandit sur les éléments interactifs, sans masquer le curseur natif.
+- **Tilt 3D** des cartes `[data-tilt]` et **boutons magnétiques** `[data-magnetic]` : pointeur fin uniquement.
+- **Parallaxe d'images** : `[data-plx]` dans un cadre `[data-plx-scope]` (visuels Academy, Services).
+- **Scènes de page** : `#page-canvas[data-scene]` initialise `initPageScene()` (scène propre à la page, rendu figé en mouvement réduit, fallback SVG du logo en `no-webgl`).
+
+**Défilement** : Lenis 1.3.11 synchronisé avec ScrollTrigger (désactivé en mouvement réduit ; sur tactile, scroll natif conservé via `syncTouch: false`), ancres internes fluides avec mise à jour du hash, skip-link `#main` → focus sur `<main>` et retour en haut.
+
+---
+
+## 5. Contenu Academy & Services
+
+### Formations Academy (9)
+
+| # | Formation | Slug (`?formation=`) | Visuel |
+|---|---|---|---|
+| 1 | Créer un site web professionnel avec l'IA | `site-web-ia` | `assets/images/academy/site-web-ia.jpg` |
+| 2 | Créer son assistant virtuel | `assistant-virtuel` | `assets/images/academy/assistant-virtuel.jpg` |
+| 3 | Design graphique professionnel avec l'IA | `design-graphique-ia` | `assets/images/academy/design-graphique-ia.jpg` |
+| 4 | Créer et lancer son SaaS avec l'IA | `saas-ia` | `assets/images/academy/saas-ia.jpg` |
+| 5 | Prompt engineering | `prompt-engineering` | `assets/images/academy/prompt-engineering.jpg` |
+| 6 | Créer et monétiser des vidéos IA | `videos-ia` | `assets/images/academy/videos-ia.jpg` |
+| 7 | Montage vidéo sur Adobe After Effects, Adobe Premiere Pro et Vibe Motion Design | `montage-video` | `assets/images/academy/montage-video.jpg` |
+| 8 | Création de filtres Snapchat | `filtres-snapchat` | `assets/images/academy/filtres-snapchat.jpg` |
+| 9 | Créer et vendre des produits digitaux | `produits-digitaux` | `assets/images/academy/produits-digitaux.jpg` |
+
+Aucun prix, aucune date et aucune durée chiffrée ne sont inventés : les cartes indiquent un format pédagogique et un livrable, le CTA ouvre le formulaire de contact avec le besoin « Academy » et la formation préremplis.
+
+### Services (8)
+
+| Groupe | Offre | Visuel | Paramètre contact |
+|---|---|---|---|
+| IA & productivité | Formation à l'IA | `assets/images/services/formation-ia.jpg` | `?need=formation` |
+| IA & productivité | Automatisation des tâches répétitives | `assets/images/services/automatisation.jpg` | `?need=automatisation` |
+| IA & productivité | Diagnostic de productivité | `assets/images/services/diagnostic-productivite.jpg` | `?need=diagnostic` |
+| Web, design & motion | Création de sites vitrines | `assets/images/services/site-vitrine.jpg` | `?need=site-vitrine` |
+| Web, design & motion | Création de visuels publicitaires | `assets/images/services/visuels-publicitaires.jpg` | `?need=visuels` |
+| Web, design & motion | Vidéos motion design publicitaires | `assets/images/services/motion-design-publicitaire.jpg` | `?need=motion` |
+| Web, design & motion | Filtres Snapchat pour couvrir les événements | `assets/images/services/filtres-snapchat-evenements.jpg` | `?need=snapchat` |
+| Web, design & motion | Boutique design et motion sur le site web | `assets/images/services/boutique-design-motion.jpg` | `?need=boutique` |
+
+---
+
+## 6. Modifier le contenu
+
+- **Textes, cartes, formations, offres** : dans les fichiers HTML de chaque page (repères `<!-- ═════ ... ═════ -->`). Les cartes Academy et Services sont répétées dans le HTML (pas de rendu JS), ce qui garantit le fonctionnement sans JavaScript.
+- **Couleurs, rayons, espacements, typo** : variables CSS en tête de `assets/css/style.css` (`:root` — `--night`, `--cloud`, `--etincelle`, `--signal`, variantes `-deep`, `--ink-*`).
+- **Comportements** : `assets/js/main.js` est organisé en fonctions commentées (`setupIntro`, `initPageTransition`, `initContactForm`, `initScrollRail`, `initCursorSignal`, `initTilt`, `initConstellationReveals`, `setupHeroScroll`, `setupMastheadScroll`, `setupSkillsScroll`, `setupCasesScroll`, `setupCollabScroll`, `initQuotes`, `initImageParallax`, `initLineReveals`…).
+- **Scènes 3D** : `assets/js/hero-scene.js` pour l'accueil (`{ setScroll, setScrollImmediate, running, dispose }`) et `assets/js/page-scene.js` pour les pages internes (`initPageScene(canvas, { scene, reducedMotion })`, scènes `apropos`, `services`, `academy`, `competences`, `realisations`, `collaborer`, `citations`, `contact`). La scène voulue est choisie par `data-scene` sur `#page-canvas`.
+- **Ajouter une formation / un service** : dupliquer un `<article class="course-card">` / `<article class="offer-card">`, pointer l'image vers `assets/images/academy/…` ou `assets/images/services/…`, et utiliser le paramètre `?need=academy&formation=<slug>` (formations) ou `?need=<clé>` (services). Les slugs de formation sont listés dans `FORMATIONS` (`initContactForm`) et les clés de besoin dans `NEED_MAP`.
+- **Nouveaux besoins / libellés** : les puces du formulaire (`input[name="need"]`) doivent correspondre aux `value` de `NEED_MAP` ; les clés `NEED_MAP` : `formation`, `academy`, `automatisation`, `diagnostic`, `site-vitrine`, `visuels`, `motion`, `snapchat`, `boutique`, `autre`.
+- **Libellés de transition** : `data-page-label="…"` sur les liens (nav, cartes, CTA, footer) ; table de secours `PAGE_LABELS` dans `assets/js/main.js`.
+- **Constellations** : chaque `<svg data-constellation>` est animé automatiquement (`.constellation__line` avec `pathLength="1"`, puis `.constellation__node`).
+- **Image d'À propos** : remplacer `assets/images/about/portrait-knifd.jpg` (720×900) et `portrait-knifd-square.jpg` (640×640) en conservant les noms.
+
+---
+
+## 7. Placeholders à valider avant mise en ligne
+
+Le contenu éditorial provient de `ENTREPRISE\projet personnel.txt` et de la charte fournie. Les éléments suivants sont des **valeurs de travail à remplacer ou confirmer** :
+
+| Élément | Valeur actuelle (placeholder) | Où |
+|---|---|---|
+| Délai de réponse | « Réponse sous 24 h ouvrées » / « sous 24 h ouvrées » | Masthead Contact, sous le formulaire |
+| Année | « © 2026 » (footer) et « Portfolio · 2026 » | Footer, intro |
+| Réalisations | 4 « Projets de démonstration » (aucun client réel, aucun chiffre d'affaires) | Page Réalisations |
+| Citations | 4 principes de travail signés « KNI·FD » (pas des témoignages clients attribués) | Page Citations |
+| Formations | Catalogue sans prix, dates ni durées chiffrées | Page Academy |
+| URL canonique / `og:url` / `og:image` / `twitter:card` | Non renseignés (domaine inconnu) | À ajouter dans le `<head>` de chaque page |
+
+**Coordonnées et réseaux (renseignés)** :
+
+| Canal | Valeur | Où |
+|---|---|---|
+| E-mail | `knifuturedigital@gmail.com` | Section Contact (`mailto:` + bouton copier), CTA bands, footer, formulaire (`mailto:`), JSON-LD |
+| Fondateur / nom public | Kani Fosso Durandal | Page À propos (titre, meta, masthead, légende du portrait, intro), JSON-LD (`founder`) |
+| Téléphone / WhatsApp | `+237 6 88 50 74 28` (`tel:+237688507428`, `https://wa.me/237688507428`) et `+237 6 72 09 66 40` (`tel:+237672096640`, `https://wa.me/237672096640`) | Section Contact (2 lignes + liens WhatsApp), menu mobile (1er numéro), JSON-LD (`contactPoint`) |
+| Adresse | « Yaoundé, Cameroun » + « Missions à distance, partout dans le monde » | Hero (« Basé à Yaoundé »), mastheads, About, section Contact, footer, JSON-LD |
+| Réseaux | Threads, X, Facebook, YouTube, Instagram, GitHub (`https://github.com/kanifd`) (liens complets dans `SOCIALS`, symboles `#i-threads`, `#i-x`, `#i-facebook`, `#i-youtube`, `#i-instagram`, `#i-github`) | Section Contact (6 liens avec logo), footer (`.footer__socials` avec logo), JSON-LD (`sameAs`) |
+
+Les liens externes s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`) avec un complément masqué « (nouvel onglet) » pour les lecteurs d'écran.
+
+**Formulaire de contact** : il n'y a **pas de backend**. À la soumission valide, un lien `mailto:` est ouvert avec objet et corps pré-remplis (nom, e-mail, entreprise, besoin, message). Pour un envoi serveur (Formspree, Netlify Forms, API maison…), remplacer la construction `mailto:` dans `initContactForm()` (`assets/js/main.js`).
+
+**Préremplissage par URL** : `contact.html?need=academy&formation=saas-ia` coche la puce « Academy », pré-remplit le message avec le titre de la formation et fait défiler la page jusqu'au formulaire (avec pulsation visuelle). `contact.html?need=site-vitrine` présélectionne le besoin correspondant.
+
+---
+
+## 8. États dégradés & accessibilité
+
+| Situation | Comportement |
+|---|---|
+| `prefers-reduced-motion: reduce` | Intro et transitions de page désactivées (navigation instantanée), Lenis, tilt, pin/scrub et parallaxes coupés ; scènes 3D figées sur un rendu fixe ; Compétences en liste verticale ; Collaborer interactif par clics d'étapes ; Citations par onglets sans autoplay ; toutes les révélations et mastheads visibles immédiatement |
+| WebGL indisponible | Sonde `supportsWebGL()` en amont (aucune erreur console) → classe `html.no-webgl` → canvas masqué, illustration SVG de la puce (couleurs de la charte) affichée dans le hero et les mastheads, texte et CTA inchangés ; la scène `page-scene` n'est pas initialisée |
+| JavaScript bloqué / échec de chargement | Classe `html.no-js` ou filet de sécurité à 3,2 s → page lisible en statique (intro et rideau masqués, contenus visibles) |
+| `file://` | Classe `html.file-fallback` → pas d'intro, pas de module JS, pas de transition ni de pin ; contenus, Skills, 4 étapes Collaborer et 4 citations dépliés, fallback SVG de la puce affiché (polices système, les woff2 étant bloquées par la politique CORS du navigateur) |
+| Écran étroit / court / paysage | Grille adaptative jusqu'à 320 px ; mastheads à titre fluide (`8.2vw` ≤ 760 px) sans débordement ; cartes Academy en 1 colonne ≤ 760 px, 2 colonnes ≤ 1100 px ; portes d'entrée 2 colonnes puis 1 colonne ; menu plein écran ≤ 960 px ; rail masqué sur petit écran |
+
+**Accessibilité** : lien d'évitement « Aller au contenu principal » (focus sur `<main>`, sans déclencher l'intro), landmarks (`header`, `nav`, `main`, `footer`), `aria-current="page"` sur la page active, titres hiérarchisés, focus visible, contrastes conformes (Étincelle sur Nuit, Étincelle profonde sur Nuage, Signal sur Nuit, Signal profond sur Nuage), menu mobile `aria-expanded` + piège de focus, onglets Citations ARIA clavier, messages d'erreur reliés aux champs (`aria-describedby`, `role="alert"`), statut de copie et de formulaire en `aria-live`, décorations (constellations, rail, rideau, intro, curseur signal, scènes) en `aria-hidden` ou `pointer-events: none`.
+
+---
+
+## 9. Tests réalisés
+
+QA automatisée sous **Microsoft Edge headless** via Playwright (`playwright-core`, hors projet) :
+
+- **Les 9 pages, desktop 1440 × 900** : chargement complet, `window.__knifdReady`, scène 3D `is-ready` (canvas dimensionné), **zéro erreur console / page / requête**, aucun débordement horizontal, toutes les révélations déclenchées au scroll, toutes les images chargées (Academy 9, Services 8, Accueil 2, portrait 1 — toutes en `.jpg` locales), aucun `text-decoration: underline`, aucune numérotation d'onglet résiduelle, titres H1 conformes, **aucun bandeau marquee** (retiré de l'accueil et de Réalisations). Captures pleine page de chaque page.
+- **Coordonnées & réseaux** : e-mail `knifuturedigital@gmail.com` (Contact, footer, CTA, formulaire), 2 numéros `tel:` + 2 liens WhatsApp, « Yaoundé » partout, 6 réseaux avec logo (Threads, X, Facebook, YouTube, Instagram, GitHub) dans la section Contact et le footer, aucune trace des anciennes valeurs (`contact@knifd.digital`, `+237600000000`, `Douala`, LinkedIn/GitHub génériques), JSON-LD avec `contactPoint` (2 numéros) et `sameAs` (6 URL). Menu mobile : e-mail + premier téléphone.
+- **Transition immersive** : clic Accueil → Services → rideau montant avec libellé « Services », page d'arrivée en `html.page-enter` (rideau déjà en place), sortie du rideau, titre révélé, `scrollY = 0` ; mobile 390 : menu → Contact → rideau « Contact » → page chargée sans débordement ; `pageshow` bfcache géré.
+- **Contenu** : 8 offres Services avec 8 visuels distincts, 9 formations Academy avec 9 visuels distincts, 3 cartes rôles À propos avec `portrait-knifd.jpg` (photo réelle chargée), formulaire à 10 besoins.
+- **Interactions** : formulaire (état vide → erreurs + focus nom ; e-mail invalide ; présélection par URL `?need=academy&formation=saas-ia` → puce « Academy » cochée + message formation + scroll sur le formulaire ; soumission valide → message de statut), onglets Citations (clic 3 → citation 3, compteur `03`, `aria-selected`), onglets Compétences (rail horizontal), Collaborer (étapes), tilt / curseur / magnétique actifs sur pointeur fin, copie e-mail.
+- **Responsive** : 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, 320 × 568. Mastheads sans débordement à toutes les largeurs (`maxRight < largeur`, `overflow = 0`), cartes et grilles adaptées, menu mobile complet (ouverture, focus, Échap, clic lien), footer réseaux alignés à gauche sous 760 px, couches FX de masthead masquées sous 900 px (HUD accueil sous 960 px).
+- **États dégradés** : `prefers-reduced-motion: reduce` sur l'accueil et une page interne (pas d'intro, pas de rideau, contenus visibles, scène figée), WebGL bloqué (classe `no-webgl`, fallback SVG affiché, canvas masqué), `file://` (classe `file-fallback`, contenus et images visibles), hash direct `index.html#main` (intro sautée, pas de verrouillage), skip-link clavier (focus `<main>`).
+- **Chargement** : GSAP / ScrollTrigger / ScrollToPlugin / SplitText / Lenis / Three.js et polices servis localement (aucune requête externe, aucun CDN).
+
+---
+
+## 10. Déploiement
+
+Déposer le dossier `knifd-portfolio/` tel quel sur n'importe quel hébergement statique (Netlify, Vercel, GitHub Pages, Cloudflare Pages, OVH, cPanel…). Servir en **HTTPS** de préférence. Aucun build, aucune variable d'environnement. La page d'entrée est `index.html`.
+
+Après mise en ligne :
+1. valider les derniers placeholders du § 7 (délai de réponse, année, mention « démonstration ») ;
+2. ajouter dans le `<head>` de chaque page : `<link rel="canonical">`, `og:url`, `og:image` (1200 × 630) et `twitter:card` ;
+3. mettre à jour le champ `url` des blocs JSON-LD si un domaine propre est utilisé ;
+4. vérifier le rendu dans les principaux navigateurs (Chrome, Edge, Firefox, Safari) et sur un vrai mobile.
+
+---
+
+## 11. Crédits & licences
+
+- **GSAP 3.13.0** (+ ScrollTrigger, ScrollToPlugin, SplitText) — GreenSock, licence standard GSAP (gratuite pour la plupart des usages, voir gsap.com/standard-license).
+- **Lenis 1.3.11** — Studio Freight / darkroom.engineering, licence MIT.
+- **Three.js r170** (+ `RoomEnvironment`) — licence MIT.
+- **Inter** et **Space Grotesk** — SIL Open Font License 1.1, auto-hébergées (`assets/fonts/`, via Fontsource).
+- **Charte graphique KNI·FD** (« La Puce libérée », palette 60/25/10/5, motif Constellation) et contenu éditorial — documents fournis par le client (`ENTREPRISE/projet personnel.txt`, `Logo KNI·FD (1).pdf`).
+- **Visuels photographiques** : 19 photographies Academy (9), Services (8) et focus Accueil (2) — recadrées en 960 × 600 JPEG progressif (qualité 80), stockées localement dans `assets/images/` (aucun CDN au runtime). Source : [Unsplash](https://unsplash.com), licence Unsplash (usage commercial libre, attribution non obligatoire mais créditée ici par courtoisie). Identifiants des photos sources :
+
+| Fichier local | Photo Unsplash (`images.unsplash.com/photo-…`) |
+|---|---|
+| `services/formation-ia.jpg` | `1556761175-5973dc0f32e7` |
+| `services/automatisation.jpg` | `1550751827-4bd374c3f58b` |
+| `services/diagnostic-productivite.jpg` | `1557804506-669a67965ba0` |
+| `services/site-vitrine.jpg` | `1609921212029-bb5a28e60960` |
+| `services/visuels-publicitaires.jpg` | `1561070791-2526d30994b5` |
+| `services/motion-design-publicitaire.jpg` | `1626379953822-baec19c3accd` |
+| `services/filtres-snapchat-evenements.jpg` | `1501281668745-f7f57925c3b4` |
+| `services/boutique-design-motion.jpg` | `1563013544-824ae1b704d3` |
+| `academy/site-web-ia.jpg` | `1581291518857-4e27b48ff24e` |
+| `academy/assistant-virtuel.jpg` | `1485827404703-89b55fcc595e` |
+| `academy/design-graphique-ia.jpg` | `1558655146-9f40138edfeb` |
+| `academy/saas-ia.jpg` | `1551288049-bebda4e38f71` |
+| `academy/prompt-engineering.jpg` | `1753715613373-90b1ea010731` |
+| `academy/videos-ia.jpg` | `1601506521937-0121a7fc2a6b` |
+| `academy/montage-video.jpg` | `1492619375914-88005aa9e8fb` |
+| `academy/filtres-snapchat.jpg` | `1592478411213-6153e4ebc07d` |
+| `academy/produits-digitaux.jpg` | `1626785774573-4b799315345d` |
+| `home/focus-academy.jpg` | `1758873269013-d914addd5d3b` |
+| `home/focus-services.jpg` | `1558655146-d09347e92766` |
+
+- **Photo d'À propos** — portrait fourni par le client (`photo1_fond_professionnel.jpg`), recadré en `portrait-knifd.jpg` (720 × 900) et `portrait-knifd-square.jpg` (640 × 640).
+
+Conçu avec méthode. Animé avec GSAP. — *Kick Normal. Invent the Future. Dare.*

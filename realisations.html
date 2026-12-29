@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1833">
+  <meta name="color-scheme" content="dark">
+  <title>Réalisations — KNI·FD | Projets de démonstration & méthode</title>
+  <meta name="description" content="Quatre projets de démonstration KNI·FD : relances de devis automatisées, atelier IA, reporting hebdomadaire et diagnostic de productivité.">
+  <meta property="og:title" content="Réalisations — KNI·FD | Projets de démonstration & méthode">
+  <meta property="og:description" content="Quatre projets de démonstration KNI·FD : relances de devis automatisées, atelier IA, reporting hebdomadaire et diagnostic de productivité.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="KNI·FD">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E %3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%230B1833%22/%3E %3Cg transform=%22translate%284 9%29 scale%280.94%29%22%3E %3Cg fill=%22none%22 stroke=%22%233DD6C6%22 stroke-width=%222.8%22 stroke-linecap=%22round%22%3E %3Cpath d=%22M37.3 8v11%22/%3E%3Cpath d=%22M50.8 8v11%22/%3E %3Cpath d=%22M12.5 32.7h11%22/%3E%3Cpath d=%22M12.5 46.2h11%22/%3E%3Cpath d=%22M12.5 59.8h11%22/%3E %3Cpath d=%22M78 46.2h10.5%22/%3E%3Cpath d=%22M78 59.8h10.5%22/%3E %3Cpath d=%22M37.3 72v11%22/%3E%3Cpath d=%22M50.8 72v11%22/%3E%3Cpath d=%22M64.4 72v11%22/%3E %3C/g%3E %3Cpath d=%22M64 18H29.5A7.5 7.5 0 0 0 22 25.5V66.5A7.5 7.5 0 0 0 29.5 74H71.5A7.5 7.5 0 0 0 79 66.5V44%22 fill=%22none%22 stroke=%22%23F2F4F8%22 stroke-width=%224.2%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M38 30V62.5%22 fill=%22none%22 stroke=%22%23F2F4F8%22 stroke-width=%226.4%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M38 46.5L62.7 62.3%22 fill=%22none%22 stroke=%22%23F2F4F8%22 stroke-width=%226.4%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2262.7%22 cy=%2262.3%22 r=%225%22 fill=%22%233DD6C6%22/%3E %3Cpath d=%22M47.5 46.2L80.5 15.5%22 fill=%22none%22 stroke=%22%23FF7A1A%22 stroke-width=%226.4%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2282.3%22 cy=%2212.9%22 r=%228.4%22 fill=%22%23FF7A1A%22/%3E %3C/g%3E %3C/svg%3E">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "KNI·FD",
+  "alternateName": "KNI·FD — Future Digital",
+  "slogan": "L'intelligence en mouvement.",
+  "description": "Web entrepreneur, designer et motion designer : sites vitrines, visuels et motion design, formations et services IA, filtres Snapchat et produits digitaux.",
+  "founder": {
+    "@type": "Person",
+    "name": "Kani Fosso Durandal"
+  },
+  "email": "knifuturedigital@gmail.com",
+  "telephone": "+237688507428",
+  "areaServed": "CM",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Yaoundé",
+    "addressCountry": "CM"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+237688507428",
+      "contactType": "customer service",
+      "availableLanguage": [
+        "fr",
+        "en"
+      ],
+      "areaServed": "CM"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+237672096640",
+      "contactType": "customer service",
+      "availableLanguage": [
+        "fr",
+        "en"
+      ],
+      "areaServed": "CM"
+    }
+  ],
+  "sameAs": [
+    "https://www.threads.com/@kni_future_digital?igshid=NTc4MTIwNjQ2YQ==",
+    "https://x.com/knifuture?s=11",
+    "https://www.facebook.com/share/1EUa9p6thS/?mibextid=wwXIfr",
+    "https://youtube.com/@knifuturedigital?si=3rigssaIJ5KGyVep",
+    "https://www.instagram.com/kni_future_digital?cnvx=MTFhcnlrZ3RidTlzeg%3D%3D&utm_source=qr",
+    "https://github.com/kanifd"
+  ],
+  "knowsAbout": [
+    "Intelligence artificielle",
+    "Automatisation",
+    "Productivité",
+    "Formation IA",
+    "Design graphique",
+    "Motion design",
+    "Création de sites web",
+    "Filtres Snapchat",
+    "Produits digitaux"
+  ]
+}
+  </script>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove('no-js');
+      try {
+        if (location.protocol === 'file:') {
+          d.classList.add('file-fallback');
+          return;
+        }
+        d.classList.add('js');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) d.classList.add('reduce-motion');
+        var entering = false;
+        try {
+          entering = sessionStorage.getItem('knifd-page-enter') === '1';
+          if (entering) sessionStorage.removeItem('knifd-page-enter');
+        } catch (e) { entering = false; }
+        if (entering && !reduce) d.classList.add('page-enter');
+        if (false && !entering && !reduce && !(location.hash && location.hash.length > 1)) {
+          d.classList.add('is-intro');
+          d.classList.add('is-locked');
+        }
+        if (location.hash && location.hash.length > 1) d.classList.add('skip-intro');
+      } catch (e) {
+        d.classList.add('js');
+      }
+    })();
+  </script>
+  <noscript><style>.intro{display:none!important}.nav-wrap{opacity:1!important;transform:none!important}.signal-wipe{display:none!important}.page-hero__scene{opacity:1!important}</style></noscript>
+</head>
+<body data-page="realisations" class="page-realisations">
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+
+<svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="kni-mark" viewBox="0 0 100 100">
+      <g class="mark__pins" fill="none" stroke="var(--mark-signal, #3DD6C6)" stroke-width="2.8" stroke-linecap="round">
+        <path d="M37.3 8v11"/><path d="M50.8 8v11"/>
+        <path d="M12.5 32.7h11"/><path d="M12.5 46.2h11"/><path d="M12.5 59.8h11"/>
+        <path d="M78 46.2h10.5"/><path d="M78 59.8h10.5"/>
+        <path d="M37.3 72v11"/><path d="M50.8 72v11"/><path d="M64.4 72v11"/>
+      </g>
+      <path class="mark__chip" d="M64 18H29.5A7.5 7.5 0 0 0 22 25.5V66.5A7.5 7.5 0 0 0 29.5 74H71.5A7.5 7.5 0 0 0 79 66.5V44" fill="none" stroke="var(--mark-ink, #F2F4F8)" stroke-width="4.2" stroke-linecap="round"/>
+      <path class="mark__k" d="M38 30V62.5" fill="none" stroke="var(--mark-ink, #F2F4F8)" stroke-width="6.4" stroke-linecap="round"/>
+      <path class="mark__k" d="M38 46.5L62.7 62.3" fill="none" stroke="var(--mark-ink, #F2F4F8)" stroke-width="6.4" stroke-linecap="round"/>
+      <circle class="mark__node" cx="62.7" cy="62.3" r="5" fill="var(--mark-signal, #3DD6C6)"/>
+      <path class="mark__signal" d="M47.5 46.2L80.5 15.5" fill="none" stroke="var(--mark-signal-orange, #FF7A1A)" stroke-width="6.4" stroke-linecap="round"/>
+      <circle class="mark__head" cx="82.3" cy="12.9" r="8.4" fill="var(--mark-signal-orange, #FF7A1A)"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 16 16"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 16 16"><path d="M8 2.5v11M4 9.5l4 4 4-4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 16 16"><path d="M4 6.25 8 10.25l4-4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.9 9.1a2.7 2.7 0 0 0 3.8 0l2.1-2.1a2.7 2.7 0 0 0-3.8-3.8l-.9.9M9.1 6.9a2.7 2.7 0 0 0-3.8 0L3.2 9a2.7 2.7 0 0 0 3.8 3.8l.9-.9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="7.5" height="8" rx="2"/><path d="M10.5 5.5V4.2a1.7 1.7 0 0 0-1.7-1.7H4.2A1.7 1.7 0 0 0 2.5 4.2v4.6a1.7 1.7 0 0 0 1.7 1.7h1.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.1L13 4.6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 0l1.4 6.6L16 8l-6.6 1.4L8 16l-1.4-6.6L0 8l6.6-1.4z"/><path d="M8 3.2l1 3.8 3.8 1-3.8 1-1 3.8-1-3.8-3.8-1 3.8-1z" transform="rotate(45 8 8)"/></symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.267 2.628zm-.005-8.713c-.541 0-1.108.07-1.677.21.154.964.539 1.627 1.096 1.986.459.297 1.087.437 1.704.387.896-.058 1.553-.4 1.958-1.016.33-.5.548-1.154.634-1.95a10.62 10.62 0 0 0-2.317-.176c-.244-.005-.49-.008-.735-.008z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap" id="nav-wrap">
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav__brand" aria-label="KNI·FD — Accueil" data-page-label="Accueil">
+      <svg class="nav__mark" aria-hidden="true"><use href="#kni-mark"/></svg>
+      <span class="nav__word">KNI<span class="nav__dot">·</span>FD</span>
+    </a>
+    <span class="nav__sep" aria-hidden="true"></span>
+    <ul class="nav__links">
+      <li><a class="nav__link" href="index.html" data-nav="accueil" data-page-label="Accueil">Accueil</a></li>
+      <li><a class="nav__link" href="apropos.html" data-nav="apropos" data-page-label="À propos">À propos</a></li>
+      <li><a class="nav__link" href="services.html" data-nav="services" data-page-label="Services">Services</a></li>
+      <li><a class="nav__link" href="academy.html" data-nav="academy" data-page-label="Academy">Academy</a></li>
+      <li><a class="nav__link" href="competences.html" data-nav="competences" data-page-label="Compétences">Compétences</a></li>
+      <li><a class="nav__link is-active" href="realisations.html" data-nav="realisations" data-page-label="Réalisations" aria-current="page">Réalisations</a></li>
+      <li><a class="nav__link" href="collaborer.html" data-nav="collaborer" data-page-label="Collaborer">Collaborer</a></li>
+      <li><a class="nav__link" href="citations.html" data-nav="citations" data-page-label="Citations">Citations</a></li>
+    </ul>
+    <a href="contact.html" class="nav__cta cta-pill" data-magnetic data-nav="contact" data-page-label="Contact">
+      <svg class="icon icon--blue" aria-hidden="true"><use href="#i-link"/></svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+    <span class="nav-toggle__brand">
+      <svg class="nav-toggle__mark" aria-hidden="true"><use href="#kni-mark"/></svg>
+      <span class="nav__word">KNI<span class="nav__dot">·</span>FD</span>
+    </span>
+    <span class="nav-toggle__right">
+      <span class="nav-toggle__label" id="nav-toggle-label">Menu</span>
+      <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+    </span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+  <div class="mobile-menu__inner">
+    <p class="mobile-menu__eyebrow">Navigation</p>
+    <nav aria-label="Navigation mobile">
+      <ul class="mobile-menu__list">
+        <li><a href="index.html" data-mobile-link data-nav="accueil" data-page-label="Accueil">Accueil</a></li>
+        <li><a href="apropos.html" data-mobile-link data-nav="apropos" data-page-label="À propos">À propos</a></li>
+        <li><a href="services.html" data-mobile-link data-nav="services" data-page-label="Services">Services</a></li>
+        <li><a href="academy.html" data-mobile-link data-nav="academy" data-page-label="Academy">Academy</a></li>
+        <li><a href="competences.html" data-mobile-link data-nav="competences" data-page-label="Compétences">Compétences</a></li>
+        <li><a href="realisations.html" data-mobile-link data-nav="realisations" data-page-label="Réalisations" class="is-current" aria-current="page">Réalisations</a></li>
+        <li><a href="collaborer.html" data-mobile-link data-nav="collaborer" data-page-label="Collaborer">Collaborer</a></li>
+        <li><a href="citations.html" data-mobile-link data-nav="citations" data-page-label="Citations">Citations</a></li>
+        <li><a href="contact.html" data-mobile-link data-nav="contact" data-page-label="Contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <div>
+        <p class="label">Écrire</p>
+        <a class="signal-link" href="mailto:knifuturedigital@gmail.com">knifuturedigital@gmail.com</a>
+      </div>
+      <div>
+        <p class="label">Téléphone</p>
+        <a class="signal-link" href="tel:+237688507428">+237 6 88 50 74 28</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<section class="page-hero" data-section aria-labelledby="page-title">
+  <div class="page-hero__scene" data-page-scene aria-hidden="true">
+    <canvas id="page-canvas" data-scene="realisations"></canvas>
+    <div class="page-hero__fallback">
+      <svg viewBox="0 0 700 700" fill="none" aria-hidden="true">
+        <g stroke="#F2F4F8" stroke-width="1.1" opacity=".2">
+          <ellipse cx="350" cy="350" rx="296" ry="132" transform="rotate(-24 350 350)"/>
+          <ellipse cx="350" cy="350" rx="288" ry="158" transform="rotate(34 350 350)"/>
+          <ellipse cx="350" cy="350" rx="306" ry="108" transform="rotate(10 350 350)"/>
+          <circle cx="350" cy="350" r="214"/>
+        </g>
+        <g stroke="#3DD6C6" stroke-width="1.3" opacity=".6">
+          <path d="M72 500 L164 430 L248 490 L186 566 Z"/>
+          <path d="M520 166 L596 110 L628 184"/>
+          <path d="M248 490 L342 540 L186 566"/>
+        </g>
+        <circle cx="72" cy="500" r="6" fill="#FF7A1A"/>
+        <circle cx="164" cy="430" r="4.5" fill="#3DD6C6"/>
+        <circle cx="248" cy="490" r="4.5" fill="#3DD6C6"/>
+        <circle cx="186" cy="566" r="3.6" fill="#F2F4F8"/>
+        <circle cx="342" cy="540" r="3.6" fill="#F2F4F8"/>
+        <circle cx="596" cy="110" r="5.4" fill="#FF7A1A"/>
+        <circle cx="628" cy="184" r="3.6" fill="#3DD6C6"/>
+        <g transform="translate(350 350) scale(3.35) translate(-50 -48)">
+          <g stroke="#3DD6C6" stroke-width="2.8" stroke-linecap="round">
+            <path d="M37.3 8v11"/><path d="M50.8 8v11"/>
+            <path d="M12.5 32.7h11"/><path d="M12.5 46.2h11"/><path d="M12.5 59.8h11"/>
+            <path d="M78 46.2h10.5"/><path d="M78 59.8h10.5"/>
+            <path d="M37.3 72v11"/><path d="M50.8 72v11"/><path d="M64.4 72v11"/>
+          </g>
+          <path d="M64 18H29.5A7.5 7.5 0 0 0 22 25.5V66.5A7.5 7.5 0 0 0 29.5 74H71.5A7.5 7.5 0 0 0 79 66.5V44" stroke="#F2F4F8" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M38 30V62.5" stroke="#F2F4F8" stroke-width="6.4" stroke-linecap="round"/>
+          <path d="M38 46.5L62.7 62.3" stroke="#F2F4F8" stroke-width="6.4" stroke-linecap="round"/>
+          <circle cx="62.7" cy="62.3" r="5" fill="#3DD6C6"/>
+          <path d="M47.5 46.2L80.5 15.5" stroke="#FF7A1A" stroke-width="6.4" stroke-linecap="round"/>
+          <circle cx="82.3" cy="12.9" r="8.4" fill="#FF7A1A"/>
+          <circle cx="82.3" cy="12.9" r="14" stroke="#FF7A1A" stroke-width="0.8" opacity=".55"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="page-fx page-fx--realisations" aria-hidden="true">
+    <div class="fx-frames">
+      <span class="fx-frame fx-frame--a"><i></i></span>
+      <span class="fx-frame fx-frame--b"><i></i></span>
+      <span class="fx-frame fx-frame--c"><i></i></span>
+    </div>
+    <div class="fx-timeline"><i></i></div>
+  </div>
+  <span class="page-hero__ghost" aria-hidden="true">Réalisations</span>
+  <div class="container page-hero__inner">
+    <p class="overline page-hero__eyebrow">Réalisations</p>
+    <h1 class="page-hero__title" id="page-title">
+          <span class="page-hero__line"><span class="page-hero__line-inner">Des démonstrations</span></span>
+          <span class="page-hero__line"><span class="page-hero__line-inner">qui montrent</span></span>
+          <span class="page-hero__line"><span class="page-hero__line-inner"><span class="page-hero__accent">la méthode.</span></span></span>
+    </h1>
+    <p class="page-hero__lede">Quatre exercices construits de bout en bout pour montrer ce que produit KNI·FD. Ce sont des projets de démonstration — les prochains porteront votre nom.</p>
+    <div class="page-hero__meta"><span class="tag-chip tag-chip--on-dark">Projets de démonstration</span><span class="tag-chip tag-chip--on-dark">Automatisation</span><span class="tag-chip tag-chip--on-dark">Formation</span><span class="tag-chip tag-chip--on-dark">Reporting</span></div>
+  </div>
+  <a class="page-hero__cue" href="#realisations" aria-label="Voir les cas">
+    <span>Voir les cas</span>
+    <span class="page-hero__cue-track" aria-hidden="true"><i></i></span>
+  </a>
+</section>
+
+<section class="section work" id="realisations" data-section aria-labelledby="work-title">
+  <svg class="constellation constellation--work" viewBox="0 0 1200 170" fill="none" preserveAspectRatio="xMaxYMin meet" data-constellation aria-hidden="true">
+    <path class="constellation__line" pathLength="1" d="M-20 150 L160 70 L320 132 L500 58 L670 128 L840 52 L1010 118 L1220 40"/>
+    <path class="constellation__line constellation__line--dim" pathLength="1" d="M160 70 L320 48 L500 58 M670 128 L840 108 L1010 118"/>
+    <circle class="constellation__node" cx="160" cy="70" r="4.5" fill="#3DD6C6"/>
+    <circle class="constellation__node" cx="320" cy="132" r="4" fill="#FF7A1A"/>
+    <circle class="constellation__node constellation__node--cloud" cx="500" cy="58" r="3.4" fill="#F2F4F8"/>
+    <circle class="constellation__node" cx="670" cy="128" r="4.5" fill="#3DD6C6"/>
+    <circle class="constellation__node" cx="840" cy="52" r="5" fill="#FF7A1A"/>
+    <circle class="constellation__node constellation__node--cloud" cx="1010" cy="118" r="3.4" fill="#F2F4F8"/>
+  </svg>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__main">
+        <p class="overline" data-reveal>Cas d'usage</p>
+        <h2 class="h-display" id="work-title" data-split-lines>Quatre cas d'usage, une même exigence.</h2>
+      </div>
+      <p class="section-head__note" data-reveal>Quatre exercices construits de bout en bout pour montrer ce que produit KNI·FD. Ce sont des projets de démonstration — les prochains porteront votre nom.</p>
+    </div>
+
+    <div class="cases" id="cases">
+      <article class="case-card" data-case="relances" data-index="01" aria-labelledby="case-1-title">
+        <div class="case-card__body">
+          <div class="case-card__content">
+            <div class="case-card__top">
+              <span class="case-card__num">01<span>/04</span></span>
+              <span class="tag-chip tag-chip--blue">Projet de démonstration</span>
+            </div>
+            <h3 class="case-card__title" id="case-1-title">Relances de devis, en pilote automatique</h3>
+            <dl class="case-meta">
+              <div><dt>Besoin</dt><dd>Les devis partent, puis plus rien. Les relances dépendent de la mémoire de chacun.</dd></div>
+              <div><dt>Mon rôle</dt><dd>Cartographier le parcours, dessiner le scénario et rédiger les messages de relance.</dd></div>
+              <div><dt>Résultat</dt><dd>Chaque devis sans réponse déclenche la bonne relance, au bon moment. L'équipe garde la main.</dd></div>
+            </dl>
+            <a class="signal-link" href="contact.html?need=automatisation">Discuter d'un projet similaire <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <div class="case-card__visual" data-case-visual aria-hidden="true">
+            <span class="case-card__ghost">01</span>
+            <div class="mock mock--flow">
+              <div class="mock-window">
+                <div class="mock-window__bar">
+                  <span class="mock-title"><i class="mock-dot mock-dot--blue"></i>Relance devis</span>
+                  <span class="tag-chip tag-chip--blue">Actif</span>
+                </div>
+                <div class="flow">
+                  <div class="flow-node">
+                    <span class="flow-node__icon">01</span>
+                    <div><strong>Devis envoyé</strong><small>Jour 0 · depuis votre boîte</small></div>
+                    <span class="flow-node__state">OK</span>
+                  </div>
+                  <div class="flow-link"><i></i><span>J+2 · relance 1</span></div>
+                  <div class="flow-node">
+                    <span class="flow-node__icon">02</span>
+                    <div><strong>Relance automatique</strong><small>E-mail doux, ton personnalisé</small></div>
+                    <span class="flow-node__state">Auto</span>
+                  </div>
+                  <div class="flow-link"><i></i><span>J+5 · relance 2</span></div>
+                  <div class="flow-node flow-node--blue">
+                    <span class="flow-node__icon">03</span>
+                    <div><strong>Réponse reçue</strong><small>Le flux s'arrête, vous prenez le relais</small></div>
+                    <span class="flow-node__state">Stop</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-badge"><span class="pulse-dot"></span>Scénario testé · 3 étapes</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-case="atelier" data-index="02" aria-labelledby="case-2-title">
+        <div class="case-card__body">
+          <div class="case-card__content">
+            <div class="case-card__top">
+              <span class="case-card__num">02<span>/04</span></span>
+              <span class="tag-chip tag-chip--blue">Projet de démonstration</span>
+            </div>
+            <h3 class="case-card__title" id="case-2-title">Un atelier IA qui parle leur langue</h3>
+            <dl class="case-meta">
+              <div><dt>Besoin</dt><dd>Une équipe équipée d'outils IA, mais qui ne sait pas par où commencer pour ses vraies tâches.</dd></div>
+              <div><dt>Mon rôle</dt><dd>Construire un atelier de deux heures autour de trois tâches réelles et préparer une bibliothèque de consignes.</dd></div>
+              <div><dt>Résultat</dt><dd>Chaque participant repart avec ses propres modèles et une méthode simple pour itérer.</dd></div>
+            </dl>
+            <a class="signal-link" href="contact.html?need=formation">Organiser un atelier <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <div class="case-card__visual" data-case-visual aria-hidden="true">
+            <span class="case-card__ghost">02</span>
+            <div class="mock mock--prompts">
+              <div class="prompt-stack">
+                <div class="prompt-card prompt-card--back">
+                  <span class="tag-chip">Compte rendu</span>
+                  <div class="prompt-lines"><i style="width:86%"></i><i style="width:64%"></i><i style="width:74%"></i></div>
+                </div>
+                <div class="prompt-card prompt-card--mid">
+                  <span class="tag-chip">E-mail de relance</span>
+                  <div class="prompt-lines"><i style="width:92%"></i><i style="width:70%"></i></div>
+                </div>
+                <div class="prompt-card prompt-card--front">
+                  <div class="prompt-card__head">
+                    <span class="tag-chip tag-chip--blue">Prompt prêt</span>
+                    <span class="prompt-card__ref">01 / 12</span>
+                  </div>
+                  <strong>Résumer un devis et proposer une relance</strong>
+                  <div class="prompt-lines"><i style="width:96%"></i><i style="width:88%"></i><i style="width:62%"></i></div>
+                  <div class="prompt-card__foot"><span class="mini-chip">Contexte</span><span class="mini-chip">Ton</span><span class="mini-chip">Format</span></div>
+                </div>
+              </div>
+              <div class="mock-badge mock-badge--right"><span class="mock-badge__num">12</span>consignes prêtes à copier</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-case="reporting" data-index="03" aria-labelledby="case-3-title">
+        <div class="case-card__body">
+          <div class="case-card__content">
+            <div class="case-card__top">
+              <span class="case-card__num">03<span>/04</span></span>
+              <span class="tag-chip tag-chip--blue">Projet de démonstration</span>
+            </div>
+            <h3 class="case-card__title" id="case-3-title">Le rapport du lundi, prêt à valider</h3>
+            <dl class="case-meta">
+              <div><dt>Besoin</dt><dd>Chaque semaine, des heures passées à recopier des chiffres et à rédiger le même compte rendu.</dd></div>
+              <div><dt>Mon rôle</dt><dd>Relier les sources, générer une synthèse assistée par IA et garder une étape de validation humaine.</dd></div>
+              <div><dt>Résultat</dt><dd>Un rapport clair, disponible le lundi matin. L'humain relit, commente et décide.</dd></div>
+            </dl>
+            <a class="signal-link" href="contact.html?need=automatisation">Automatiser un reporting <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <div class="case-card__visual" data-case-visual aria-hidden="true">
+            <span class="case-card__ghost">03</span>
+            <div class="mock mock--report">
+              <div class="mock-window">
+                <div class="mock-window__bar">
+                  <span class="mock-title"><i class="mock-dot mock-dot--blue"></i>Rapport hebdomadaire</span>
+                  <span class="tag-chip tag-chip--blue">Prêt à valider</span>
+                </div>
+                <div class="report">
+                  <div class="report__kpis">
+                    <div class="report-kpi">
+                      <span>Demandes reçues</span>
+                      <div class="report-kpi__bars">
+                        <i style="--h:36%"></i><i style="--h:54%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:88%" class="is-blue"></i>
+                      </div>
+                    </div>
+                    <div class="report-kpi report-kpi--side">
+                      <span>Cette semaine</span>
+                      <strong>3</strong>
+                      <small>devis à relancer</small>
+                      <em>+ 1 rapport prêt</em>
+                    </div>
+                  </div>
+                  <div class="report__summary">
+                    <span class="label">Synthèse assistée par IA</span>
+                    <p>Trois demandes attendent une réponse. Le devis n°204 est à relancer aujourd'hui.</p>
+                  </div>
+                  <div class="report__foot">
+                    <span>Brouillon généré</span>
+                    <span class="report__flow"><i></i>Relu et validé par vous</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card" data-case="diagnostic" data-index="04" aria-labelledby="case-4-title">
+        <div class="case-card__body">
+          <div class="case-card__content">
+            <div class="case-card__top">
+              <span class="case-card__num">04<span>/04</span></span>
+              <span class="tag-chip tag-chip--blue">Projet de démonstration</span>
+            </div>
+            <h3 class="case-card__title" id="case-4-title">Un plan de productivité en trois vagues</h3>
+            <dl class="case-meta">
+              <div><dt>Besoin</dt><dd>Trop d'outils, trop de tâches dispersées : l'équipe ne sait plus quoi améliorer en premier.</dd></div>
+              <div><dt>Mon rôle</dt><dd>Observer le quotidien, cartographier les frictions et classer les actions par impact et effort.</dd></div>
+              <div><dt>Résultat</dt><dd>Une feuille de route lisible en trois vagues, sans tout changer d'un coup.</dd></div>
+            </dl>
+            <a class="signal-link" href="contact.html?need=diagnostic">Demander un diagnostic <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <div class="case-card__visual" data-case-visual aria-hidden="true">
+            <span class="case-card__ghost">04</span>
+            <div class="mock mock--plan">
+              <div class="mock-window">
+                <div class="mock-window__bar">
+                  <span class="mock-title"><i class="mock-dot"></i>Plan de productivité</span>
+                  <span class="tag-chip">Impact / effort</span>
+                </div>
+                <div class="plan-list">
+                  <div class="plan-wave plan-wave--active">
+                    <span class="plan-wave__num">01</span>
+                    <div><strong>Vague 1 · Quick wins</strong><small>Relances · modèles d'e-mails · dossier partagé</small></div>
+                    <span class="plan-wave__tag">0–30 jours</span>
+                  </div>
+                  <div class="plan-wave">
+                    <span class="plan-wave__num">02</span>
+                    <div><strong>Vague 2 · Automatisations</strong><small>Reporting · prise de rendez-vous · relances</small></div>
+                    <span class="plan-wave__tag">30–60 jours</span>
+                  </div>
+                  <div class="plan-wave">
+                    <span class="plan-wave__num">03</span>
+                    <div><strong>Vague 3 · Nouveaux réflexes</strong><small>Formation · documentation · suivi des gains</small></div>
+                    <span class="plan-wave__tag">60–90 jours</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="cta-band" aria-labelledby="cta-band-title">
+  <div class="container cta-band__inner">
+    <div class="cta-band__copy" data-reveal>
+      <p class="overline">Passons à l'action</p>
+      <h2 class="h-display" id="cta-band-title">Un cas d’usage ressemble au vôtre ?</h2>
+      <p class="cta-band__text">Reprenons la méthode sur votre contexte : une tâche précise, un résultat mesurable, un délai court.</p>
+    </div>
+    <div class="cta-band__actions" data-reveal>
+      <a class="cta-pill cta-pill--lg" href="contact.html?need=autre" data-magnetic data-page-label="Contact">
+        <svg class="icon icon--blue" aria-hidden="true"><use href="#i-link"/></svg>
+        <span>Construire un projet similaire</span>
+        <svg class="icon cta-pill__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="text-link" href="mailto:knifuturedigital@gmail.com">Ou écrire directement <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" id="footer" aria-label="Pied de page">
+  <svg class="constellation constellation--footer" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="xMidYMid slice" data-constellation aria-hidden="true">
+    <path class="constellation__line" pathLength="1" d="M-40 330 L190 210 L390 290 L590 150 L800 270 L1010 130 L1220 230 L1500 110"/>
+    <path class="constellation__line constellation__line--dim" pathLength="1" d="M190 210 L390 150 L590 150 M800 270 L1010 250 L1220 230"/>
+    <circle class="constellation__node" cx="190" cy="210" r="5" fill="#3DD6C6"/>
+    <circle class="constellation__node" cx="390" cy="290" r="4" fill="#FF7A1A"/>
+    <circle class="constellation__node constellation__node--cloud" cx="590" cy="150" r="4" fill="#F2F4F8"/>
+    <circle class="constellation__node" cx="800" cy="270" r="5" fill="#3DD6C6"/>
+    <circle class="constellation__node constellation__node--cloud" cx="1010" cy="130" r="4" fill="#FF7A1A"/>
+    <circle class="constellation__node constellation__node--cloud" cx="1220" cy="230" r="4" fill="#F2F4F8"/>
+  </svg>
+  <div class="footer__inner">
+    <div class="footer__top">
+      <a href="index.html" class="footer__brand" aria-label="KNI·FD — Retour à l'accueil" data-reveal data-page-label="Accueil">
+        <svg class="footer__mark" aria-hidden="true"><use href="#kni-mark"/></svg>
+        <span class="footer__brand-word">KNI<span>·</span>FD</span>
+      </a>
+      <p class="footer__tagline" data-reveal>L'intelligence en mouvement.<br><span>Nous rendons le travail plus humain, une tâche à la fois.</span></p>
+      <a class="footer__mail signal-link signal-link--on-dark" href="mailto:knifuturedigital@gmail.com" data-reveal>knifuturedigital@gmail.com <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="footer__wordmark" aria-hidden="true">
+      <span>K</span><span>N</span><span>I</span><span class="footer__wordmark-dot">·</span><span>F</span><span>D</span>
+    </div>
+
+    <div class="footer__nav-row">
+      <nav class="footer__nav" aria-label="Navigation de pied de page">
+        <ul>
+          <li><a href="index.html" data-page-label="Accueil">Accueil</a></li>
+          <li><a href="apropos.html" data-page-label="À propos">À propos</a></li>
+          <li><a href="services.html" data-page-label="Services">Services</a></li>
+          <li><a href="academy.html" data-page-label="Academy">Academy</a></li>
+          <li><a href="competences.html" data-page-label="Compétences">Compétences</a></li>
+          <li><a href="realisations.html" data-page-label="Réalisations" aria-current="page">Réalisations</a></li>
+          <li><a href="collaborer.html" data-page-label="Collaborer">Collaborer</a></li>
+          <li><a href="citations.html" data-page-label="Citations">Citations</a></li>
+          <li><a href="contact.html" data-page-label="Contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__nav-side">
+        <p class="footer__motto">Kick Normal. Invent the Future. Dare.</p>
+        <ul class="footer__socials" aria-label="Réseaux sociaux">
+          <li><a href="https://www.threads.com/@kni_future_digital?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener" data-page-label="Threads"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-threads"/></svg>Threads<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+          <li><a href="https://x.com/knifuture?s=11" target="_blank" rel="noopener" data-page-label="X"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-x"/></svg>X<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+          <li><a href="https://www.facebook.com/share/1EUa9p6thS/?mibextid=wwXIfr" target="_blank" rel="noopener" data-page-label="Facebook"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+          <li><a href="https://youtube.com/@knifuturedigital?si=3rigssaIJ5KGyVep" target="_blank" rel="noopener" data-page-label="YouTube"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+          <li><a href="https://www.instagram.com/kni_future_digital?cnvx=MTFhcnlrZ3RidTlzeg%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener" data-page-label="Instagram"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+          <li><a href="https://github.com/kanifd" target="_blank" rel="noopener" data-page-label="GitHub"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 KNI·FD — Future Digital. Tous droits réservés.</p>
+      <p class="footer__credit">Conçu avec méthode. Animé avec GSAP.</p>
+      <button class="footer__top-btn" id="back-to-top" type="button">
+        <span>Haut de page</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+<div class="scroll-rail" id="scroll-rail" aria-hidden="true">
+  <span class="scroll-rail__label" id="scroll-rail-label">Réalisations</span>
+  <span class="scroll-rail__track"><i id="scroll-rail-fill"></i></span>
+</div>
+
+<div class="signal-wipe" id="signal-wipe" aria-hidden="true">
+  <div class="signal-wipe__deco" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="signal-wipe__inner">
+    <svg class="signal-wipe__mark"><use href="#kni-mark"/></svg>
+    <p class="signal-wipe__kicker">KNI·FD — Future Digital</p>
+    <p class="signal-wipe__label" id="wipe-label">Réalisations</p>
+    <p class="signal-wipe__brand">L'intelligence en mouvement.</p>
+  </div>
+</div>
+<div class="cursor-signal" id="cursor-signal" aria-hidden="true"></div>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/ScrollToPlugin.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script type="importmap">
+  { "imports": { "three": "./assets/vendor/three.module.min.js" } }
+</script>
+<script type="module" src="assets/js/main.js"></script>
+<script>
+  /* Filet de sécurité : si les modules ES ne se chargent pas, la page reste lisible en statique. */
+  (function () {
+    function showStatic() {
+      if (window.__knifdReady) return;
+      window.__knifdAborted = true;
+      var d = document.documentElement;
+      d.classList.remove('js', 'is-intro', 'is-locked', 'skip-intro', 'page-enter');
+      var intro = document.getElementById('intro');
+      if (intro) intro.style.display = 'none';
+      var wipe = document.getElementById('signal-wipe');
+      if (wipe) wipe.style.display = 'none';
+    }
+    if (document.documentElement.classList.contains('file-fallback')) {
+      showStatic();
+      return;
+    }
+    window.setTimeout(showStatic, 3200);
+  })();
+</script>
+</body>
+</html>
