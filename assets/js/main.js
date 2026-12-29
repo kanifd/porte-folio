@@ -10,6 +10,11 @@ const qs = (selector, context = document) => context.querySelector(selector);
 const qsa = (selector, context = document) => Array.from(context.querySelectorAll(selector));
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
+/* Signature des messages préremplis (e-mail / WhatsApp) — à garder alignée avec shared.mjs */
+const SITE_URL = 'https://kanifd.github.io/porte-folio/';
+const BRAND_LOGO_URL = `${SITE_URL}assets/images/logo-knifd.png`;
+const BRAND_BAR = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+
 function supportsWebGL() {
   try {
     const probe = document.createElement('canvas');
@@ -1247,7 +1252,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     FORMULAIRE DE CONTACT — validation accessible + mailto + préremplissage
+     FORMULAIRE DE CONTACT — validation accessible + Gmail / WhatsApp préremplis
      ═════════════════════════════════════════════════════════════════════ */
   function initContactForm() {
     const form = qs('#contact-form');
@@ -1265,6 +1270,11 @@ function bootstrap() {
     const needInputs = qsa('input[name="need"]', form);
     const status = qs('#form-status', form);
     const formWrap = qs('.contact__form-wrap');
+    const whatsappBtn = qs('#contact-whatsapp', form);
+    const fallbackBox = qs('#form-fallback', form);
+    const fallbackGmail = qs('#fallback-gmail', form);
+    const fallbackWa = qs('#fallback-wa', form);
+    const fallbackMailto = qs('#fallback-mailto', form);
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     if (!nameInput || !emailInput || !messageInput) return;
@@ -1344,9 +1354,101 @@ function bootstrap() {
       return !message;
     }
 
+    function resetFallbacks() {
+      if (!fallbackBox) return;
+      fallbackBox.hidden = true;
+      [fallbackGmail, fallbackWa, fallbackMailto].forEach((link) => {
+        if (link) link.setAttribute('href', '#');
+      });
+    }
+
+    function openInNewTab(url) {
+      try {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } catch (error) {
+        window.open(url, '_blank', 'noopener');
+      }
+    }
+
+    function showFallbacks(urls) {
+      if (!fallbackBox) return;
+      if (fallbackGmail) fallbackGmail.href = urls.gmail;
+      if (fallbackWa) fallbackWa.href = urls.whatsapp;
+      if (fallbackMailto) fallbackMailto.href = urls.mailto;
+      fallbackBox.hidden = false;
+    }
+
+    function validateForm() {
+      const okName = validateName();
+      const okEmail = validateEmail();
+      const okMessage = validateMessage();
+      const checkedNeed = needInputs.find((input) => input.checked);
+      const okNeed = !!checkedNeed;
+      setNeedError(okNeed ? '' : 'Choisissez le besoin qui correspond le mieux.');
+
+      if (!okName || !okEmail || !okNeed || !okMessage) {
+        const focusTarget = !okName ? nameInput : !okEmail ? emailInput : !okNeed ? needInputs[0] : messageInput;
+        if (status) status.textContent = 'Merci de compléter les champs signalés.';
+        if (focusTarget) focusTarget.focus();
+        return null;
+      }
+
+      return {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        company: companyInput ? companyInput.value.trim() : '',
+        message: messageInput.value.trim(),
+        need: checkedNeed.value
+      };
+    }
+
+    function buildBrandedMessage(data) {
+      const subject = `[Site KNI·FD] ${data.need} — ${data.name}`;
+      const body = [
+        BRAND_BAR,
+        '✦ KNI·FD — Nouveau message depuis le site',
+        SITE_URL,
+        BRAND_BAR,
+        '',
+        'Bonjour KNI·FD,',
+        '',
+        data.message,
+        '',
+        '— Coordonnées —',
+        `Nom : ${data.name}`,
+        data.company ? `Entreprise : ${data.company}` : null,
+        `E-mail : ${data.email}`,
+        `Besoin : ${data.need}`,
+        '',
+        '—',
+        'Message prérempli depuis le formulaire du site KNI·FD',
+        `Logo : ${BRAND_LOGO_URL}`
+      ].filter((line) => line !== null).join('\n');
+      const gmailParams = [
+        'view=cm',
+        'fs=1',
+        `to=${encodeURIComponent('knifuturedigital@gmail.com')}`,
+        `su=${encodeURIComponent(subject)}`,
+        `body=${encodeURIComponent(body)}`
+      ];
+      return {
+        gmail: `https://mail.google.com/mail/?${gmailParams.join('&')}`,
+        mailto: `mailto:knifuturedigital@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+        whatsapp: `https://wa.me/237688507428?text=${encodeURIComponent(body)}`
+      };
+    }
+
     [nameInput, emailInput, messageInput].forEach((input) => {
       input.addEventListener('input', () => {
         if (status) status.textContent = '';
+        resetFallbacks();
         const field = input.closest('.field');
         if (!field || !field.classList.contains('has-error')) return;
         if (input === nameInput) validateName();
@@ -1367,57 +1469,38 @@ function bootstrap() {
       input.addEventListener('change', () => {
         setNeedError('');
         if (status) status.textContent = '';
+        resetFallbacks();
       });
     });
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (status) status.textContent = '';
+      resetFallbacks();
 
-      const okName = validateName();
-      const okEmail = validateEmail();
-      const okMessage = validateMessage();
-      const checkedNeed = needInputs.find((input) => input.checked);
-      const okNeed = !!checkedNeed;
-      setNeedError(okNeed ? '' : 'Choisissez le besoin qui correspond le mieux.');
+      const data = validateForm();
+      if (!data) return;
 
-      if (!okName || !okEmail || !okNeed || !okMessage) {
-        const focusTarget = !okName ? nameInput : !okEmail ? emailInput : !okNeed ? needInputs[0] : messageInput;
-        if (status) status.textContent = 'Merci de compléter les champs signalés.';
-        if (focusTarget) focusTarget.focus();
-        return;
-      }
-
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const company = companyInput ? companyInput.value.trim() : '';
-      const message = messageInput.value.trim();
-      const need = checkedNeed.value;
-
-      const subject = `[Portfolio] ${need} — ${name}`;
-      const bodyLines = [
-        'Bonjour KNI·FD,',
-        '',
-        message,
-        '',
-        `— ${name}`,
-        company || null,
-        `E-mail : ${email}`,
-        `Besoin : ${need}`
-      ].filter((line) => line !== null);
-
-      const mailto = `mailto:knifuturedigital@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-
-      if (status) {
-        status.textContent = 'Votre messagerie s’ouvre avec le message pré-rempli. Si rien ne se passe, écrivez à knifuturedigital@gmail.com.';
-      }
-
-      try {
-        window.location.href = mailto;
-      } catch (error) {
-        window.open(mailto, '_blank', 'noopener');
-      }
+      const urls = buildBrandedMessage(data);
+      openInNewTab(urls.gmail);
+      if (status) status.textContent = 'Votre message est prêt dans Gmail (nouvel onglet). S’il ne s’ouvre pas, utilisez les liens ci-dessous.';
+      showFallbacks(urls);
     });
+
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener('click', () => {
+        if (status) status.textContent = '';
+        resetFallbacks();
+
+        const data = validateForm();
+        if (!data) return;
+
+        const urls = buildBrandedMessage(data);
+        openInNewTab(urls.whatsapp);
+        if (status) status.textContent = 'WhatsApp s’ouvre dans un nouvel onglet avec votre message prérempli. S’il ne s’ouvre pas, utilisez les liens ci-dessous.';
+        showFallbacks(urls);
+      });
+    }
 
     /* Préremplissage depuis l'URL : contact.html?need=...&formation=... */
     function prefillFromQuery() {
@@ -1577,8 +1660,22 @@ function bootstrap() {
   function initBackToTop() {
     const button = qs('#back-to-top');
     if (!button) return;
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      const startY = window.scrollY;
+      if (lenis) {
+        try { lenis.start(); } catch (error) { /* ignore */ }
+      }
       scrollToY(0, { duration: 1.35 });
+      /* Filet de sécurité : si le défilement fluide ne démarre pas, on remonte directement. */
+      window.setTimeout(() => {
+        if (startY > 0 && Math.abs(window.scrollY - startY) < 2) {
+          try {
+            if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+          } catch (error) { /* ignore */ }
+          if (window.scrollY > 0) window.scrollTo(0, 0);
+        }
+      }, 260);
     });
   }
 

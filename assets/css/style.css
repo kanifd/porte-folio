@@ -1125,14 +1125,23 @@ a.contact__plain:hover { color: var(--etincelle); }
 .need-chip input:focus-visible + span { outline: 2px solid var(--night); outline-offset: 3px; }
 .field--needs.has-error .need-chip span { border-color: var(--etincelle-deep); }
 
-.contact-form__submit { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 3px; }
+.contact-form__submit { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px; margin-top: 3px; }
 .cta-pill--submit { background: var(--etincelle); color: var(--night); padding: 15px 22px; }
 .cta-pill--submit:hover { background: var(--night); color: var(--cloud); }
 .cta-pill--submit .icon--blue { color: currentColor; }
 .cta-pill--submit .cta-pill__arrow { color: currentColor; }
-.contact-form__note { flex: 1; min-width: 170px; max-width: 235px; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+.contact-form__wa { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border: 1.5px solid var(--night); border-radius: var(--radius-pill); background: transparent; color: var(--night); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.contact-form__wa .icon { width: 16px; height: 16px; color: var(--signal-deep); transition: color 0.3s ease; }
+.contact-form__wa:hover { background: var(--night); color: var(--cloud); }
+.contact-form__wa:hover .icon { color: var(--signal); }
+.contact-form__wa:focus-visible { outline: 2px solid var(--night); outline-offset: 3px; }
+.contact-form__note { flex: 1 1 100%; min-width: 0; max-width: none; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
 .form-status { font-size: 13px; line-height: 1.5; color: var(--signal-deep); font-weight: 500; }
 .form-status:empty { display: none; }
+.form-fallback { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.form-fallback[hidden] { display: none; }
+.form-fallback__link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--signal-deep); border-bottom: 1px solid currentColor; text-decoration: none; transition: color 0.3s ease; }
+.form-fallback__link:hover { color: var(--night); }
 
 /* ═══════════════════════════════════════════════════════════════════════
    PIED DE PAGE — Nuit Profonde, grand wordmark cloud
@@ -1179,7 +1188,7 @@ a.contact__plain:hover { color: var(--etincelle); }
 .signal-link .icon--brand, .footer__socials .icon--brand { transition: none; }
 .signal-link:hover .icon--brand, .footer__socials a:hover .icon--brand { transform: none; }
 .footer__bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-top: 20px; border-top: 1px solid var(--hairline-dark); font-size: 11px; line-height: 1.4; color: var(--cloud-soft); }
-.footer__top-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--hairline-dark-strong); border-radius: var(--radius-pill); color: var(--cloud); font-size: 11px; line-height: 1.2; cursor: pointer; transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease; }
+.footer__top-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--hairline-dark-strong); border-radius: var(--radius-pill); color: var(--cloud); font-family: inherit; font-size: 11px; line-height: 1.2; text-decoration: none; cursor: pointer; transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease; }
 .footer__top-btn:hover { border-color: var(--etincelle); background: var(--etincelle); color: var(--night); }
 .footer__top-btn .icon { width: 12px; height: 12px; color: var(--etincelle); transform: rotate(45deg); transition: color 0.3s ease; }
 .footer__top-btn:hover .icon { color: var(--night); }
@@ -1456,6 +1465,7 @@ a.contact__plain:hover { color: var(--etincelle); }
   .contact-form__note { max-width: 100%; }
   .cta-pill--submit { width: 100%; justify-content: center; position: relative; }
   .cta-pill--submit .cta-pill__arrow { margin-left: auto; position: absolute; right: 20px; }
+  .contact-form__wa { width: 100%; justify-content: center; }
 
   .footer { border-radius: 32px 32px 0 0; padding-top: 44px; }
   .footer__top { grid-template-columns: 1fr; grid-template-areas: "brand" "tagline" "mail"; gap: 16px; padding-bottom: 26px; }

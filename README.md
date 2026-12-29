@@ -52,6 +52,8 @@ knifd-portfolio/
     │   ├── hero-scene.js       # Scène Three.js du hero d'accueil (« La Puce libérée » 3D) + API setScroll/dispose
     │   └── page-scene.js       # Scènes Three.js des mastheads internes (1 scène par page via data-scene)
     ├── images/
+    │   ├── logo-knifd.png      # Logo KNI·FD PNG 512 × 512 (fond Nuit) — joints aux messages préremplis
+    │   ├── og-knifd.png        # Image Open Graph / Twitter 1200 × 630 (aperçus de liens e-mail & WhatsApp)
     │   ├── about/              # portrait-knifd.jpg (720×900) + portrait-knifd-square.jpg (640×640, réserve)
     │   ├── academy/            # 9 photographies (960×600, un visuel par formation)
     │   ├── services/           # 8 photographies (960×600, un visuel par service)
@@ -107,8 +109,8 @@ Chaque page interne s'ouvre sur un **masthead Nuit** (sur-titre, titre en lignes
 | **Réalisations** `realisations.html` | 4 cas d'usage **« Projet de démonstration »** : relances de devis, atelier IA, reporting hebdomadaire, diagnostic de productivité | Scène 3D `realisations` (calques / cartes) + couche FX **calques flottants & timeline** (fenêtres en chargement, barre de progression Étincelle), cartes **sticky empilées** avec réduction progressive, mockups UI clairs animés (CSS/SVG), reveals, tilt — **sans bandeau marquee** sur cette page |
 | **Collaborer** `collaborer.html` | Méthode en **4 temps** : Écouter, Cadrer, Construire, Transmettre (diagramme 4 nœuds, livrable, CTA) | Scène 3D `collaborer` (chaîne de nœuds, lentille) + couche FX **chaîne de nœuds parcourue par un signal** (trace, halos), **pin + scrub** desktop (changement de slide, grand numéro, progression, tracé du diagramme), clic sur une étape pour s'y rendre, accordéon empilé sur mobile |
 | **Citations** `citations.html` | 4 principes : Rendre du temps, Commencer petit, L'humain décide, Kick Normal. | Scène 3D `citations` (guillemets & sphère, comètes le long de la courbe) + couche FX **guillemets & onde vocale** (barres animées, cercles pointillés), **onglets ARIA** (`role="tablist"`, flèches / Home / Fin), lecture automatique en vue (pause au survol / focus, coupée en mouvement réduit), carte Nuit, tilt 3D |
-| **Contact** `contact.html` | Coordonnées réelles : e-mail `knifuturedigital@gmail.com` copiable, **2 numéros** `+237 6 88 50 74 28` / `+237 6 72 09 66 40` avec liens **WhatsApp** (`wa.me`), « Yaoundé, Cameroun », **6 réseaux avec leur logo** (Threads, X, Facebook, YouTube, Instagram, GitHub) + formulaire en carte Nuage : nom, e-mail, entreprise, **10 besoins** (Formation à l'IA, Academy, Automatisation, Diagnostic, Site vitrine, Visuels publicitaires, Motion design, Filtre Snapchat, Boutique design & motion, Autre), message | Scène 3D `contact` (anneau & sphère, ondes qui pulsent) + couche FX **ondes radio & télégraphe** (anneaux concentriques, points/barres façon morse), validation accessible en français (erreurs reliées, focus première erreur), envoi par `mailto:`, copie de l'e-mail, **préremplissage par URL** et scroll doux vers le formulaire (voir § 6) |
-| **Footer** (commun) | Grand wordmark KNI·FD animé, navigation complète, devise, contact (`knifuturedigital@gmail.com`), **6 réseaux sociaux avec leur logo**, mentions, bouton « Haut de page » | Constellation, reveals, retour en haut lissé |
+| **Contact** `contact.html` | Coordonnées réelles : e-mail `knifuturedigital@gmail.com` copiable (lien Gmail prérempli), **2 numéros** `+237 6 88 50 74 28` / `+237 6 72 09 66 40` (`tel:` + liens **WhatsApp** `wa.me` avec message prérempli), « Yaoundé, Cameroun », **6 réseaux avec leur logo** (Threads, X, Facebook, YouTube, Instagram, GitHub) + formulaire en carte Nuage : nom, e-mail, entreprise, **10 besoins** (Formation à l'IA, Academy, Automatisation, Diagnostic, Site vitrine, Visuels publicitaires, Motion design, Filtre Snapchat, Boutique design & motion, Autre), message | Scène 3D `contact` (anneau & sphère, ondes qui pulsent) + couche FX **ondes radio & télégraphe** (anneaux concentriques, points/barres façon morse), validation accessible en français (erreurs reliées, focus première erreur), envoi **Gmail web prérempli** (nouvel onglet) ou **WhatsApp prérempli**, liens de secours (Gmail, WhatsApp, messagerie `mailto:`) affichés après envoi, copie de l'e-mail, **préremplissage par URL** et scroll doux vers le formulaire (voir § 6) |
+| **Footer** (commun) | Grand wordmark KNI·FD animé, navigation complète, devise, contact (`knifuturedigital@gmail.com`, lien Gmail prérempli), **6 réseaux sociaux avec leur logo**, mentions, lien « Haut de page » (`<a href="#top">` + défilement lissé avec filet de sécurité) | Constellation, reveals, retour en haut robuste (fallback natif sans JS, fallback JS si le scroll fluide ne démarre pas) |
 
 **Navigation** : pill flottante centrée (logo + 8 liens : Accueil, À propos, Services, Academy, Compétences, Réalisations, Collaborer, Citations + CTA Contact orange). La page active est marquée par un point orange (rendu côté HTML). Menu plein écran ≤ 960 px avec piège de focus, fermeture par Échap, retour du focus sur le bouton, coordonnées directes en pied de menu (e-mail + premier téléphone).
 
@@ -183,21 +185,23 @@ Le contenu éditorial provient de `ENTREPRISE\projet personnel.txt` et de la cha
 | Réalisations | 4 « Projets de démonstration » (aucun client réel, aucun chiffre d'affaires) | Page Réalisations |
 | Citations | 4 principes de travail signés « KNI·FD » (pas des témoignages clients attribués) | Page Citations |
 | Formations | Catalogue sans prix, dates ni durées chiffrées | Page Academy |
-| URL canonique / `og:url` / `og:image` / `twitter:card` | Non renseignés (domaine inconnu) | À ajouter dans le `<head>` de chaque page |
+| URL canonique / `og:url` / `og:image` / `twitter:card` | `og:url`, `og:image` (`https://kanifd.github.io/porte-folio/assets/images/og-knifd.png`), `twitter:card` (`summary_large_image`) et `twitter:image` sont renseignés pour le site publié sur GitHub Pages ; `<link rel="canonical">` reste à ajouter | `<head>` de chaque page (généré depuis `Temp\opencode\v3\shared.mjs`, `SITE_URL` / `OG_IMAGE_URL`) |
 
 **Coordonnées et réseaux (renseignés)** :
 
 | Canal | Valeur | Où |
 |---|---|---|
-| E-mail | `knifuturedigital@gmail.com` | Section Contact (`mailto:` + bouton copier), CTA bands, footer, formulaire (`mailto:`), JSON-LD |
+| E-mail | `knifuturedigital@gmail.com` | Section Contact (lien Gmail prérempli + bouton copier), CTA bands (« Ou écrire directement »), footer, menu mobile, formulaire (Gmail / WhatsApp / `mailto:` de secours), JSON-LD |
 | Fondateur / nom public | Kani Fosso Durandal | Page À propos (titre, meta, masthead, légende du portrait, intro), JSON-LD (`founder`) |
-| Téléphone / WhatsApp | `+237 6 88 50 74 28` (`tel:+237688507428`, `https://wa.me/237688507428`) et `+237 6 72 09 66 40` (`tel:+237672096640`, `https://wa.me/237672096640`) | Section Contact (2 lignes + liens WhatsApp), menu mobile (1er numéro), JSON-LD (`contactPoint`) |
+| Téléphone / WhatsApp | `+237 6 88 50 74 28` (`tel:+237688507428`, `https://wa.me/237688507428?text=…`) et `+237 6 72 09 66 40` (`tel:+237672096640`, `https://wa.me/237672096640?text=…`) | Section Contact (2 lignes + liens WhatsApp avec message prérempli et icône), menu mobile (1er numéro), JSON-LD (`contactPoint`) |
 | Adresse | « Yaoundé, Cameroun » + « Missions à distance, partout dans le monde » | Hero (« Basé à Yaoundé »), mastheads, About, section Contact, footer, JSON-LD |
 | Réseaux | Threads, X, Facebook, YouTube, Instagram, GitHub (`https://github.com/kanifd`) (liens complets dans `SOCIALS`, symboles `#i-threads`, `#i-x`, `#i-facebook`, `#i-youtube`, `#i-instagram`, `#i-github`) | Section Contact (6 liens avec logo), footer (`.footer__socials` avec logo), JSON-LD (`sameAs`) |
 
 Les liens externes s'ouvrent dans un nouvel onglet (`target="_blank" rel="noopener"`) avec un complément masqué « (nouvel onglet) » pour les lecteurs d'écran.
 
-**Formulaire de contact** : il n'y a **pas de backend**. À la soumission valide, un lien `mailto:` est ouvert avec objet et corps pré-remplis (nom, e-mail, entreprise, besoin, message). Pour un envoi serveur (Formspree, Netlify Forms, API maison…), remplacer la construction `mailto:` dans `initContactForm()` (`assets/js/main.js`).
+**Liens de contact (Gmail web / WhatsApp)** : les navigateurs sans client de messagerie par défaut ignorent silencieusement `mailto:`. Tous les liens e-mail visibles (section Contact, footer, menu mobile, bandeaux CTA « Ou écrire directement ») ouvrent donc **Gmail web dans un nouvel onglet** avec destinataire, objet `[Site KNI·FD] …` et corps préremplis : bloc de marque KNI·FD (barre, mention « Message envoyé depuis le site », URL `https://kanifd.github.io/porte-folio/` et lien vers le logo PNG `assets/images/logo-knifd.png`). Les liens WhatsApp (`wa.me`) et les boutons du formulaire embarquent le même bloc de marque ; l'aperçu de lien WhatsApp affiche le logo via `og:image`. `mailto:` n'est conservé qu'en lien de secours facultatif dans le formulaire.
+
+**Formulaire de contact** : il n'y a **pas de backend**. À la soumission valide, « Envoyer un message » ouvre **Gmail web prérempli dans un nouvel onglet** (objet `[Site KNI·FD] <besoin> — <nom>`, corps brandé avec coordonnées, URL du site et lien logo) ; le bouton secondaire **« Envoyer sur WhatsApp »** ouvre `wa.me/237688507428` avec le même message prérempli. Après envoi, trois liens de secours s'affichent sous le statut (« Ouvrir dans Gmail », « Envoyer sur WhatsApp », « Ouvrir ma messagerie » en `mailto:`) au cas où l'onglet serait bloqué. La validation accessible (nom, e-mail, besoin, message ≥ 10 caractères) est commune aux deux boutons. Pour un envoi serveur (Formspree, Netlify Forms, API maison…), remplacer `buildBrandedMessage()` / `openInNewTab()` dans `initContactForm()` (`assets/js/main.js`). Les constantes `SITE_URL`, `BRAND_LOGO_URL`, `BRAND_BAR` de `main.js` doivent rester alignées avec `SITE_URL`, `LOGO_URL` et `directMessage()` de `Temp\opencode\v3\shared.mjs` (générateur, source des pages HTML).
 
 **Préremplissage par URL** : `contact.html?need=academy&formation=saas-ia` coche la puce « Academy », pré-remplit le message avec le titre de la formation et fait défiler la page jusqu'au formulaire (avec pulsation visuelle). `contact.html?need=site-vitrine` présélectionne le besoin correspondant.
 
@@ -229,6 +233,7 @@ QA automatisée sous **Microsoft Edge headless** via Playwright (`playwright-cor
 - **Responsive** : 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, 320 × 568. Mastheads sans débordement à toutes les largeurs (`maxRight < largeur`, `overflow = 0`), cartes et grilles adaptées, menu mobile complet (ouverture, focus, Échap, clic lien), footer réseaux alignés à gauche sous 760 px, couches FX de masthead masquées sous 900 px (HUD accueil sous 960 px).
 - **États dégradés** : `prefers-reduced-motion: reduce` sur l'accueil et une page interne (pas d'intro, pas de rideau, contenus visibles, scène figée), WebGL bloqué (classe `no-webgl`, fallback SVG affiché, canvas masqué), `file://` (classe `file-fallback`, contenus et images visibles), hash direct `index.html#main` (intro sautée, pas de verrouillage), skip-link clavier (focus `<main>`).
 - **Chargement** : GSAP / ScrollTrigger / ScrollToPlugin / SplitText / Lenis / Three.js et polices servis localement (aucune requête externe, aucun CDN).
+- **Liens de contact & messages brandés** (desktop 1440 × 900 et mobile 390 × 844, Gmail/WhatsApp interceptés en QA) : 0 `href="mailto:"` dans les pages rendues ; « Ou écrire directement » (bandeaux CTA), e-mail de la section Contact, e-mail du footer et du menu mobile ouvrent tous Gmail web dans un nouvel onglet avec objet `[Site KNI·FD]` et corps brandé (URL du site + lien logo) ; liens WhatsApp des 2 numéros avec `?text=` brandé et icône `#i-whatsapp` ; formulaire valide → Gmail prérempli (onglet) + statut + 3 liens de secours (`Gmail`, `WhatsApp`, `mailto:`), bouton « Envoyer sur WhatsApp » → `wa.me/237688507428?text=` prérempli ; validation vide → erreurs + focus inchangés ; « Haut de page » (`<a href="#top">`) : `scrollY` 1564 → 0 (desktop) et 2406 → 0 (mobile) ; 0 erreur console, 0 débordement horizontal ; `og:image` / `twitter:image` = `og-knifd.png` (1200 × 630), `logo-knifd.png` (512 × 512).
 
 ---
 
@@ -236,9 +241,11 @@ QA automatisée sous **Microsoft Edge headless** via Playwright (`playwright-cor
 
 Déposer le dossier `knifd-portfolio/` tel quel sur n'importe quel hébergement statique (Netlify, Vercel, GitHub Pages, Cloudflare Pages, OVH, cPanel…). Servir en **HTTPS** de préférence. Aucun build, aucune variable d'environnement. La page d'entrée est `index.html`.
 
+Site publié sur GitHub Pages : **https://kanifd.github.io/porte-folio/** (dépôt `https://github.com/kanifd/porte-folio`, branche `main`, racine `/`).
+
 Après mise en ligne :
 1. valider les derniers placeholders du § 7 (délai de réponse, année, mention « démonstration ») ;
-2. ajouter dans le `<head>` de chaque page : `<link rel="canonical">`, `og:url`, `og:image` (1200 × 630) et `twitter:card` ;
+2. si le domaine change : mettre à jour `SITE_URL` dans `Temp\opencode\v3\shared.mjs` (et `SITE_URL` / `BRAND_LOGO_URL` dans `assets/js/main.js`), régénérer les pages (`node build-v3.mjs`), puis ajouter `<link rel="canonical">` dans `head()` ;
 3. mettre à jour le champ `url` des blocs JSON-LD si un domaine propre est utilisé ;
 4. vérifier le rendu dans les principaux navigateurs (Chrome, Edge, Firefox, Safari) et sur un vrai mobile.
 
