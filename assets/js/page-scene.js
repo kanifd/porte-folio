@@ -370,7 +370,7 @@ export function initPageScene(canvas, options = {}) {
 
   function computeLayout() {
     const width = host.clientWidth || window.innerWidth;
-    const height = host.clientHeight || window.innerHeight;
+    const height = host.clientHeight || window.innerHeight || 1;
     const aspect = width / Math.max(height, 1);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 720 ? 1.4 : 1.6));
@@ -387,16 +387,34 @@ export function initPageScene(canvas, options = {}) {
       layout.x = 2.55;
       layout.y = 0.7;
       layout.scale = 0.86;
-    } else if (aspect >= 0.8) {
-      camera.position.z = 10.9;
-      layout.x = 1.55;
-      layout.y = 1.55;
-      layout.scale = 0.72;
     } else {
-      camera.position.z = 11.6;
-      layout.x = 0.55;
-      layout.y = 2.05;
-      layout.scale = 0.62;
+      /* Portrait / carré : l'objet-signal occupe la bande libre au-dessus du titre.
+         On mesure la position réelle du contenu pour un cadrage généreux et sans chevauchement. */
+      const compact = aspect < 0.8;
+      camera.position.z = compact ? 11.4 : 10.9;
+      const pxPerWorld = height / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z);
+      const hostRect = host.getBoundingClientRect();
+      const hero = host.parentElement;
+      const inner = hero ? hero.querySelector('.page-hero__inner') : null;
+      let bandTop = height * 0.12;
+      let bandBottom = height * 0.46;
+      if (inner) {
+        const innerTop = inner.getBoundingClientRect().top - hostRect.top;
+        if (innerTop > 130) {
+          bandTop = Math.min(innerTop * 0.24, 96);
+          bandBottom = innerTop - (compact ? 10 : 16);
+        }
+      }
+      if (bandBottom - bandTop < 110) {
+        bandTop = height * 0.12;
+        bandBottom = bandTop + 110;
+      }
+      const bandHeight = Math.max(110, bandBottom - bandTop);
+      const center = (bandTop + bandBottom) / 2;
+      layout.x = 0;
+      layout.y = (height / 2 - center) / pxPerWorld;
+      const fit = Math.min((bandHeight * 0.86) / (4.0 * pxPerWorld), (width * 0.84) / (4.0 * pxPerWorld));
+      layout.scale = Math.max(0.4, Math.min(compact ? 0.92 : 1.0, fit));
     }
 
     camera.updateProjectionMatrix();
@@ -510,15 +528,20 @@ export function initPageScene(canvas, options = {}) {
   }
 
   /* ───────────── Événements ───────────── */
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
   function onPointerMove(event) {
-    pointer.tx = (event.clientX / window.innerWidth) * 2 - 1;
-    pointer.ty = -((event.clientY / window.innerHeight) * 2 - 1);
+    pointer.tx = Math.max(-1, Math.min(1, (event.clientX / window.innerWidth) * 2 - 1));
+    pointer.ty = Math.max(-1, Math.min(1, -((event.clientY / window.innerHeight) * 2 - 1)));
+  }
+  function onPointerReset(event) {
+    if (event && event.pointerType && event.pointerType !== 'touch') return;
+    pointer.tx = 0;
+    pointer.ty = 0;
   }
 
-  if (!reducedMotion && finePointer) {
+  if (!reducedMotion) {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerReset, { passive: true });
+    window.addEventListener('pointercancel', onPointerReset, { passive: true });
   }
   window.addEventListener('scroll', readScroll, { passive: true });
   document.addEventListener('visibilitychange', syncRunning);
@@ -581,10 +604,17 @@ export function initPageScene(canvas, options = {}) {
     get running() {
       return running;
     },
+    resize() {
+      computeLayout();
+      if (reducedMotion) renderFrame(2.2);
+      else if (!running) renderFrame(time);
+    },
     dispose() {
       stop();
       cancelAnimationFrame(resizeRaf);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerReset);
+      window.removeEventListener('pointercancel', onPointerReset);
       window.removeEventListener('scroll', readScroll);
       document.removeEventListener('visibilitychange', syncRunning);
       window.removeEventListener('resize', onResize);

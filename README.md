@@ -236,6 +236,18 @@ QA automatisée sous **Microsoft Edge headless** via Playwright (`playwright-cor
 - **Chargement** : GSAP / ScrollTrigger / ScrollToPlugin / SplitText / Lenis / Three.js et polices servis localement (aucune requête externe, aucun CDN).
 - **Liens de contact & messages brandés** (desktop 1440 × 900 et mobile 390 × 844, Gmail/WhatsApp interceptés en QA) : 0 `href="mailto:"` dans les pages rendues ; « Ou écrire directement » (bandeaux CTA), e-mail de la section Contact, e-mail du footer et du menu mobile ouvrent tous Gmail web dans un nouvel onglet avec objet `[Site KNI·FD]` et corps brandé (URL du site + lien logo) ; liens WhatsApp des 2 numéros avec `?text=` brandé et icône `#i-whatsapp` ; formulaire valide → Gmail prérempli (onglet) + statut + 3 liens de secours (`Gmail`, `WhatsApp`, `mailto:`), bouton « Envoyer sur WhatsApp » → `wa.me/237688507428?text=` prérempli ; validation vide → erreurs + focus inchangés ; « Haut de page » (`<a href="#top">`) : `scrollY` 1564 → 0 (desktop) et 2406 → 0 (mobile) ; 0 erreur console, 0 débordement horizontal ; `og:image` / `twitter:image` = `og-knifd.png` (1200 × 630), `logo-knifd.png` (512 × 512).
 
+### Tests mobile immersif (vérifiés automatiquement)
+
+Scénarios testés sous **Microsoft Edge headless** (viewport 390×844, 360×640, 844×390 landscape, 768×1024 tablet, 320×568 tiny) :
+
+- **Accueil** : hero 3D pinné plein écran, HUD orbital visible, scroll jusqu'au map/focus/CTA — la navigation reste au-dessus, le rail de progression visible à droite, le hero se relâche après l'effet de parallaxe.
+- **Compétences** : rail horizontal épinglé, cartes full-width `min(80vw, 420px)`, scrubs visuel correct, pas de débordement horizontal.
+- **Réalisations** : cartes sticky, parallaxe body/scale/rotationX, mockups visibles, 0 overflow.
+- **Collaborer** : panneau compact épinglé, 4 étapes scrubées (~2,4 écrans), slide contenu centré, nombre et diagramme visibles, CTA accessible.
+- **Pages internes** (Services, À propos, Academy, Citations, Contact) : mastheads pleine hauteur `min-height: max(100svh, 640px)` (mobile portrait) ou `max(100svh, 700px)` (≤760px), FX visibles et recentrés par type, 0 overflow.
+- **Fallbacks** : `prefers-reduced-motion` → `.page-fx` visible, intro désactivée, collab accordéon fonctionnel ; `file://` → fallback SVG, contenus lisibles ; `no-js` → navigation et contenus statiques accessibles.
+- **Nav auto-hide** : masqué (`opacity: 0`) au scroll descendant après y ≥ 140, réapparaît au scroll montant ; menu s'ouvre en plein écran ≤ 960px.
+
 ---
 
 ## 10. Déploiement

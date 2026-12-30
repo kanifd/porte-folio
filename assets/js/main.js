@@ -64,6 +64,7 @@ if (!gsap || !ScrollTrigger || !ScrollToPlugin) {
 }
 
 function bootstrap() {
+  if (typeof ScrollTrigger.config === 'function') ScrollTrigger.config({ ignoreMobileResize: true });
   const hasSplit = !!SplitText && !reduceMotion;
   const intro = qs('#intro');
   const currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -755,13 +756,52 @@ function bootstrap() {
         if (heroScene) heroScene.setScroll(0);
       };
     });
+
+    /* Mobile / tablette tactile : même pin + scrub, plus court, pour libérer la puce au scroll */
+    mm.add('(max-width: 960px) and (prefers-reduced-motion: no-preference)', () => {
+      const heroPin = qs('.hero__pin');
+      if (!heroPin) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: () => '+=' + Math.round(window.innerHeight * 0.62),
+          pin: heroPin,
+          pinSpacing: true,
+          scrub: 0.55,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate(self) {
+            if (heroScene) heroScene.setScroll(self.progress);
+          },
+          onLeave() {
+            if (heroScene) heroScene.setScroll(1);
+          },
+          onLeaveBack() {
+            if (heroScene) heroScene.setScroll(0);
+          }
+        }
+      });
+
+      tl.to('.hero__copy', { yPercent: -10, opacity: 0.04, ease: 'none' }, 0)
+        .to('.hero__render', { yPercent: -6, scale: 1.06, ease: 'none' }, 0)
+        .to('.hero__banner', { y: -16, opacity: 0, ease: 'none' }, 0)
+        .to('.hero__scroll', { opacity: 0, ease: 'none' }, 0)
+        .to('.hero__hud', { rotation: 32, ease: 'none' }, 0);
+
+      return () => {
+        if (heroScene) heroScene.setScroll(0);
+        gsap.set('.hero__hud', { clearProps: 'rotation' });
+      };
+    });
   }
 
   /* ═════════════════════════════════════════════════════════════════════
      MASTHEAD — parallaxe de sortie au scroll
      ═════════════════════════════════════════════════════════════════════ */
   function setupMastheadScroll() {
-    mm.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       const hero = qs('.page-hero');
       if (!hero) return;
       const inner = qs('.page-hero__inner', hero);
@@ -792,7 +832,7 @@ function bootstrap() {
      COMPÉTENCES — rail horizontal épinglé (desktop)
      ═════════════════════════════════════════════════════════════════════ */
   function setupSkillsScroll() {
-    mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', () => {
+    const initRail = () => {
       const track = qs('#skills-track');
       const pin = qs('.skills__pin');
       const section = qs('.skills');
@@ -801,12 +841,13 @@ function bootstrap() {
       const countEl = qs('#skills-count');
       const progressEl = qs('#skills-progress');
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      const cardCount = Math.max(1, qsa('.skill-card', track).length || 1);
       let currentNum = 0;
 
       const syncHud = (progress) => {
         const p = clamp(progress, 0, 1);
         if (progressEl) progressEl.style.transform = `scaleX(${p})`;
-        const n = clamp(Math.ceil(p * 5 - 0.0001), 1, 5);
+        const n = clamp(Math.ceil(p * cardCount - 0.0001), 1, cardCount);
         if (countEl && n !== currentNum) {
           currentNum = n;
           countEl.textContent = String(n).padStart(2, '0');
@@ -845,7 +886,12 @@ function bootstrap() {
         if (countEl) countEl.textContent = '01';
         if (progressEl) progressEl.style.transform = 'scaleX(0)';
       };
-    });
+    };
+
+    mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', initRail);
+    /* Mobile portrait / tablette : le rail horizontal reste épinglé et scrubbé au doigt.
+       Les téléphones en paysage très bas (<= 500px de haut) gardent la liste verticale. */
+    mm.add('(max-width: 960px) and (min-height: 501px) and (prefers-reduced-motion: no-preference)', initRail);
   }
 
   /* ═════════════════════════════════════════════════════════════════════
@@ -885,6 +931,83 @@ function bootstrap() {
           );
         }
       });
+    });
+
+    /* Mobile / tablette : cartes en flux vertical, mais relief, parallaxe des maquettes
+       et numéros fantômes animés au scroll pour retrouver la profondeur du stacking desktop. */
+    mm.add('(max-width: 860px) and (prefers-reduced-motion: no-preference)', () => {
+      const cards = qsa('.case-card');
+      if (!cards.length) return;
+      const tweens = [];
+
+      cards.forEach((card) => {
+        const body = qs('.case-card__body', card);
+        const visual = qs('.case-card__visual', card);
+        const mock = qs('.mock', card);
+        const ghost = qs('.case-card__ghost', card);
+
+        if (body) {
+          tweens.push(gsap.fromTo(body,
+            { y: 42, scale: 0.962, rotationX: 3.2, transformPerspective: 900 },
+            {
+              y: 0,
+              scale: 1,
+              rotationX: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 96%',
+                end: 'top 48%',
+                scrub: 0.6,
+                invalidateOnRefresh: true
+              }
+            }
+          ));
+        }
+        if (mock) {
+          tweens.push(gsap.fromTo(mock, { y: 18 }, {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+              invalidateOnRefresh: true
+            }
+          }));
+        }
+        if (ghost) {
+          tweens.push(gsap.fromTo(ghost, { y: 18, x: 8 }, {
+            y: -18,
+            x: -8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: visual || card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+              invalidateOnRefresh: true
+            }
+          }));
+        }
+      });
+
+      return () => {
+        tweens.forEach((tween) => {
+          if (tween.scrollTrigger) tween.scrollTrigger.kill();
+          tween.kill();
+        });
+        cards.forEach((card) => {
+          const body = qs('.case-card__body', card);
+          const visual = qs('.case-card__visual', card);
+          const mock = qs('.mock', card);
+          const ghost = qs('.case-card__ghost', card);
+          [body, visual, mock, ghost].forEach((el) => {
+            if (el) gsap.set(el, { clearProps: 'transform' });
+          });
+        });
+      };
     });
   }
 
@@ -954,7 +1077,7 @@ function bootstrap() {
   }
 
   function setupCollabScroll() {
-    mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', () => {
+    const initPin = (endFactor) => () => {
       const section = qs('#collaborer');
       const pin = qs('.collab__pin');
       if (!section || !pin || !modules.collab) return;
@@ -966,7 +1089,7 @@ function bootstrap() {
       const trigger = ScrollTrigger.create({
         trigger: section,
         start: 'top top',
-        end: () => '+=' + Math.round(window.innerHeight * 3.2),
+        end: () => '+=' + Math.round(window.innerHeight * endFactor),
         pin,
         pinSpacing: true,
         anticipatePin: 1,
@@ -995,7 +1118,11 @@ function bootstrap() {
         state.collab.trigger = null;
         if (modules.collab) modules.collab.applyStep(0, false);
       };
-    });
+    };
+
+    mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', initPin(3.2));
+    /* Mobile portrait / tablette : panneau épinglé compact, 4 temps scrubbés au doigt */
+    mm.add('(max-width: 960px) and (min-height: 501px) and (prefers-reduced-motion: no-preference)', initPin(2.4));
   }
 
   /* ═════════════════════════════════════════════════════════════════════
@@ -1849,6 +1976,57 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
+     NAVIGATION MOBILE — la barre s'efface au scroll vers le bas, revient au scroll vers le haut
+     ═════════════════════════════════════════════════════════════════════ */
+  function initMobileNavAutoHide() {
+    if (reduceMotion) return;
+    const navWrap = qs('.nav-wrap');
+    if (!navWrap) return;
+    const mq = window.matchMedia('(max-width: 960px)');
+    let hidden = false;
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const apply = (hide) => {
+      if (hide === hidden) return;
+      hidden = hide;
+      gsap.to(navWrap, {
+        y: hide ? -88 : 0,
+        autoAlpha: hide ? 0 : 1,
+        duration: hide ? 0.32 : 0.4,
+        ease: hide ? 'power2.in' : 'power3.out',
+        overwrite: 'auto'
+      });
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const y = window.scrollY;
+        const delta = y - lastY;
+        lastY = y;
+        if (!mq.matches || state.menuOpen || state.introLocked || state.transitionBusy || html.classList.contains('is-intro') || html.classList.contains('is-locked')) {
+          apply(false);
+          return;
+        }
+        if (y < 140) apply(false);
+        else if (delta > 8) apply(true);
+        else if (delta < -8) apply(false);
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', () => {
+        lastY = window.scrollY;
+        apply(false);
+      });
+    }
+  }
+
+  /* ═════════════════════════════════════════════════════════════════════
      TITRES EN LIGNES (SplitText) — après chargement des polices
      ═════════════════════════════════════════════════════════════════════ */
   let splitInitialized = false;
@@ -1902,6 +2080,8 @@ function bootstrap() {
   }
 
   function afterFonts() {
+    if (heroScene && typeof heroScene.resize === 'function') heroScene.resize();
+    if (pageScene && typeof pageScene.resize === 'function') pageScene.resize();
     initLineReveals();
     ScrollTrigger.refresh();
     scrollToInitialHash();
@@ -1921,6 +2101,7 @@ function bootstrap() {
   initTilt();
   initCursorSignal();
   initMastheadPointer();
+  initMobileNavAutoHide();
 
   prepareHero();
   setupReveals();

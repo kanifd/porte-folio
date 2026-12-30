@@ -1284,47 +1284,8 @@ a.contact__plain:hover { color: var(--etincelle); }
   .hero__lede { max-width: 360px; font-size: 17px; }
   .hero__scroll { bottom: 10px; }
 
-  /* Compétences → cartes empilées */
-  .skills { padding-block: var(--section-space) 8px; }
-  .skills__pin { height: auto; min-height: 0; display: block; overflow: visible; padding-top: 0; }
-  .skills__track {
-    display: flex; flex-direction: column; align-items: stretch; gap: 18px;
-    width: min(calc(100% - 2 * var(--gutter)), var(--page-max));
-    margin-inline: auto; padding-inline: 0; transform: none !important;
-  }
-  .skills__intro { width: 100%; padding-right: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; margin-bottom: 20px; }
-  .skills__intro .overline { margin-top: 22px; }
-  .skills__title { font-size: clamp(2.1rem, 5.4vw, 3.2rem); max-width: 13em; }
-  .skills__desc { max-width: 480px; margin-top: 18px; }
-  .skills__hint, .skills__hud { display: none; }
-  .skill-card { width: 100%; height: auto; min-height: 0; padding: clamp(26px, 5vw, 46px); border-radius: clamp(34px, 6vw, 46px); }
-  .skill-card__art { height: 108px; margin-bottom: 22px; padding-bottom: 0; }
-  .skill-card__tags { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--hairline); }
-  .quality-list { margin-top: 24px; }
-
-  /* Collaborer → flux vertical (plus de pin) */
-  .collab__pin { height: auto; min-height: 0; padding: 0; }
-  .collab__panel {
-    height: auto; display: flex; flex-direction: column; gap: 24px;
-    padding: 92px var(--gutter) 46px; border-radius: 40px 40px 0 0;
-  }
-  .collab__side { display: block; width: 100%; max-width: 640px; margin-inline: auto; }
-  .collab__side .section-index { margin-bottom: 22px; }
-  .collab__heading { max-width: 11em; margin-bottom: 14px; }
-  .collab__intro { max-width: 480px; }
-  .collab__steps { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; margin-top: 26px; padding-top: 0; border-top: 0; }
-  .collab__steps li:nth-last-child(-n + 2) { border-bottom: 0; }
-  .collab-step { padding: 11px 0; }
-  .collab-step:hover, .collab-step.is-active { padding-left: 0; }
-  .collab__progress { max-width: none; margin-top: 8px; }
-  .collab__stage { width: 100%; max-width: 640px; margin-inline: auto; }
-  .collab__diagram, .collab__big-num { display: none; }
-  .collab__slides { flex: none; margin-top: 8px; align-items: start; }
-  .collab-slide { align-self: start; max-width: 560px; }
-  .collab-slide h3 { font-size: clamp(2.05rem, 6.6vw, 3.2rem); }
-  .collab-slide > p:not(.collab-slide__tag):not(.collab-slide__deliverable) { font-size: 16px; }
-  .collab-slide__deliverable { margin-top: 20px; }
-  .collab__cta { margin-top: 24px; }
+  /* Compétences & Collaborer : les versions tactiles épinglées sont définies
+     dans le bloc « Expérience mobile immersive » en fin de feuille. */
 
   /* Formulaire / citations / footer */
   .quotes__layout { grid-template-columns: 1fr; gap: 30px; }
@@ -1566,10 +1527,9 @@ html.no-js .constellation__line { stroke-dasharray: none !important; stroke-dash
 /* ═══════════════════════════════════════════════════════════════════════
    REPLIS SANS PIN — mouvement réduit (desktop), file:// et sans script
    ═══════════════════════════════════════════════════════════════════════ */
-@media (min-width: 961px) {
-  html.reduce-motion .skills,
-  html.file-fallback .skills,
-  html.no-js .skills { padding-block: var(--section-space) 20px; }
+html.reduce-motion .skills,
+html.file-fallback .skills,
+html.no-js .skills { padding-block: var(--section-space) 20px; }
   html.reduce-motion .skills__pin,
   html.file-fallback .skills__pin,
   html.no-js .skills__pin { height: auto; min-height: 0; display: block; overflow: visible; padding-top: 0; }
@@ -1607,10 +1567,9 @@ html.no-js .constellation__line { stroke-dasharray: none !important; stroke-dash
   html.reduce-motion .skill-card__tags,
   html.file-fallback .skill-card__tags,
   html.no-js .skill-card__tags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--hairline); }
-  html.reduce-motion .quality-list,
-  html.file-fallback .quality-list,
-  html.no-js .quality-list { margin-top: 26px; }
-}
+html.reduce-motion .quality-list,
+html.file-fallback .quality-list,
+html.no-js .quality-list { margin-top: 26px; }
 
 html.file-fallback .collab__pin,
 html.no-js .collab__pin { height: auto; min-height: 0; padding: 0; }
@@ -2149,6 +2108,224 @@ html.has-cursor .cursor-signal.is-hover { width: 46px; height: 46px; margin: -23
   .hero__eyebrow { font-size: 10px; }
   .offer-card__top, .course-card__top { align-items: flex-start; }
   .cta-pill--lg { white-space: normal; text-align: left; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   EXPÉRIENCE MOBILE IMMERSIVE — ≤ 960 px (portrait & tablette)
+   Hero épinglé + HUD, mastheads pleine hauteur, FX visibles, rail skills,
+   panneau Collaborer scrubbé, cartes Réalisations en relief, rail de scroll.
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1179px) {
+  .scroll-rail {
+    position: fixed; right: 5px; top: 50%; z-index: 80;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 0; pointer-events: none; background: none; border: 0;
+  }
+  .scroll-rail__label { display: none; }
+  .scroll-rail__track { height: 46px; width: 2px; }
+  .scroll-rail__nodes { gap: 5px; }
+  .scroll-rail__nodes i { width: 4px; height: 4px; }
+}
+
+@media (max-width: 960px) {
+  /* ── Hero : la puce 3D en grand, HUD centré, le tout libéré au scroll ── */
+  .hero__hud {
+    display: block;
+    right: auto;
+    top: calc(var(--hero-chip-y, 32%) - var(--hero-hud-size, min(84vw, 360px)) * 0.5);
+    left: calc(var(--hero-chip-x, 50%) - var(--hero-hud-size, min(84vw, 360px)) * 0.5);
+    width: var(--hero-hud-size, min(84vw, 360px)); height: auto;
+    transform: none;
+    opacity: 0.85;
+  }
+  .hero__meta { display: none; }
+  .hero__container { padding-top: 88px; padding-bottom: 34px; }
+  .hero__title { font-size: clamp(2.9rem, 12.4vw, 4.6rem); line-height: 0.92; }
+  .hero__lede { font-size: 16.5px; }
+  .hero__edge { background: radial-gradient(150% 70% at 50% 100%, rgba(11, 24, 51, 0.88) 0%, rgba(11, 24, 51, 0.4) 48%, rgba(11, 24, 51, 0) 74%); }
+
+  /* ── Skills : rail horizontal épinglé, cartes tactiles ── */
+  .skills { padding-block: 0; }
+  .skills__pin { height: 100svh; min-height: 540px; display: flex; align-items: center; overflow: hidden; padding-top: 68px; }
+  .skills__track {
+    display: flex; flex-direction: row; align-items: stretch; gap: 14px;
+    width: max-content; margin-inline: 0; padding-inline: var(--gutter);
+    transform: none;
+  }
+  .skills__intro {
+    width: min(80vw, 400px); padding-right: 6px; margin-bottom: 0;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  }
+  .skills__intro .overline { margin-top: 0; }
+  .skills__title { font-size: clamp(2rem, 6.4vw, 2.9rem); line-height: 1.05; max-width: 12em; }
+  .skills__desc { max-width: 100%; margin-top: 16px; font-size: 15px; line-height: 1.55; }
+  .skills__hint { display: flex; margin-top: 26px; }
+  .skills__hint-line { width: 64px; }
+  .skills__hud { display: flex; bottom: 16px; }
+  .skills__hud-line { width: 64px; }
+  .skill-card {
+    width: min(80vw, 420px); height: min(70svh, 540px); min-height: 400px;
+    padding: clamp(22px, 5.4vw, 34px); border-radius: 32px;
+  }
+  .skill-card__top { margin-bottom: 12px; }
+  .skill-card__art { height: clamp(68px, 9.5svh, 92px); margin-bottom: 16px; padding-bottom: 0; }
+  .skill-card__title { font-size: clamp(1.4rem, 4.4vw, 1.75rem); margin-bottom: 8px; }
+  .skill-card__desc { font-size: 15px; line-height: 1.5; }
+  .skill-card__tags { margin-top: auto; padding-top: 14px; gap: 6px; }
+  .quality-list { margin-top: auto; }
+  .quality-list li { font-size: 14px; padding: 9px 0; }
+
+  /* ── Collaborer : panneau épinglé compact, 4 temps scrubbés ── */
+  .collab__pin { height: 100svh; min-height: 560px; padding: 70px 10px 10px; }
+  .collab__panel {
+    height: 100%; display: flex; flex-direction: column; gap: 12px;
+    padding: 20px 16px 14px; border-radius: 30px;
+  }
+  .collab__side { display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: none; margin-inline: 0; }
+  .collab__side .section-index { margin-bottom: 8px; }
+  .collab__heading { font-size: clamp(1.5rem, 5.4vw, 2.1rem); line-height: 1.04; max-width: 14em; margin-bottom: 6px; }
+  .collab__intro { font-size: 13px; line-height: 1.45; max-width: 100%; }
+  .collab__steps {
+    width: 100%; max-width: none; margin-top: 10px; padding-top: 8px;
+    border-top: 1px solid var(--hairline-dark);
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px;
+  }
+  .collab__steps li { border-bottom: 1px solid var(--hairline-dark); }
+  .collab__steps li:nth-last-child(-n + 2) { border-bottom: 0; }
+  .collab-step { padding: 6px 0; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 6px; }
+  .collab-step:hover, .collab-step.is-active { padding-left: 0; }
+  .collab-step__label { font-size: 13px; line-height: 1.2; }
+  .collab__progress { margin-top: 6px; max-width: none; }
+  .collab__stage { width: 100%; max-width: none; margin-inline: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .collab__diagram { display: block; top: 50%; right: -12%; width: 88%; max-width: 420px; transform: translateY(-50%); opacity: 0.42; }
+  .collab__big-num { display: block; right: -2px; bottom: -6px; font-size: clamp(6rem, 28vw, 9rem); }
+  .collab__slides { flex: 1; margin-top: 0; align-items: center; }
+  .collab-slide { align-self: center; max-width: 100%; padding: 2px 0; }
+  .collab-slide__tag { margin-bottom: 8px; font-size: 10.5px; }
+  .collab-slide h3 { font-size: clamp(1.65rem, 6.6vw, 2.15rem); line-height: 1.02; margin-bottom: 10px; }
+  .collab-slide > p:not(.collab-slide__tag):not(.collab-slide__deliverable) { font-size: 15.5px; line-height: 1.5; max-width: 100%; }
+  .collab-slide__deliverable { margin-top: 12px; gap: 6px 8px; }
+  .collab-slide__deliverable .tag-chip { font-size: 10.5px; padding: 4px 8px; }
+  .collab__cta { margin-top: 10px; font-size: 14px; }
+
+  /* ── Réalisations : cartes en relief, maquettes et numéros en parallaxe ── */
+  .case-card__body,
+  .case-card__ghost,
+  .case-card .mock { will-change: transform; }
+}
+
+@media (max-width: 900px) {
+  /* ── Mastheads internes : pleine hauteur, scène 3D centrale + FX visibles ── */
+  .page-hero { min-height: max(100svh, 640px); padding-bottom: 78px; }
+  .page-fx { display: block; opacity: 1; }
+  .js .page-fx { opacity: 0; }
+  html.reduce-motion .page-fx { opacity: 1 !important; }
+  .page-fx--apropos .fx-orbit,
+  .page-fx--competences .fx-radar,
+  .page-fx--collaborer .fx-chain { right: 50%; top: 30%; width: min(92vw, 400px); transform: translate(50%, -50%); opacity: 0.8; }
+  .page-fx--services .fx-matrix { right: 50%; top: 29%; width: min(58vw, 250px); gap: 6px; transform: translate(50%, -50%) rotate(-5deg); opacity: 0.75; }
+  .page-fx--services .fx-matrix i { border-radius: 7px; }
+  .page-fx--academy .fx-strata { right: 50%; top: 30%; width: min(80vw, 350px); gap: 9px; transform: translate(50%, -50%); opacity: 0.8; }
+  .page-fx--realisations .fx-frames { right: 50%; top: 28%; width: min(58vw, 260px); transform: translate(50%, -50%); opacity: 0.85; }
+  .page-fx--realisations .fx-timeline { right: 50%; top: 45%; bottom: auto; width: min(58vw, 260px); transform: translateX(50%); opacity: 0.85; }
+  .page-fx--citations .fx-quotes { right: 50%; top: 26%; transform: translate(50%, -50%); font-size: clamp(5.2rem, 25vw, 8.5rem); gap: 14px; opacity: 0.85; }
+  .page-fx--citations .fx-wave { right: 50%; top: 42%; bottom: auto; transform: translateX(50%); height: 46px; opacity: 0.85; }
+  .page-fx--contact .fx-signal { right: 50%; top: 30%; }
+  .page-fx--contact .fx-morse { right: 50%; top: 43%; bottom: auto; transform: translateX(50%); opacity: 0.85; }
+  .fx-corner { display: none; }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .page-hero { min-height: max(100svh, 700px); padding: 112px 0 82px; }
+}
+
+@media (max-width: 960px) and (max-height: 700px) and (orientation: portrait) {
+  .collab__intro { display: none; }
+  .collab__pin { padding-top: 66px; }
+  .collab__panel { padding: 16px 14px 12px; gap: 10px; }
+  .collab__heading { margin-bottom: 0; }
+  .collab__steps { margin-top: 8px; padding-top: 6px; }
+  .collab-step { padding: 5px 0; }
+  .collab-slide h3 { font-size: clamp(1.5rem, 6.2vw, 1.85rem); }
+  .collab-slide > p:not(.collab-slide__tag):not(.collab-slide__deliverable) { font-size: 14.5px; line-height: 1.45; }
+  .collab-slide__deliverable { margin-top: 8px; }
+  .collab__cta { margin-top: 6px; }
+  .collab__diagram { opacity: 0.3; }
+}
+
+@media (max-width: 480px) {
+  .hero__container { padding-top: 84px; padding-bottom: 26px; }
+  .hero__eyebrow { font-size: 10.5px; gap: 8px; margin-bottom: 13px; }
+  .hero__title { font-size: clamp(2.55rem, 14.2vw, 3.6rem); }
+  .hero__bottom { margin-top: 18px; gap: 14px; padding-bottom: 18px; }
+  .hero__scroll { bottom: 10px; }
+  .skills__hud { bottom: 12px; }
+  .skill-card { padding: 22px; }
+  .collab__panel { padding: 16px 14px 12px; }
+  .collab__heading { font-size: clamp(1.4rem, 5.6vw, 1.8rem); }
+  .collab-slide h3 { font-size: clamp(1.5rem, 6.4vw, 1.9rem); }
+}
+
+@media (max-width: 360px) {
+  .hero__title { font-size: clamp(2.4rem, 13.8vw, 2.9rem); }
+  .skills__title { font-size: 1.9rem; }
+  .skill-card { padding: 19px; }
+  .quality-list li { font-size: 13px; }
+}
+
+/* ── Téléphones très courts (320×568, 360×600…) : le hero tient sur une hauteur ── */
+@media (max-width: 720px) and (max-height: 600px) and (orientation: portrait) {
+  .hero__pin { min-height: 100svh; }
+  .hero__container { padding-top: 74px; padding-bottom: 14px; }
+  .hero__banner { font-size: 10px; line-height: 1.25; padding: 4px 10px 4px 5px; gap: 6px; }
+  .hero__banner .tag-chip { padding: 3px 8px; font-size: 10px; }
+  .hero__eyebrow { font-size: 9.5px; line-height: 1.25; gap: 7px; margin-bottom: 8px; }
+  .hero__title { font-size: clamp(2rem, 12vw, 2.5rem); }
+  .hero__bottom { margin-top: 10px; gap: 10px; padding-bottom: 10px; }
+  .hero__lede { font-size: 13.5px; line-height: 1.42; }
+  .hero__actions { gap: 9px 12px; }
+  .hero__actions .cta-pill--lg { padding: 10px 14px; font-size: 12.5px; }
+  .hero__actions .text-link { font-size: 13px; }
+  .hero__scroll { display: none; }
+}
+
+/* ── Téléphones en paysage bas : héros compact, sections en flux vertical lisible ── */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  .page-hero { min-height: 100svh; padding: 92px 0 44px; }
+  .page-hero__title { font-size: clamp(2rem, 5.4vw, 3rem); }
+  .page-hero__eyebrow { margin-bottom: 10px; }
+  .page-hero__lede { margin-top: 14px; font-size: 14px; line-height: 1.5; max-width: 520px; }
+  .page-hero__meta { margin-top: 14px; }
+  .page-fx { display: none; }
+
+  .skills { padding-block: var(--section-space) 8px; }
+  .skills__pin { height: auto; min-height: 0; display: block; overflow: visible; padding-top: 0; }
+  .skills__track {
+    display: flex; flex-direction: column; align-items: stretch; gap: 18px;
+    width: min(calc(100% - 2 * var(--gutter)), var(--page-max));
+    margin-inline: auto; padding-inline: 0; transform: none !important;
+  }
+  .skills__intro { width: 100%; padding-right: 0; margin-bottom: 8px; justify-content: flex-start; }
+  .skills__intro .overline { margin-top: 12px; }
+  .skills__title { font-size: clamp(2rem, 5vw, 2.8rem); max-width: 14em; }
+  .skills__desc { max-width: 520px; margin-top: 14px; }
+  .skills__hint, .skills__hud { display: none; }
+  .skill-card { width: 100%; height: auto; min-height: 0; padding: 28px; border-radius: 32px; }
+  .skill-card__art { height: 84px; margin-bottom: 18px; }
+  .skill-card__tags { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+  .quality-list { margin-top: 18px; }
+
+  .collab__pin { height: auto; min-height: 0; padding: 0; }
+  .collab__panel { height: auto; display: flex; flex-direction: column; gap: 20px; padding: 80px var(--gutter) 40px; border-radius: 34px 34px 0 0; }
+  .collab__diagram, .collab__big-num, .collab__progress { display: none; }
+  .collab__side { width: 100%; max-width: 640px; margin-inline: auto; }
+  .collab__intro { display: block; max-width: 520px; }
+  .collab__steps { margin-top: 16px; }
+  .collab__stage { width: 100%; max-width: 640px; margin-inline: auto; }
+  .collab__slides { flex: none; margin-top: 0; }
+  .collab-slide { max-width: 560px; }
+  .collab-step:hover, .collab-step.is-active { padding-left: 0; }
 }
 
 /* ───────────── Replis : mouvement réduit, file://, sans script ───────────── */

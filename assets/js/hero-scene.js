@@ -386,40 +386,46 @@ export function initHeroScene(canvas, options = {}) {
 
   function computeLayout() {
     const width = host.clientWidth || window.innerWidth;
-    const height = host.clientHeight || window.innerHeight;
+    const height = host.clientHeight || window.innerHeight || 1;
     const aspect = width / Math.max(height, 1);
+    const pin = host.parentElement;
 
     const pixelCap = width < 720 ? 1.5 : 1.75;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelCap));
     renderer.setSize(width, height, false);
 
     camera.aspect = aspect;
+    let hudX = width / 2;
+    let hudY = height / 2;
+    let hudSize = 0;
 
     if (aspect < 0.72) {
-      /* Téléphone portrait : la puce se cale dans la bande libre entre bannière et texte */
-      camera.position.z = 13.4;
+      /* Téléphone portrait : la puce occupe la bande libre entre bannière et texte */
+      camera.position.z = 13.2;
       const pxPerWorld = height / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z);
       const hostRect = host.getBoundingClientRect();
-      const pin = host.parentElement;
       const banner = pin ? pin.querySelector('.hero__banner') : null;
       const copy = pin ? pin.querySelector('.hero__copy') : null;
-      let bandTop = height * 0.14;
-      let bandBottom = height * 0.46;
+      let bandTop = height * 0.15;
+      let bandBottom = height * 0.48;
       if (banner && copy) {
         const b = banner.getBoundingClientRect();
         const c = copy.getBoundingClientRect();
-        const top = b.bottom - hostRect.top + 6;
-        const bottom = c.top - hostRect.top - 10;
-        if (bottom - top > 80) {
+        const top = b.bottom - hostRect.top + 2;
+        const bottom = c.top - hostRect.top + 8;
+        if (bottom - top > 90) {
           bandTop = top;
           bandBottom = bottom;
         }
       }
-      const bandHeight = bandBottom - bandTop;
-      const fitScale = (bandHeight * 0.92) / (3.4 * pxPerWorld);
-      layoutState.x = 0.26;
+      const bandHeight = Math.max(90, bandBottom - bandTop);
+      const fitScale = (bandHeight * 0.94) / (3.4 * pxPerWorld);
+      layoutState.x = 0.18;
       layoutState.y = (height / 2 - (bandTop + bandBottom) / 2) / pxPerWorld;
-      layoutState.scale = Math.max(0.38, Math.min(0.74, fitScale));
+      layoutState.scale = Math.max(0.42, Math.min(0.82, fitScale));
+      hudX = width / 2 + layoutState.x * pxPerWorld;
+      hudY = (bandTop + bandBottom) / 2;
+      hudSize = Math.min(width * 0.94, Math.max(width * 0.66, bandHeight * 1.55));
     } else if (width <= 960 && aspect > 1.5) {
       /* Téléphone / petite fenêtre en paysage : puce compacte à droite */
       camera.position.z = 10.8;
@@ -427,12 +433,19 @@ export function initHeroScene(canvas, options = {}) {
       layoutState.x = (width * 0.24) / pxPerWorld;
       layoutState.y = 0.02;
       layoutState.scale = 0.98;
+      hudX = width / 2 + layoutState.x * pxPerWorld;
+      hudY = height / 2 - layoutState.y * pxPerWorld;
+      hudSize = Math.min(height * 1.16, width * 0.46);
     } else if (aspect < 1.25) {
       /* Tablette portrait / carré */
       camera.position.z = 12.2;
+      const pxPerWorld = height / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z);
       layoutState.x = 0.72;
       layoutState.y = 0.78;
       layoutState.scale = 0.98;
+      hudX = width / 2 + layoutState.x * pxPerWorld;
+      hudY = height / 2 - layoutState.y * pxPerWorld;
+      hudSize = Math.min(height * 0.95, width * 0.72);
     } else {
       /* Desktop : la puce libérée à droite du titre */
       camera.position.z = 9.4;
@@ -443,6 +456,12 @@ export function initHeroScene(canvas, options = {}) {
 
     layoutState.camZ = camera.position.z;
     camera.updateProjectionMatrix();
+
+    if (pin) {
+      pin.style.setProperty('--hero-chip-x', `${hudX.toFixed(1)}px`);
+      pin.style.setProperty('--hero-chip-y', `${hudY.toFixed(1)}px`);
+      pin.style.setProperty('--hero-hud-size', `${Math.round(hudSize)}px`);
+    }
   }
 
   const beamExplodeStart = new THREE.Vector3(-0.14, 0.06, 0.08);
@@ -587,15 +606,21 @@ export function initHeroScene(canvas, options = {}) {
   }
 
   /* ───────────── Événements ───────────── */
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
+  /* Souris, stylet et doigt : la puce suit le pointeur / le glissement tactile. */
   function onPointerMove(event) {
-    pointer.tx = (event.clientX / window.innerWidth) * 2 - 1;
-    pointer.ty = -((event.clientY / window.innerHeight) * 2 - 1);
+    pointer.tx = Math.max(-1, Math.min(1, (event.clientX / window.innerWidth) * 2 - 1));
+    pointer.ty = Math.max(-1, Math.min(1, -((event.clientY / window.innerHeight) * 2 - 1)));
+  }
+  function onPointerReset(event) {
+    if (event && event.pointerType && event.pointerType !== 'touch') return;
+    pointer.tx = 0;
+    pointer.ty = 0;
   }
 
-  if (!reducedMotion && finePointer) {
+  if (!reducedMotion) {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerReset, { passive: true });
+    window.addEventListener('pointercancel', onPointerReset, { passive: true });
   }
 
   function onVisibilityChange() {
@@ -669,6 +694,11 @@ export function initHeroScene(canvas, options = {}) {
       scrollState.target = scrollState.value = clamp01(progress);
       if (reducedMotion) renderStatic();
     },
+    resize() {
+      computeLayout();
+      if (reducedMotion) renderStatic();
+      else if (!running) renderFrame(time);
+    },
     get running() {
       return running;
     },
@@ -676,6 +706,8 @@ export function initHeroScene(canvas, options = {}) {
       stop();
       cancelAnimationFrame(resizeRaf);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerReset);
+      window.removeEventListener('pointercancel', onPointerReset);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('resize', onResize);
       if (intersectionObserver) intersectionObserver.disconnect();
