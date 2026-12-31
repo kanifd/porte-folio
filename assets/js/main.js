@@ -13,7 +13,6 @@ const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 /* Signature des messages préremplis (e-mail / WhatsApp) — à garder alignée avec shared.mjs */
 const SITE_URL = 'https://kanifd.github.io/porte-folio/';
 const BRAND_LOGO_URL = `${SITE_URL}assets/images/logo-knifd.png`;
-const BRAND_BAR = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
 
 /* PWA : enregistrement du service worker (https / localhost uniquement, jamais en file://) */
 function registerServiceWorker() {
@@ -562,29 +561,17 @@ function bootstrap() {
     const counter = { value: 0 };
     let finished = false;
 
-    gsap.set('.intro__node', { scale: 0, transformOrigin: 'center center' });
-    gsap.set('.intro__pulse', { scale: 0.6, opacity: 0, transformOrigin: 'center center' });
     gsap.set('.intro__letter', { yPercent: 115 });
     gsap.set('.intro__word', { opacity: 1 });
-    gsap.set('.intro__tag', { opacity: 0, y: 8 });
     gsap.set('.intro__sub', { opacity: 0, y: 8 });
-    gsap.set(['.intro__top', '.intro__bottom', '.intro__skip'], { opacity: 0 });
+    gsap.set(['.intro__bottom', '.intro__skip'], { opacity: 0 });
 
     const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
     introTl
-      .to(['.intro__top', '.intro__bottom', '.intro__skip'], { opacity: 1, duration: 0.45, stagger: 0.04 }, 0.05)
-      .to('.intro__draw', { strokeDashoffset: 0, duration: 0.95, stagger: 0.07, ease: 'power2.inOut' }, 0.1)
-      .to('.intro__node', { scale: 1, duration: 0.45, stagger: 0.08, ease: 'back.out(2.4)' }, 0.5)
-      .to('.intro__pulse', {
-        keyframes: [
-          { scale: 0.6, opacity: 0.85, duration: 0.18, ease: 'power1.out' },
-          { scale: 2.6, opacity: 0, duration: 0.75, ease: 'power2.out' }
-        ]
-      }, 0.95)
-      .to('.intro__letter', { yPercent: 0, duration: 0.82, stagger: 0.045, ease: 'expo.out' }, 0.62)
-      .to('.intro__tag', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 1.15)
-      .to('.intro__sub', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 1.3)
+      .to(['.intro__bottom', '.intro__skip'], { opacity: 1, duration: 0.45, stagger: 0.04 }, 0.05)
+      .to('.intro__letter', { yPercent: 0, duration: 0.82, stagger: 0.045, ease: 'expo.out' }, 0.3)
+      .to('.intro__sub', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.95)
       .to(counter, {
         value: 100,
         duration: 1.72,
@@ -628,7 +615,7 @@ function bootstrap() {
       });
 
       exit
-        .to('.intro__center, .intro__top, .intro__bottom, .intro__skip', {
+        .to('.intro__center, .intro__bottom, .intro__skip', {
           y: -26,
           opacity: 0,
           duration: instant ? 0.2 : 0.38,
@@ -1400,11 +1387,13 @@ function bootstrap() {
 
     const nameInput = qs('#cf-name', form);
     const emailInput = qs('#cf-email', form);
+    const phoneInput = qs('#cf-phone', form);
     const companyInput = qs('#cf-company', form);
     const messageInput = qs('#cf-message', form);
     const needWrap = qs('.field--needs', form);
     const nameError = qs('#err-name', form);
     const emailError = qs('#err-email', form);
+    const phoneError = qs('#err-phone', form);
     const needError = qs('#err-need', form);
     const messageError = qs('#err-message', form);
     const needInputs = qsa('input[name="need"]', form);
@@ -1417,7 +1406,7 @@ function bootstrap() {
     const fallbackMailto = qs('#fallback-mailto', form);
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    if (!nameInput || !emailInput || !messageInput) return;
+    if (!nameInput || !emailInput || !phoneInput || !messageInput) return;
 
     const NEED_MAP = {
       formation: "Formation à l'IA",
@@ -1483,6 +1472,18 @@ function bootstrap() {
       return !message;
     }
 
+    function validatePhone() {
+      const value = phoneInput.value.trim();
+      const digits = value.replace(/[^0-9]/g, '');
+      const message = !value
+        ? 'Indiquez votre numéro de téléphone.'
+        : digits.length < 8
+          ? 'Entrez un numéro de téléphone valide (au moins 8 chiffres).'
+          : '';
+      setFieldError(phoneInput, phoneError, message);
+      return !message;
+    }
+
     function validateMessage() {
       const value = messageInput.value.trim();
       const message = !value
@@ -1529,13 +1530,14 @@ function bootstrap() {
     function validateForm() {
       const okName = validateName();
       const okEmail = validateEmail();
+      const okPhone = validatePhone();
       const okMessage = validateMessage();
       const checkedNeeds = needInputs.filter((input) => input.checked).map((input) => input.value);
       const okNeed = checkedNeeds.length > 0;
       setNeedError(okNeed ? '' : 'Choisissez au moins un besoin (plusieurs choix possibles).');
 
-      if (!okName || !okEmail || !okNeed || !okMessage) {
-        const focusTarget = !okName ? nameInput : !okEmail ? emailInput : !okNeed ? needInputs[0] : messageInput;
+      if (!okName || !okEmail || !okPhone || !okNeed || !okMessage) {
+        const focusTarget = !okName ? nameInput : !okEmail ? emailInput : !okPhone ? phoneInput : !okNeed ? needInputs[0] : messageInput;
         if (status) status.textContent = 'Merci de compléter les champs signalés.';
         if (focusTarget) focusTarget.focus();
         return null;
@@ -1544,6 +1546,7 @@ function bootstrap() {
       return {
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
+        phone: phoneInput.value.trim(),
         company: companyInput ? companyInput.value.trim() : '',
         message: messageInput.value.trim(),
         needs: checkedNeeds
@@ -1554,11 +1557,6 @@ function bootstrap() {
       const needsLabel = data.needs.join(', ');
       const subject = `[Site KNI·FD] ${needsLabel} — ${data.name}`;
       const body = [
-        BRAND_BAR,
-        '✦ KNI·FD — Nouveau message depuis le site',
-        SITE_URL,
-        BRAND_BAR,
-        '',
         'Bonjour KNI·FD,',
         '',
         data.message,
@@ -1567,6 +1565,7 @@ function bootstrap() {
         `Nom : ${data.name}`,
         data.company ? `Entreprise : ${data.company}` : null,
         `E-mail : ${data.email}`,
+        `Téléphone : ${data.phone}`,
         `${data.needs.length > 1 ? 'Besoins' : 'Besoin'} : ${needsLabel}`,
         '',
         '—',
@@ -1586,7 +1585,7 @@ function bootstrap() {
       };
     }
 
-    [nameInput, emailInput, messageInput].forEach((input) => {
+    [nameInput, emailInput, phoneInput, messageInput].forEach((input) => {
       input.addEventListener('input', () => {
         if (status) status.textContent = '';
         resetFallbacks();
@@ -1594,6 +1593,7 @@ function bootstrap() {
         if (!field || !field.classList.contains('has-error')) return;
         if (input === nameInput) validateName();
         else if (input === emailInput) validateEmail();
+        else if (input === phoneInput) validatePhone();
         else validateMessage();
       });
 
@@ -1601,6 +1601,7 @@ function bootstrap() {
         if (input.value.trim()) {
           if (input === nameInput) validateName();
           else if (input === emailInput) validateEmail();
+          else if (input === phoneInput) validatePhone();
           else validateMessage();
         }
       });
