@@ -304,7 +304,7 @@ function bootstrap() {
     'index.html': 'Accueil',
     'apropos.html': 'À propos',
     'services.html': 'Services',
-    'academy.html': 'Academy',
+    'academy.html': 'KNI·FD Academy',
     'competences.html': 'Compétences',
     'realisations.html': 'Réalisations',
     'collaborer.html': 'Collaborer',
@@ -462,8 +462,6 @@ function bootstrap() {
   function prepareHero() {
     if (reduceMotion || !qs('.hero')) return;
     gsap.set('.hero__line-inner', { yPercent: 112, y: 0 });
-    gsap.set('.hero__annotation-line', { scaleX: 0, transformOrigin: 'left center' });
-    gsap.set('.hero__annotation-dot', { scale: 0 });
   }
 
   function playHeroIntro() {
@@ -479,10 +477,7 @@ function bootstrap() {
       .to('.hero__meta', { opacity: 1, duration: 0.7 }, 0.55)
       .to('.hero__lede', { opacity: 1, duration: 0.8 }, 0.6)
       .to('.hero__actions', { opacity: 1, duration: 0.8 }, 0.7)
-      .to('.hero__scroll', { opacity: 1, duration: 0.7 }, 0.86)
-      .to('.hero__annotation', { opacity: 1, duration: 0.7 }, 0.8)
-      .fromTo('.hero__annotation-line', { scaleX: 0 }, { scaleX: 1, duration: 0.9 }, 0.84)
-      .fromTo('.hero__annotation-dot', { scale: 0 }, { scale: 1, duration: 0.55, ease: 'back.out(2.4)' }, 0.8);
+      .to('.hero__scroll', { opacity: 1, duration: 0.7 }, 0.86);
   }
 
   /* ═════════════════════════════════════════════════════════════════════
@@ -1416,7 +1411,7 @@ function bootstrap() {
 
     const NEED_MAP = {
       formation: "Formation à l'IA",
-      academy: 'Academy',
+      academy: 'KNI·FD Academy',
       automatisation: 'Automatisation des tâches',
       diagnostic: 'Diagnostic de productivité',
       'site-vitrine': 'Site vitrine',
@@ -1516,7 +1511,8 @@ function bootstrap() {
       if (!fallbackBox) return;
       if (fallbackGmail) fallbackGmail.href = urls.gmail;
       if (fallbackWa) fallbackWa.href = urls.whatsapp;
-      if (fallbackMailto) fallbackMailto.href = urls.mailto;
+      /* « Ouvrir ma messagerie » pointe vers Gmail web prérempli : fiable même sans client mail configuré. */
+      if (fallbackMailto) fallbackMailto.href = urls.gmail;
       fallbackBox.hidden = false;
     }
 
@@ -1524,9 +1520,9 @@ function bootstrap() {
       const okName = validateName();
       const okEmail = validateEmail();
       const okMessage = validateMessage();
-      const checkedNeed = needInputs.find((input) => input.checked);
-      const okNeed = !!checkedNeed;
-      setNeedError(okNeed ? '' : 'Choisissez le besoin qui correspond le mieux.');
+      const checkedNeeds = needInputs.filter((input) => input.checked).map((input) => input.value);
+      const okNeed = checkedNeeds.length > 0;
+      setNeedError(okNeed ? '' : 'Choisissez au moins un besoin (plusieurs choix possibles).');
 
       if (!okName || !okEmail || !okNeed || !okMessage) {
         const focusTarget = !okName ? nameInput : !okEmail ? emailInput : !okNeed ? needInputs[0] : messageInput;
@@ -1540,12 +1536,13 @@ function bootstrap() {
         email: emailInput.value.trim(),
         company: companyInput ? companyInput.value.trim() : '',
         message: messageInput.value.trim(),
-        need: checkedNeed.value
+        needs: checkedNeeds
       };
     }
 
     function buildBrandedMessage(data) {
-      const subject = `[Site KNI·FD] ${data.need} — ${data.name}`;
+      const needsLabel = data.needs.join(', ');
+      const subject = `[Site KNI·FD] ${needsLabel} — ${data.name}`;
       const body = [
         BRAND_BAR,
         '✦ KNI·FD — Nouveau message depuis le site',
@@ -1560,7 +1557,7 @@ function bootstrap() {
         `Nom : ${data.name}`,
         data.company ? `Entreprise : ${data.company}` : null,
         `E-mail : ${data.email}`,
-        `Besoin : ${data.need}`,
+        `${data.needs.length > 1 ? 'Besoins' : 'Besoin'} : ${needsLabel}`,
         '',
         '—',
         'Message prérempli depuis le formulaire du site KNI·FD',
@@ -1575,7 +1572,6 @@ function bootstrap() {
       ];
       return {
         gmail: `https://mail.google.com/mail/?${gmailParams.join('&')}`,
-        mailto: `mailto:knifuturedigital@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
         whatsapp: `https://wa.me/237688507428?text=${encodeURIComponent(body)}`
       };
     }
@@ -1637,24 +1633,25 @@ function bootstrap() {
       });
     }
 
-    /* Préremplissage depuis l'URL : contact.html?need=...&formation=... */
+    /* Préremplissage depuis l'URL : contact.html?need=...&formation=... (plusieurs need possibles) */
     function prefillFromQuery() {
       let params;
-      try { params = new URLSearchParams(location.search); } catch (error) { return; }
-      const needKey = params.get('need');
+      try { params = new URLSearchParams(location.search); } catch (error) { return false; }
+      const needKeys = params.getAll('need');
       const formation = params.get('formation');
-      if (!needKey && !formation) return false;
+      if (!needKeys.length && !formation) return false;
 
       let applied = false;
-      const needValue = needKey ? NEED_MAP[needKey] : null;
-      if (needValue) {
-        const radio = needInputs.find((input) => input.value === needValue);
-        if (radio) {
-          radio.checked = true;
-          setNeedError('');
+      needKeys.forEach((needKey) => {
+        const needValue = NEED_MAP[needKey];
+        if (!needValue) return;
+        const box = needInputs.find((input) => input.value === needValue);
+        if (box) {
+          box.checked = true;
           applied = true;
         }
-      }
+      });
+      if (applied) setNeedError('');
       if (formation && FORMATIONS[formation] && !messageInput.value.trim()) {
         messageInput.value = `Bonjour, je souhaite recevoir le programme et les modalités de la formation « ${FORMATIONS[formation]} ».`;
         applied = true;
@@ -1682,9 +1679,9 @@ function bootstrap() {
       trigger.addEventListener('click', () => {
         const value = NEED_MAP[trigger.dataset.need];
         if (!value) return;
-        const radio = needInputs.find((input) => input.value === value);
-        if (radio) {
-          radio.checked = true;
+        const box = needInputs.find((input) => input.value === value);
+        if (box) {
+          box.checked = true;
           setNeedError('');
           if (status) status.textContent = '';
         }

@@ -166,7 +166,7 @@
       <li><a class="nav__link" href="index.html" data-nav="accueil" data-page-label="Accueil">Accueil</a></li>
       <li><a class="nav__link" href="apropos.html" data-nav="apropos" data-page-label="À propos">À propos</a></li>
       <li><a class="nav__link" href="services.html" data-nav="services" data-page-label="Services">Services</a></li>
-      <li><a class="nav__link" href="academy.html" data-nav="academy" data-page-label="Academy">Academy</a></li>
+      <li><a class="nav__link" href="academy.html" data-nav="academy" data-page-label="KNI·FD Academy">KNI·FD Academy</a></li>
       <li><a class="nav__link" href="competences.html" data-nav="competences" data-page-label="Compétences">Compétences</a></li>
       <li><a class="nav__link" href="realisations.html" data-nav="realisations" data-page-label="Réalisations">Réalisations</a></li>
       <li><a class="nav__link" href="collaborer.html" data-nav="collaborer" data-page-label="Collaborer">Collaborer</a></li>
@@ -198,7 +198,7 @@
         <li><a href="index.html" data-mobile-link data-nav="accueil" data-page-label="Accueil">Accueil</a></li>
         <li><a href="apropos.html" data-mobile-link data-nav="apropos" data-page-label="À propos">À propos</a></li>
         <li><a href="services.html" data-mobile-link data-nav="services" data-page-label="Services">Services</a></li>
-        <li><a href="academy.html" data-mobile-link data-nav="academy" data-page-label="Academy">Academy</a></li>
+        <li><a href="academy.html" data-mobile-link data-nav="academy" data-page-label="KNI·FD Academy">KNI·FD Academy</a></li>
         <li><a href="competences.html" data-mobile-link data-nav="competences" data-page-label="Compétences">Compétences</a></li>
         <li><a href="realisations.html" data-mobile-link data-nav="realisations" data-page-label="Réalisations">Réalisations</a></li>
         <li><a href="collaborer.html" data-mobile-link data-nav="collaborer" data-page-label="Collaborer">Collaborer</a></li>
@@ -288,6 +288,20 @@
   </a>
 </section>
 
+<section class="contact-banner" aria-label="KNI·FD — Future Digital">
+  <div class="container">
+    <div class="contact-banner__inner" data-reveal>
+      <span class="contact-banner__glow" aria-hidden="true"></span>
+      <svg class="contact-banner__mark" aria-hidden="true"><use href="#kni-mark"/></svg>
+      <div class="contact-banner__brand">
+        <span class="contact-banner__word">KNI<span>·</span>FD</span>
+        <span class="contact-banner__tagline">L'intelligence en mouvement.</span>
+      </div>
+      <span class="contact-banner__badge"><i aria-hidden="true"></i>Future Digital · Yaoundé</span>
+    </div>
+  </div>
+</section>
+
 <section class="section contact" id="contact" data-section aria-labelledby="contact-title">
   <svg class="constellation constellation--contact" viewBox="0 0 760 250" fill="none" preserveAspectRatio="xMinYMax meet" data-constellation aria-hidden="true">
     <path class="constellation__line" pathLength="1" d="M-10 230 L120 160 L240 210 L370 120 L500 190 L640 100 L760 170"/>
@@ -373,18 +387,18 @@
           </div>
 
           <fieldset class="field field--needs">
-            <legend>De quoi avez-vous besoin ? <span aria-hidden="true">*</span></legend>
-            <div class="need-chips" role="group" aria-label="Votre besoin">
-              <label class="need-chip"><input type="radio" name="need" value="Formation à l'IA" required><span>Formation à l'IA</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Academy"><span>Academy</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Automatisation des tâches"><span>Automatisation</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Diagnostic de productivité"><span>Diagnostic</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Site vitrine"><span>Site vitrine</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Visuels publicitaires"><span>Visuels publicitaires</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Motion design publicitaire"><span>Motion design</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Filtre Snapchat / événement"><span>Filtre Snapchat</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Boutique design &amp; motion"><span>Boutique design &amp; motion</span></label>
-              <label class="need-chip"><input type="radio" name="need" value="Autre demande"><span>Autre / pas encore sûr</span></label>
+            <legend>De quoi avez-vous besoin ? <small>(plusieurs choix possibles)</small> <span aria-hidden="true">*</span></legend>
+            <div class="need-chips" role="group" aria-label="Vos besoins (plusieurs choix possibles)" aria-describedby="err-need">
+              <label class="need-chip"><input type="checkbox" name="need" value="Formation à l'IA"><span>Formation à l'IA</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="KNI·FD Academy"><span>KNI·FD Academy</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Automatisation des tâches"><span>Automatisation</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Diagnostic de productivité"><span>Diagnostic</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Site vitrine"><span>Site vitrine</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Visuels publicitaires"><span>Visuels publicitaires</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Motion design publicitaire"><span>Motion design</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Filtre Snapchat / événement"><span>Filtre Snapchat</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Boutique design &amp; motion"><span>Boutique design &amp; motion</span></label>
+              <label class="need-chip"><input type="checkbox" name="need" value="Autre demande"><span>Autre / pas encore sûr</span></label>
             </div>
             <p class="field__error" id="err-need" role="alert"></p>
           </fieldset>
@@ -411,7 +425,7 @@
           <div class="form-fallback" id="form-fallback" hidden>
             <a class="form-fallback__link" id="fallback-gmail" href="#" target="_blank" rel="noopener">Ouvrir dans Gmail</a>
             <a class="form-fallback__link" id="fallback-wa" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
-            <a class="form-fallback__link" id="fallback-mailto" href="#">Ouvrir ma messagerie</a>
+            <a class="form-fallback__link" id="fallback-mailto" href="#" target="_blank" rel="noopener">Ouvrir ma messagerie</a>
           </div>
         </form>
       </div>
@@ -450,7 +464,7 @@
           <li><a href="index.html" data-page-label="Accueil">Accueil</a></li>
           <li><a href="apropos.html" data-page-label="À propos">À propos</a></li>
           <li><a href="services.html" data-page-label="Services">Services</a></li>
-          <li><a href="academy.html" data-page-label="Academy">Academy</a></li>
+          <li><a href="academy.html" data-page-label="KNI·FD Academy">KNI·FD Academy</a></li>
           <li><a href="competences.html" data-page-label="Compétences">Compétences</a></li>
           <li><a href="realisations.html" data-page-label="Réalisations">Réalisations</a></li>
           <li><a href="collaborer.html" data-page-label="Collaborer">Collaborer</a></li>
@@ -473,7 +487,6 @@
 
     <div class="footer__bottom">
       <p>© 2026 KNI·FD — Future Digital. Tous droits réservés.</p>
-      <p class="footer__credit">Conçu avec méthode. Animé avec GSAP.</p>
       <a class="footer__top-btn" id="back-to-top" href="#top">
         <span>Haut de page</span>
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
