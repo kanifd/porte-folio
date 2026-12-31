@@ -15,6 +15,16 @@ const SITE_URL = 'https://kanifd.github.io/porte-folio/';
 const BRAND_LOGO_URL = `${SITE_URL}assets/images/logo-knifd.png`;
 const BRAND_BAR = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
 
+/* PWA : enregistrement du service worker (https / localhost uniquement, jamais en file://) */
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const localHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (location.protocol !== 'https:' && !(location.protocol === 'http:' && localHost)) return;
+  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+}
+if (document.readyState === 'complete') registerServiceWorker();
+else window.addEventListener('load', registerServiceWorker, { once: true });
+
 function supportsWebGL() {
   try {
     const probe = document.createElement('canvas');
