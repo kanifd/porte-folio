@@ -1568,9 +1568,7 @@ function bootstrap() {
         `Téléphone : ${data.phone}`,
         `${data.needs.length > 1 ? 'Besoins' : 'Besoin'} : ${needsLabel}`,
         '',
-        '—',
-        'Message prérempli depuis le formulaire du site KNI·FD',
-        `Logo : ${BRAND_LOGO_URL}`
+        'Kani Fosso Durandal · CEO de KNI·FD'
       ].filter((line) => line !== null).join('\n');
       const gmailParams = [
         'view=cm',
