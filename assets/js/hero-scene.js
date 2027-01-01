@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   KNI·FD — Scène Hero : « La Puce libérée » (Three.js)
+   KNI·FD · Scène Hero : « La Puce libérée » (Three.js)
    La puce du logo KNI·FD sculptée en 3D : cadre ouvert, plaque Nuit,
    K en capsules Nuage, pins Signal, nœud Signal, faisceau et tête Étincelle
    qui sortent du processeur. Anneaux orbitaux, constellation 3D, particules.
    Rendu transparent sur fond Nuit Profonde (#0B1833), API conservée.
    ═══════════════════════════════════════════════════════════════════════ */
-import * as THREE from 'three';
+import * as THREE from '../vendor/three.module.min.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));

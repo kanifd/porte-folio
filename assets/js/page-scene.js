@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   KNI·FD — Scène 3D de page (Three.js)
+   KNI·FD · Scène 3D de page (Three.js)
    Un objet-signal différent par page, réagit à la souris et au scroll.
    Rendu transparent, posé derrière le masthead Nuit Profonde.
    ═══════════════════════════════════════════════════════════════════════ */
-import * as THREE from 'three';
+import * as THREE from '../vendor/three.module.min.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));

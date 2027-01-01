@@ -1,8 +1,8 @@
-/* KNI·FD — Portfolio PWA : service worker (scope /porte-folio/, chemins relatifs)
+/* KNI·FD · Portfolio PWA : service worker (scope /porte-folio/, chemins relatifs)
    - Navigations : réseau d'abord, repli sur le cache hors ligne.
    - Ressources statiques : cache immédiat + rafraîchissement en arrière-plan.
    - Mettre à jour CACHE_VERSION à chaque déploiement pour purger l'ancien cache. */
-const CACHE_VERSION = 'knifd-portfolio-v2';
+const CACHE_VERSION = 'knifd-portfolio-v3';
 
 const PRECACHE = [
   './index.html',

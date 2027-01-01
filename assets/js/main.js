@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   KNI·FD — Portfolio immersif v3 (multi-pages)
+   KNI·FD · Portfolio immersif v3 (multi-pages)
    GSAP + ScrollTrigger + Lenis + Three.js (scène Hero + scène de page)
    ═══════════════════════════════════════════════════════════════════════ */
 import { initHeroScene } from './hero-scene.js';
@@ -9,10 +9,6 @@ const html = document.documentElement;
 const qs = (selector, context = document) => context.querySelector(selector);
 const qsa = (selector, context = document) => Array.from(context.querySelectorAll(selector));
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-
-/* Signature des messages préremplis (e-mail / WhatsApp) — à garder alignée avec shared.mjs */
-const SITE_URL = 'https://kanifd.github.io/porte-folio/';
-const BRAND_LOGO_URL = `${SITE_URL}assets/images/logo-knifd.png`;
 
 /* PWA : enregistrement du service worker (https / localhost uniquement, jamais en file://) */
 function registerServiceWorker() {
@@ -93,7 +89,7 @@ function bootstrap() {
   };
 
   /* ═════════════════════════════════════════════════════════════════════
-     LENIS — défilement fluide (désactivé en mouvement réduit)
+     LENIS · défilement fluide (désactivé en mouvement réduit)
      ═════════════════════════════════════════════════════════════════════ */
   const lenis = !reduceMotion && typeof LenisCtor === 'function'
     ? new LenisCtor({
@@ -146,7 +142,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     SCÈNES 3D — Hero (accueil) + scène propre à chaque page interne
+     SCÈNES 3D · Hero (accueil) + scène propre à chaque page interne
      ═════════════════════════════════════════════════════════════════════ */
   let heroScene = null;
   const heroCanvas = qs('#hero-canvas');
@@ -174,7 +170,7 @@ function bootstrap() {
   if (pageCanvas && !pageScene) html.classList.add('no-webgl');
 
   /* ═════════════════════════════════════════════════════════════════════
-     NAVIGATION — état actif (rendu serveur), menu mobile plein écran, ancres
+     NAVIGATION · état actif (rendu serveur), menu mobile plein écran, ancres
      ═════════════════════════════════════════════════════════════════════ */
   const navToggle = qs('#nav-toggle');
   const mobileMenu = qs('#mobile-menu');
@@ -280,7 +276,7 @@ function bootstrap() {
   });
 
   /* ═════════════════════════════════════════════════════════════════════
-     RAIL DE PROGRESSION « SIGNAL » (desktop) — label de page + track
+     RAIL DE PROGRESSION « SIGNAL » (desktop) · label de page + track
      ═════════════════════════════════════════════════════════════════════ */
   let railEl = null;
   let railFill = null;
@@ -307,7 +303,7 @@ function bootstrap() {
   window.addEventListener('resize', updateRail);
 
   /* ═════════════════════════════════════════════════════════════════════
-     TRANSITION IMMERSIVE ENTRE PAGES — rideau « signal »
+     TRANSITION IMMERSIVE ENTRE PAGES · rideau « signal »
      ═════════════════════════════════════════════════════════════════════ */
   const PAGE_LABELS = {
     'index.html': 'Accueil',
@@ -466,7 +462,7 @@ function bootstrap() {
   });
 
   /* ═════════════════════════════════════════════════════════════════════
-     HERO — préparation, entrée marquante
+     HERO · préparation, entrée marquante
      ═════════════════════════════════════════════════════════════════════ */
   function prepareHero() {
     if (reduceMotion || !qs('.hero')) return;
@@ -490,7 +486,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     MASTHEAD DE PAGE — entrée titre, scène et métadonnées
+     MASTHEAD DE PAGE · entrée titre, scène et métadonnées
      ═════════════════════════════════════════════════════════════════════ */
   function playPageIntro() {
     if (reduceMotion || state.pageIntroPlayed) return;
@@ -524,7 +520,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     INTRO PREMIER CHARGEMENT (accueil uniquement) — tracé du logo, compteur
+     INTRO PREMIER CHARGEMENT (accueil uniquement) · tracé du logo, compteur
      ═════════════════════════════════════════════════════════════════════ */
   function setupIntro() {
     if (!intro) {
@@ -555,7 +551,6 @@ function bootstrap() {
     } catch (error) { /* ignoré */ }
     window.scrollTo(0, 0);
 
-    const countEl = qs('#intro-count', intro);
     const barEl = qs('#intro-bar', intro);
     const skipBtn = qs('#intro-skip', intro);
     const counter = { value: 0 };
@@ -573,16 +568,11 @@ function bootstrap() {
       .to('.intro__letter', { yPercent: 0, duration: 0.82, stagger: 0.045, ease: 'expo.out' }, 0.3)
       .to('.intro__sub', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.95)
       .to(counter, {
-        value: 100,
+        value: 1,
         duration: 1.72,
         ease: 'power2.inOut',
-        onStart() {
-          if (countEl) countEl.textContent = '00';
-        },
         onUpdate() {
-          const n = Math.round(counter.value);
-          if (countEl) countEl.textContent = String(n).padStart(2, '0');
-          if (barEl) barEl.style.transform = `scaleX(${clamp(counter.value / 100, 0, 1)})`;
+          if (barEl) barEl.style.transform = `scaleX(${clamp(counter.value, 0, 1)})`;
         }
       }, 0.18)
       .add(() => finishIntro(false), 1.88);
@@ -592,7 +582,6 @@ function bootstrap() {
       finished = true;
       introTl.kill();
       document.removeEventListener('keydown', onIntroKey);
-      if (countEl) countEl.textContent = '100';
       if (barEl) barEl.style.transform = 'scaleX(1)';
 
       const exitDur = instant ? 0.42 : 0.8;
@@ -664,7 +653,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     SCRUB DE MOTS — manifeste « À propos »
+     SCRUB DE MOTS · manifeste « À propos »
      ═════════════════════════════════════════════════════════════════════ */
   function setupStatementScrub() {
     if (reduceMotion) return;
@@ -712,7 +701,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     HERO — pin + scrub desktop (logo 3D piloté par le scroll)
+     HERO · pin + scrub desktop (logo 3D piloté par le scroll)
      ═════════════════════════════════════════════════════════════════════ */
   function setupHeroScroll() {
     mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', () => {
@@ -790,7 +779,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     MASTHEAD — parallaxe de sortie au scroll
+     MASTHEAD · parallaxe de sortie au scroll
      ═════════════════════════════════════════════════════════════════════ */
   function setupMastheadScroll() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -821,7 +810,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     COMPÉTENCES — rail horizontal épinglé (desktop)
+     COMPÉTENCES · rail horizontal épinglé (desktop)
      ═════════════════════════════════════════════════════════════════════ */
   function setupSkillsScroll() {
     const initRail = () => {
@@ -830,20 +819,12 @@ function bootstrap() {
       const section = qs('.skills');
       if (!track || !pin || !section) return;
 
-      const countEl = qs('#skills-count');
       const progressEl = qs('#skills-progress');
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      const cardCount = Math.max(1, qsa('.skill-card', track).length || 1);
-      let currentNum = 0;
 
       const syncHud = (progress) => {
         const p = clamp(progress, 0, 1);
         if (progressEl) progressEl.style.transform = `scaleX(${p})`;
-        const n = clamp(Math.ceil(p * cardCount - 0.0001), 1, cardCount);
-        if (countEl && n !== currentNum) {
-          currentNum = n;
-          countEl.textContent = String(n).padStart(2, '0');
-        }
       };
 
       const tween = gsap.to(track, {
@@ -867,15 +848,12 @@ function bootstrap() {
         }
       });
 
-      if (countEl) countEl.textContent = '01';
       if (progressEl) progressEl.style.transform = 'scaleX(0)';
 
       return () => {
         if (tween.scrollTrigger) tween.scrollTrigger.kill();
         tween.kill();
         gsap.set(track, { clearProps: 'transform' });
-        currentNum = 0;
-        if (countEl) countEl.textContent = '01';
         if (progressEl) progressEl.style.transform = 'scaleX(0)';
       };
     };
@@ -887,7 +865,65 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     RÉALISATIONS — cartes empilées : réduction progressive des précédentes
+     RAILS HORIZONTAUX ÉPINGLÉS · portes d'entrée, Services, Academy
+     Même principe que Compétences : pin + scrub au scroll, HUD de progression.
+     ═════════════════════════════════════════════════════════════════════ */
+  function setupRailScroll() {
+    const initRail = () => {
+      const rails = qsa('[data-rail]');
+      if (!rails.length) return;
+      const cleanups = [];
+
+      rails.forEach((rail) => {
+        const pin = qs('.rail__pin', rail);
+        const track = qs('[data-rail-track]', rail);
+        if (!pin || !track) return;
+
+        const progressEl = qs('[data-rail-progress]', rail);
+        const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+        const syncHud = (progress) => {
+          if (progressEl) progressEl.style.transform = `scaleX(${clamp(progress, 0, 1)})`;
+        };
+
+        const tween = gsap.to(track, {
+          x: () => -distance(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rail,
+            start: 'top top',
+            end: () => '+=' + Math.max(distance(), 1),
+            pin,
+            pinSpacing: true,
+            scrub: 0.65,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate(self) {
+              syncHud(self.progress);
+            },
+            onRefresh(self) {
+              syncHud(self.progress);
+            }
+          }
+        });
+
+        syncHud(0);
+        cleanups.push(() => {
+          if (tween.scrollTrigger) tween.scrollTrigger.kill();
+          tween.kill();
+          gsap.set(track, { clearProps: 'transform' });
+          syncHud(0);
+        });
+      });
+
+      return () => cleanups.forEach((cleanup) => cleanup());
+    };
+
+    mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', initRail);
+    mm.add('(max-width: 960px) and (min-height: 501px) and (prefers-reduced-motion: no-preference)', initRail);
+  }
+
+  /* ═════════════════════════════════════════════════════════════════════
+     RÉALISATIONS · cartes empilées : réduction progressive des précédentes
      ═════════════════════════════════════════════════════════════════════ */
   function setupCasesScroll() {
     mm.add('(min-width: 861px) and (prefers-reduced-motion: no-preference)', () => {
@@ -925,8 +961,8 @@ function bootstrap() {
       });
     });
 
-    /* Mobile / tablette : cartes en flux vertical, mais relief, parallaxe des maquettes
-       et numéros fantômes animés au scroll pour retrouver la profondeur du stacking desktop. */
+    /* Mobile / tablette : cartes en flux vertical, mais relief et parallaxe des maquettes
+       animés au scroll pour retrouver la profondeur du stacking desktop. */
     mm.add('(max-width: 860px) and (prefers-reduced-motion: no-preference)', () => {
       const cards = qsa('.case-card');
       if (!cards.length) return;
@@ -936,7 +972,6 @@ function bootstrap() {
         const body = qs('.case-card__body', card);
         const visual = qs('.case-card__visual', card);
         const mock = qs('.mock', card);
-        const ghost = qs('.case-card__ghost', card);
 
         if (body) {
           tweens.push(gsap.fromTo(body,
@@ -969,20 +1004,6 @@ function bootstrap() {
             }
           }));
         }
-        if (ghost) {
-          tweens.push(gsap.fromTo(ghost, { y: 18, x: 8 }, {
-            y: -18,
-            x: -8,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: visual || card,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.7,
-              invalidateOnRefresh: true
-            }
-          }));
-        }
       });
 
       return () => {
@@ -994,8 +1015,7 @@ function bootstrap() {
           const body = qs('.case-card__body', card);
           const visual = qs('.case-card__visual', card);
           const mock = qs('.mock', card);
-          const ghost = qs('.case-card__ghost', card);
-          [body, visual, mock, ghost].forEach((el) => {
+          [body, visual, mock].forEach((el) => {
             if (el) gsap.set(el, { clearProps: 'transform' });
           });
         });
@@ -1004,7 +1024,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     COLLABORER — pilotage des 4 temps + pin/scrub desktop
+     COLLABORER · pilotage des 4 temps + pin/scrub desktop
      ═════════════════════════════════════════════════════════════════════ */
   const modules = {};
 
@@ -1012,7 +1032,6 @@ function bootstrap() {
     const steps = qsa('.collab-step');
     const slides = qsa('.collab-slide');
     const nodes = qsa('.diagram-node');
-    const bigNum = qs('#collab-big-num');
     const progressBar = qs('#collab-progress');
     const diagramPath = qs('#collab-path');
     if (!steps.length || !slides.length) return null;
@@ -1031,17 +1050,15 @@ function bootstrap() {
       slides.forEach((slide, i) => slide.classList.toggle('is-active', i === next));
       nodes.forEach((node, i) => node.classList.toggle('is-active', i <= next));
 
-      if (bigNum) bigNum.textContent = String(next + 1).padStart(2, '0');
-
       const progress = (next + 1) / slides.length;
       if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
       if (diagramPath) diagramPath.style.strokeDashoffset = String(1 - progress);
 
-      if (changed && animate && !reduceMotion && bigNum) {
-        gsap.fromTo(bigNum, { y: 22, opacity: 0.3 }, {
+      if (changed && animate && !reduceMotion) {
+        gsap.fromTo(slides[next], { y: 16, opacity: 0 }, {
           y: 0,
           opacity: 1,
-          duration: 0.6,
+          duration: 0.55,
           ease: 'power3.out',
           overwrite: true
         });
@@ -1118,7 +1135,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     MOUVEMENTS D'AMBIANCE — marquee, mockups, pied de page
+     MOUVEMENTS D'AMBIANCE · marquee, mockups, pied de page
      ═════════════════════════════════════════════════════════════════════ */
   function initAmbientMotion() {
     if (reduceMotion) return;
@@ -1216,14 +1233,13 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     CITATIONS — onglets ARIA, clavier, lecture automatique douce
+     CITATIONS · onglets ARIA, clavier, lecture automatique douce
      ═════════════════════════════════════════════════════════════════════ */
   function initQuotes() {
     const section = qs('#citations');
     const layout = qs('.quotes__layout');
     const tabs = qsa('.quote-tab');
     const slides = qsa('.quote-slide');
-    const currentEl = qs('#quote-current');
     if (!section || !tabs.length || !slides.length) return null;
 
     const AUTOPLAY_MS = 6500;
@@ -1253,7 +1269,6 @@ function bootstrap() {
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
       });
-      if (currentEl) currentEl.textContent = String(q.index + 1).padStart(2, '0');
     }
 
     function showSlide(nextIndex, animate = true) {
@@ -1379,7 +1394,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     FORMULAIRE DE CONTACT — validation accessible + Gmail / WhatsApp préremplis
+     FORMULAIRE DE CONTACT · validation accessible + Gmail / WhatsApp préremplis
      ═════════════════════════════════════════════════════════════════════ */
   function initContactForm() {
     const form = qs('#contact-form');
@@ -1555,20 +1570,18 @@ function bootstrap() {
 
     function buildBrandedMessage(data) {
       const needsLabel = data.needs.join(', ');
-      const subject = `[Site KNI·FD] ${needsLabel} — ${data.name}`;
+      const subject = `[Site KNI·FD] ${needsLabel} · ${data.name}`;
       const body = [
         'Bonjour KNI·FD,',
         '',
         data.message,
         '',
-        '— Coordonnées —',
+        'Coordonnées :',
         `Nom : ${data.name}`,
         data.company ? `Entreprise : ${data.company}` : null,
         `E-mail : ${data.email}`,
         `Téléphone : ${data.phone}`,
-        `${data.needs.length > 1 ? 'Besoins' : 'Besoin'} : ${needsLabel}`,
-        '',
-        'Kani Fosso Durandal · CEO de KNI·FD'
+        `${data.needs.length > 1 ? 'Besoins' : 'Besoin'} : ${needsLabel}`
       ].filter((line) => line !== null).join('\n');
       const gmailParams = [
         'view=cm',
@@ -1770,7 +1783,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     MICRO-INTERACTIONS — boutons magnétiques, retour en haut
+     MICRO-INTERACTIONS · boutons magnétiques, retour en haut
      ═════════════════════════════════════════════════════════════════════ */
   function initMagneticButtons() {
     if (reduceMotion || !finePointer) return;
@@ -1821,7 +1834,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     TILT 3D DES CARTES [data-tilt] — pointeur fin uniquement
+     TILT 3D DES CARTES [data-tilt] · pointeur fin uniquement
      ═════════════════════════════════════════════════════════════════════ */
   function initTilt() {
     if (reduceMotion || !finePointer) return;
@@ -1861,7 +1874,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     CONSTELLATIONS SVG — tracés et nœuds révélés au scroll
+     CONSTELLATIONS SVG · tracés et nœuds révélés au scroll
      ═════════════════════════════════════════════════════════════════════ */
   function initConstellationReveals() {
     if (reduceMotion) return;
@@ -1900,7 +1913,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     PARALLAXE DES VISUELS — images [data-plx] dans leur cadre
+     PARALLAXE DES VISUELS · images [data-plx] dans leur cadre
      ═════════════════════════════════════════════════════════════════════ */
   function initImageParallax() {
     if (reduceMotion) return;
@@ -1925,7 +1938,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     MASTHEAD — parallaxe souris du titre (en plus de la scène 3D)
+     MASTHEAD · parallaxe souris du titre (en plus de la scène 3D)
      ═════════════════════════════════════════════════════════════════════ */
   function initMastheadPointer() {
     if (reduceMotion || !finePointer) return;
@@ -1946,7 +1959,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     CURSEUR SIGNAL — anneau discret autour du pointeur (desktop)
+     CURSEUR SIGNAL · anneau discret autour du pointeur (desktop)
      ═════════════════════════════════════════════════════════════════════ */
   function initCursorSignal() {
     if (reduceMotion || !finePointer) return;
@@ -1982,7 +1995,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     NAVIGATION MOBILE — la barre s'efface au scroll vers le bas, revient au scroll vers le haut
+     NAVIGATION MOBILE · la barre s'efface au scroll vers le bas, revient au scroll vers le haut
      ═════════════════════════════════════════════════════════════════════ */
   function initMobileNavAutoHide() {
     if (reduceMotion) return;
@@ -2033,7 +2046,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     TITRES EN LIGNES (SplitText) — après chargement des polices
+     TITRES EN LIGNES (SplitText) · après chargement des polices
      ═════════════════════════════════════════════════════════════════════ */
   let splitInitialized = false;
 
@@ -2065,7 +2078,7 @@ function bootstrap() {
   }
 
   /* ═════════════════════════════════════════════════════════════════════
-     ANCRE INITIALE (hash direct) — après refresh des pins
+     ANCRE INITIALE (hash direct) · après refresh des pins
      ═════════════════════════════════════════════════════════════════════ */
   let initialHashHandled = false;
 
@@ -2115,6 +2128,7 @@ function bootstrap() {
   setupHeroScroll();
   setupMastheadScroll();
   setupSkillsScroll();
+  setupRailScroll();
   setupCasesScroll();
   setupCollabScroll();
   initAmbientMotion();

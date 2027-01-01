@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   KNI·FD — Portfolio immersif · v2 « La Puce libérée »
-   Charte graphique KNI·FD — règle 60 / 25 / 10 / 5 :
-     · Nuit Profonde #0B1833 — 60 %  (fonds dominants, encre)
-     · Nuage         #F2F4F8 — 25 %  (respiration, panneaux clairs)
-     · Étincelle     #FF7A1A — 10 %  (signal, action : CTA, faisceau, marquee)
-     · Signal        #3DD6C6 — 5 %   (données : pins, nœuds, tracés)
+   KNI·FD · Portfolio immersif · v2 « La Puce libérée »
+   Charte graphique KNI·FD · règle 60 / 25 / 10 / 5 :
+     · Nuit Profonde #0B1833 · 60 %  (fonds dominants, encre)
+     · Nuage         #F2F4F8 · 25 %  (respiration, panneaux clairs)
+     · Étincelle     #FF7A1A · 10 %  (signal, action : CTA, faisceau, marquee)
+     · Signal        #3DD6C6 · 5 %   (données : pins, nœuds, tracés)
    Typographie : Space Grotesk Bold (titres, wordmark) · Inter Regular (textes)
    ═══════════════════════════════════════════════════════════════════════ */
 
@@ -117,7 +117,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 address { font-style: normal; }
 [hidden] { display: none !important; }
 
-/* Lenis — styles recommandés */
+/* Lenis · styles recommandés */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -280,7 +280,7 @@ html.lenis, html.lenis body { height: auto; }
 .constellation__node { transform-box: fill-box; transform-origin: center; }
 .constellation__node--ring, .constellation__node--cloud { transform-box: fill-box; transform-origin: center; }
 
-/* Rail de progression — affiché sur desktop pointeur fin, hors mouvement réduit */
+/* Rail de progression · affiché sur desktop pointeur fin, hors mouvement réduit */
 .scroll-rail { display: none; }
 @media (min-width: 1180px) and (hover: hover) and (pointer: fine) {
   .scroll-rail {
@@ -327,7 +327,7 @@ html.reduce-motion .scroll-rail, html.file-fallback .scroll-rail, html.no-js .sc
 .signal-wipe__label { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1; letter-spacing: -0.03em; color: var(--cloud); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   INTRO / PRÉCHARGEUR — Nuit Profonde, Puce libérée
+   INTRO / PRÉCHARGEUR · Nuit Profonde, Puce libérée
    ═══════════════════════════════════════════════════════════════════════ */
 .intro {
   position: fixed; inset: 0; z-index: 2000;
@@ -420,7 +420,7 @@ html.is-intro .intro__sub { opacity: 0; }
 .mobile-menu { display: none; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   HERO — plein écran, scène 3D « La Puce libérée »
+   HERO · plein écran, scène 3D « La Puce libérée »
    ═══════════════════════════════════════════════════════════════════════ */
 .hero { position: relative; background: var(--night); color: var(--cloud); }
 .hero__pin { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: var(--night); }
@@ -506,7 +506,7 @@ html.reduce-motion .hero__scroll-track i { animation: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   01 · À PROPOS — Nuage
+   01 · À PROPOS · Nuage
    ═══════════════════════════════════════════════════════════════════════ */
 .about { background: var(--cloud); padding-top: calc(var(--section-space) * 1.08); }
 .about__intro {
@@ -570,7 +570,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .method-list p { font-size: 16px; line-height: 1.55; color: var(--ink-muted); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   02 · SERVICES — Nuit Profonde
+   02 · SERVICES · Nuit Profonde
    ═══════════════════════════════════════════════════════════════════════ */
 .services { background: var(--night); color: var(--cloud); overflow: hidden; padding-bottom: calc(var(--section-space) * 0.86); }
 .services__list { display: flex; flex-direction: column; gap: 22px; }
@@ -618,7 +618,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .services__footer p span { color: var(--cloud); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   03 · COMPÉTENCES — Nuage, rail horizontal épinglé
+   03 · COMPÉTENCES · Nuage, rail horizontal épinglé
    ═══════════════════════════════════════════════════════════════════════ */
 .skills { position: relative; background: var(--cloud); }
 .skills__pin {
@@ -692,7 +692,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .skills__hud-line i { position: absolute; inset: 0; background: var(--etincelle); transform: scaleX(0); transform-origin: left center; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   04 · RÉALISATIONS — Nuit, cartes sticky, maquettes claires
+   04 · RÉALISATIONS · Nuit, cartes sticky, maquettes claires
    ═══════════════════════════════════════════════════════════════════════ */
 .work { background: var(--night); color: var(--cloud); padding-bottom: clamp(30px, 3.6vw, 56px); }
 .work .section-head__note { color: var(--cloud-muted); }
@@ -744,7 +744,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
   pointer-events: none; user-select: none;
 }
 
-/* ───────────── Maquettes (mockups) — surfaces claires ───────────── */
+/* ───────────── Maquettes (mockups) · surfaces claires ───────────── */
 .mock { position: relative; z-index: 1; width: 100%; max-width: 430px; margin-inline: auto; }
 .mock-window {
   position: relative; overflow: hidden;
@@ -773,7 +773,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .mock-badge--right { left: auto; right: 0; }
 .mock-badge__num { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--etincelle); }
 
-/* Mock 01 — flux de relance */
+/* Mock 01 · flux de relance */
 .mock--flow .mock-window { width: min(100%, 392px); margin-inline: auto; }
 .flow { display: flex; flex-direction: column; padding: 14px 16px 16px; }
 .flow-node {
@@ -796,7 +796,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .flow-link::before { content: ""; position: absolute; left: 26px; top: 0; bottom: 0; width: 1px; background: var(--hairline-strong); }
 .flow-link i { position: relative; z-index: 1; flex: none; width: 7px; height: 7px; margin-left: 23px; border-radius: 50%; background: var(--etincelle); }
 
-/* Mock 02 — pile de prompts */
+/* Mock 02 · pile de prompts */
 .mock--prompts { width: min(100%, 410px); padding-top: 4px; }
 .prompt-stack { position: relative; height: 336px; }
 .prompt-card {
@@ -816,7 +816,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .prompt-card__foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--hairline); }
 .mini-chip { padding: 3px 9px; border-radius: var(--radius-pill); border: 1px solid var(--hairline-strong); font-size: 10px; font-weight: 500; line-height: 1.3; color: var(--ink-muted); }
 
-/* Mock 03 — rapport hebdomadaire */
+/* Mock 03 · rapport hebdomadaire */
 .mock--report .mock-window { width: min(100%, 430px); margin-inline: auto; }
 .report { display: flex; flex-direction: column; gap: 13px; padding: 16px; }
 .report__kpis { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px; }
@@ -834,7 +834,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .report__flow { display: inline-flex; align-items: center; gap: 6px; }
 .report__flow i { width: 6px; height: 6px; border-radius: 50%; background: var(--etincelle); flex: none; }
 
-/* Mock 04 — plan en trois vagues */
+/* Mock 04 · plan en trois vagues */
 .mock--plan .mock-window { width: min(100%, 430px); margin-inline: auto; }
 .plan-list { display: flex; flex-direction: column; gap: 8px; padding: 13px; }
 .plan-wave {
@@ -852,7 +852,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .plan-wave small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.4; color: var(--ink-muted); }
 .plan-wave__tag { font-size: 9px; font-weight: 500; line-height: 1.3; color: var(--ink-soft); white-space: nowrap; }
 
-/* ───────────── Bandeau typographique — Étincelle ───────────── */
+/* ───────────── Bandeau typographique · Étincelle ───────────── */
 .marquee {
   position: relative; overflow: hidden;
   padding-block: clamp(20px, 2.6vw, 34px);
@@ -869,7 +869,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .marquee__star { width: clamp(16px, 1.9vw, 26px); height: clamp(16px, 1.9vw, 26px); color: var(--night); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   05 · COLLABORER — panneau Nuit Profonde épinglé, 4 temps scrubbés
+   05 · COLLABORER · panneau Nuit Profonde épinglé, 4 temps scrubbés
    ═══════════════════════════════════════════════════════════════════════ */
 .collab { position: relative; background: var(--night); color: var(--cloud); }
 .collab__pin { height: 100svh; min-height: 660px; padding: 18px 14px 14px; }
@@ -889,7 +889,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .collab__steps { margin-top: auto; width: 100%; max-width: 380px; padding-top: clamp(18px, 3vh, 28px); border-top: 1px solid var(--hairline-dark); }
 .collab__steps li { border-bottom: 1px solid var(--hairline-dark); }
 .collab-step {
-  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
   width: 100%; padding: 10px 2px; text-align: left; cursor: pointer;
   color: var(--cloud-soft);
   transition: color 0.4s ease, padding-left 0.45s var(--ease-out);
@@ -936,7 +936,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .collab__cta { position: relative; z-index: 1; margin-top: 18px; font-size: 16px; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   06 · CITATIONS — Nuage, carte citation Nuit Profonde
+   06 · CITATIONS · Nuage, carte citation Nuit Profonde
    ═══════════════════════════════════════════════════════════════════════ */
 .quotes { background: var(--cloud); padding-top: calc(var(--section-space) * 0.72); }
 .quotes__layout {
@@ -1000,7 +1000,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .quotes__source { font-size: 12px; line-height: 1.4; color: var(--ink-soft); max-width: 220px; text-align: right; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   07 · CONTACT — Nuit Profonde, carte formulaire Nuage
+   07 · CONTACT · Nuit Profonde, carte formulaire Nuage
    ═══════════════════════════════════════════════════════════════════════ */
 .contact {
   position: relative; overflow: hidden;
@@ -1114,7 +1114,7 @@ a.contact__plain:hover { color: var(--etincelle); }
 .form-fallback__link:hover { color: var(--night); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   PIED DE PAGE — Nuit Profonde, grand wordmark cloud
+   PIED DE PAGE · Nuit Profonde, grand wordmark cloud
    ═══════════════════════════════════════════════════════════════════════ */
 .footer {
   position: relative; overflow: hidden; margin-top: clamp(20px, 3vw, 40px);
@@ -1368,7 +1368,7 @@ a.contact__plain:hover { color: var(--etincelle); }
 
   .collab__panel { padding: 82px var(--gutter) 38px; border-radius: 32px 32px 0 0; }
   .collab__steps { grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .collab-step { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; padding: 10px 0; }
+  .collab-step { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 10px 0; }
   .collab-step__label { font-size: 14px; }
   .collab-slide h3 { font-size: clamp(1.95rem, 8.4vw, 2.5rem); }
 
@@ -1451,7 +1451,7 @@ a.contact__plain:hover { color: var(--etincelle); }
   .hero__edge { background: radial-gradient(90% 120% at 30% 100%, rgba(11, 24, 51, 0.8) 0%, rgba(11, 24, 51, 0) 70%); }
 }
 
-/* Téléphones — écran court : hero compacté pour tenir dans la hauteur disponible */
+/* Téléphones · écran court : hero compacté pour tenir dans la hauteur disponible */
 @media (max-width: 720px) and (max-height: 700px) and (orientation: portrait) {
   .hero__pin { min-height: 640px; }
   .hero__container { padding-bottom: 26px; }
@@ -1467,7 +1467,7 @@ a.contact__plain:hover { color: var(--etincelle); }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   ACCESSIBILITÉ — mouvement réduit
+   ACCESSIBILITÉ · mouvement réduit
    ═══════════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1492,7 +1492,7 @@ html.file-fallback .constellation__line,
 html.no-js .constellation__line { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; opacity: 0.8; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   REPLIS SANS PIN — mouvement réduit (desktop), file:// et sans script
+   REPLIS SANS PIN · mouvement réduit (desktop), file:// et sans script
    ═══════════════════════════════════════════════════════════════════════ */
 html.reduce-motion .skills,
 html.file-fallback .skills,
@@ -1537,6 +1537,45 @@ html.no-js .skills { padding-block: var(--section-space) 20px; }
 html.reduce-motion .quality-list,
 html.file-fallback .quality-list,
 html.no-js .quality-list { margin-top: 26px; }
+
+/* Rails portes / Services / Academy : repli vertical lisible sans pin */
+html.reduce-motion .rail,
+html.file-fallback .rail,
+html.no-js .rail { padding-block: 0 var(--section-space); }
+html.reduce-motion .rail__pin,
+html.file-fallback .rail__pin,
+html.no-js .rail__pin { height: auto; min-height: 0; display: block; overflow: visible; padding-top: 0; }
+html.reduce-motion .rail__track,
+html.file-fallback .rail__track,
+html.no-js .rail__track {
+  display: flex; flex-direction: column; align-items: stretch; gap: 20px;
+  width: min(calc(100% - 2 * var(--gutter)), var(--page-max)); margin-inline: auto;
+  padding-inline: 0; transform: none !important;
+}
+html.reduce-motion .rail__intro,
+html.file-fallback .rail__intro,
+html.no-js .rail__intro {
+  width: 100%; padding-right: 0; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: flex-start; margin-bottom: 6px;
+}
+html.reduce-motion .rail__hint, html.reduce-motion .rail__hud,
+html.file-fallback .rail__hint, html.file-fallback .rail__hud,
+html.no-js .rail__hint, html.no-js .rail__hud { display: none; }
+html.reduce-motion .rail .portal-card,
+html.file-fallback .rail .portal-card,
+html.no-js .rail .portal-card,
+html.reduce-motion .rail .offer-card,
+html.file-fallback .rail .offer-card,
+html.no-js .rail .offer-card,
+html.reduce-motion .rail .course-card,
+html.file-fallback .rail .course-card,
+html.no-js .rail .course-card { width: 100%; height: auto; min-height: 0; }
+html.reduce-motion .rail .offer-card__media,
+html.file-fallback .rail .offer-card__media,
+html.no-js .rail .offer-card__media,
+html.reduce-motion .rail .course-card__media,
+html.file-fallback .rail .course-card__media,
+html.no-js .rail .course-card__media { aspect-ratio: 16 / 9; }
 
 html.file-fallback .collab__pin,
 html.no-js .collab__pin { height: auto; min-height: 0; padding: 0; }
@@ -1600,7 +1639,7 @@ html.no-js .signal-wipe, html.no-js .scroll-rail { display: none !important; }
 html.no-js .nav__links { display: none; }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   V3 — PAGES SÉPARÉES, MASTHEADS 3D, OFFRES, ACADEMY, TRANSITIONS
+   V3 · PAGES SÉPARÉES, MASTHEADS 3D, OFFRES, ACADEMY, TRANSITIONS
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ───────────── Correctifs de structure sans numérotation d'onglet ───────────── */
@@ -1667,7 +1706,7 @@ html.reduce-motion #page-canvas { transition: none; }
 .js .page-hero__line-inner { transform: translateY(114%); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   SIGNATURES ANIMÉES PAR PAGE — couche FX du masthead (CSS pur) + HUD accueil
+   SIGNATURES ANIMÉES PAR PAGE · couche FX du masthead (CSS pur) + HUD accueil
    Chaque onglet a sa propre grammaire de mouvement, derrière le titre.
    Aucune ombre, aucun dégradé : uniquement traits, aplats et mouvements.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -1692,16 +1731,16 @@ html.reduce-motion #page-canvas { transition: none; }
 .fx-corner--tl { left: 4.5%; top: 15%; border-right: 0; border-bottom: 0; }
 .fx-corner--br { right: 4.5%; bottom: 13%; border-left: 0; border-top: 0; border-color: rgba(255, 122, 26, 0.55); }
 
-/* À propos — orbites & ondes d'identité */
+/* À propos · orbites & ondes d'identité */
 .page-fx--apropos .fx-orbit { position: absolute; right: 4%; top: 50%; width: min(36vw, 460px); transform: translateY(-50%); }
 
-/* Services — matrice modulaire balayée */
+/* Services · matrice modulaire balayée */
 .page-fx--services .fx-matrix { position: absolute; right: 5%; top: 50%; width: min(30vw, 380px); aspect-ratio: 4 / 3; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; transform: translateY(-50%) rotate(-5deg); overflow: hidden; }
 .fx-matrix i { display: block; border: 1px solid rgba(242, 244, 248, 0.16); border-radius: 10px; background-color: rgba(242, 244, 248, 0); animation: fxCell 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.18s); }
 .fx-matrix i:nth-child(3n+2) { animation-name: fxCellOrange; }
 .fx-matrix__scan { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: rgba(61, 214, 198, 0.75); animation: fxScanX 4.2s cubic-bezier(.5, 0, .5, 1) infinite; }
 
-/* Academy — strates de savoir qui se chargent */
+/* Academy · strates de savoir qui se chargent */
 .page-fx--academy .fx-strata { position: absolute; right: 5%; top: 49%; width: min(34vw, 430px); display: flex; flex-direction: column; gap: 14px; transform: translateY(-50%); }
 .fx-stratum { position: relative; display: block; width: 100%; height: 2px; background: rgba(242, 244, 248, 0.13); }
 .fx-stratum::before { content: ""; position: absolute; right: 0; top: -2px; display: block; width: calc(var(--w, 0.8) * 100%); height: 6px; border-radius: 99px; background: var(--c, #3DD6C6); transform-origin: right center; animation: fxStratum 4.4s cubic-bezier(.65, 0, .25, 1) infinite; animation-delay: calc(var(--i) * -0.36s); }
@@ -1710,11 +1749,11 @@ html.reduce-motion #page-canvas { transition: none; }
 .fx-stratum:nth-child(3n+2) { --c: #3DD6C6; }
 .fx-stratum:nth-child(3n) { --c: #FF7A1A; }
 
-/* Compétences — radar & balayage */
+/* Compétences · radar & balayage */
 .page-fx--competences .fx-radar { position: absolute; right: 4%; top: 50%; width: min(36vw, 460px); transform: translateY(-50%); }
 .fx-sweep { transform-box: view-box; transform-origin: 200px 200px; animation: fxRot 5.8s linear infinite; }
 
-/* Réalisations — calques flottants & timeline */
+/* Réalisations · calques flottants & timeline */
 .page-fx--realisations .fx-frames { position: absolute; right: 5%; top: 50%; width: min(30vw, 380px); aspect-ratio: 4 / 3; transform: translateY(-56%); }
 .fx-frame { position: absolute; display: block; width: 72%; aspect-ratio: 16 / 10; border: 1px solid rgba(242, 244, 248, 0.3); border-radius: 12px; background-color: rgba(11, 24, 51, 0.4); }
 .fx-frame::before { content: ""; position: absolute; left: 12px; top: 11px; width: 22%; height: 4px; border-radius: 99px; background: rgba(242, 244, 248, 0.42); }
@@ -1729,7 +1768,7 @@ html.reduce-motion #page-canvas { transition: none; }
 .fx-timeline { position: absolute; right: 5%; bottom: 12%; width: min(30vw, 380px); height: 2px; background: rgba(242, 244, 248, 0.15); }
 .fx-timeline i { position: absolute; inset: 0; display: block; background: #FF7A1A; transform-origin: left center; animation: fxTimeline 5.4s cubic-bezier(.6, .05, .3, 1) infinite; }
 
-/* Collaborer — chaîne de nœuds parcourue par un signal */
+/* Collaborer · chaîne de nœuds parcourue par un signal */
 .page-fx--collaborer .fx-chain { position: absolute; right: 4%; top: 50%; width: min(36vw, 460px); transform: translateY(-50%); }
 .fx-chain__flow { animation: fxFlow 4.4s linear infinite; }
 .fx-chain__halo { transform-box: fill-box; transform-origin: center; animation: fxHalo 3.6s ease-out infinite; }
@@ -1737,7 +1776,7 @@ html.reduce-motion #page-canvas { transition: none; }
 .fx-chain__halo--3 { animation-delay: 1.8s; }
 .fx-chain__halo--4 { animation-delay: 2.7s; }
 
-/* Citations — guillemets & onde vocale */
+/* Citations · guillemets & onde vocale */
 .page-fx--citations .fx-quotes { position: absolute; right: 7%; top: 44%; display: flex; gap: clamp(8px, 2vw, 34px); transform: translateY(-58%); font-family: var(--font-display); font-weight: 700; font-size: clamp(7rem, 15vw, 13rem); line-height: 0.72; user-select: none; }
 .fx-quotes span { display: block; }
 .fx-quotes span:first-child { color: transparent; -webkit-text-stroke: 1px rgba(242, 244, 248, 0.32); animation: fxQuoteA 6s ease-in-out infinite; }
@@ -1749,7 +1788,7 @@ html.reduce-motion #page-canvas { transition: none; }
 .fx-wave i:nth-child(4n) { background: rgba(255, 122, 26, 0.85); }
 .fx-wave i:nth-child(4n+1) { background: rgba(242, 244, 248, 0.75); }
 
-/* Contact — ondes radio & télégraphe */
+/* Contact · ondes radio & télégraphe */
 .page-fx--contact .fx-signal { position: absolute; right: 13%; top: 46%; width: 0; height: 0; }
 .fx-signal__ring { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border: 1px solid rgba(61, 214, 198, 0.62); border-radius: 50%; animation: fxSignal 4s cubic-bezier(.2, .6, .3, 1) infinite; }
 .fx-signal__ring--2 { border-color: rgba(242, 244, 248, 0.5); animation-delay: 1s; }
@@ -1796,7 +1835,7 @@ html.reduce-motion #page-canvas { transition: none; }
 html.reduce-motion .page-fx { opacity: 1 !important; }
 html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none !important; }
 
-/* ───────────── À PROPOS — portrait, rôles ───────────── */
+/* ───────────── À PROPOS · portrait, rôles ───────────── */
 .about--page { padding-top: var(--section-space); }
 .about__profile {
   display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
@@ -1839,7 +1878,70 @@ html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none
 .role-card h3 { font-size: clamp(1.3rem, 1.75vw, 1.6rem); line-height: 1.1; color: var(--night); margin-bottom: 10px; }
 .role-card p { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); }
 
-/* ───────────── ACCUEIL — portes d'entrée & focus ───────────── */
+/* ───────────── Rails horizontaux épinglés : portes, Services, Academy ───────────── */
+.rail { position: relative; }
+.rail__pin {
+  position: relative; height: 100svh; min-height: 680px;
+  display: flex; align-items: center; overflow: hidden;
+  padding-top: 76px;
+}
+.rail__track {
+  display: flex; align-items: stretch; gap: 22px;
+  width: max-content;
+  padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2));
+  will-change: transform;
+}
+.rail__intro {
+  flex: none; width: clamp(300px, 29vw, 440px);
+  padding-right: clamp(16px, 3vw, 46px);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+}
+.rail__note { margin-top: 20px; max-width: 360px; font-size: 16px; line-height: 1.62; color: var(--ink-muted); }
+.rail__hint {
+  margin-top: 38px; display: flex; align-items: center; gap: 14px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;
+  color: var(--cloud-soft);
+}
+.rail__hint-line { position: relative; display: block; width: 96px; height: 2px; background: var(--hairline-dark-strong); overflow: hidden; }
+.rail__hint-line i { position: absolute; left: 0; top: 0; width: 34px; height: 100%; background: var(--etincelle); animation: hintSlide 2.6s var(--ease-in-out) infinite; }
+.rail__hud {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; pointer-events: none;
+}
+.rail__hud-line { position: relative; display: block; width: 96px; height: 2px; background: var(--hairline-dark-strong); overflow: hidden; }
+.rail__hud-line i { position: absolute; inset: 0; background: var(--etincelle); transform: scaleX(0); transform-origin: left center; }
+
+.rail--courses .rail__hint { color: var(--ink-muted); }
+.rail--courses .rail__hint-line,
+.rail--courses .rail__hud-line { background: var(--hairline-strong); }
+.rail--courses .rail__intro .overline { color: var(--signal-deep); }
+.rail--courses .rail__note { color: var(--ink-muted); }
+
+.rail .offer-group__head {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  padding-bottom: 0; margin-bottom: 0; border-bottom: 0;
+}
+.rail .offer-group__head .overline { margin-bottom: 0; }
+.rail .offer-group__text { padding-bottom: 0; }
+.rail .offer-group__title { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.rail .portal-card { flex: none; width: clamp(280px, 26vw, 360px); height: min(52svh, 360px); min-height: 280px; }
+.rail .offer-card { flex: none; width: clamp(360px, 32vw, 440px); height: min(74svh, 600px); min-height: 480px; }
+.rail .course-card { flex: none; width: clamp(300px, 27vw, 380px); height: min(72svh, 590px); min-height: 470px; }
+.rail .offer-card__media { aspect-ratio: 16 / 8; flex: none; }
+.rail .course-card__media { aspect-ratio: 16 / 8; flex: none; }
+.rail .offer-card__body { padding: clamp(22px, 2.2vw, 30px); }
+.rail .offer-card__title { margin-top: 14px; font-size: clamp(1.35rem, 1.75vw, 1.65rem); }
+.rail .offer-card__desc { margin-top: 10px; font-size: 15px; line-height: 1.56; }
+.rail .offer-card__label { margin-top: 16px; }
+.rail .offer-card .check-list { margin-top: 10px; }
+.rail .offer-card .check-list li { font-size: 14px; line-height: 1.45; }
+.rail .offer-card .service-card__cta { padding-top: 16px; }
+.rail .course-card__body { padding: 22px 22px 24px; }
+.rail .course-card__promise { font-size: 14.5px; line-height: 1.55; }
+.rail .course-card__skills { gap: 7px; margin-bottom: 18px; }
+.rail .course-card__skills li { font-size: 14px; }
+
+/* ───────────── ACCUEIL · portes d'entrée & focus ───────────── */
 .home-map { background: var(--night); color: var(--cloud); overflow: hidden; }
 .portal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .portal-card {
@@ -1877,7 +1979,7 @@ html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none
 .home-focus .signal-link { color: var(--night); }
 .home-focus .signal-link:hover { color: var(--etincelle-deep); }
 
-/* ───────────── SERVICES — 8 offres avec visuels ───────────── */
+/* ───────────── SERVICES · 8 offres avec visuels ───────────── */
 .services--page { padding-top: var(--section-space); }
 .offer-group + .offer-group { margin-top: clamp(54px, 6.4vw, 92px); }
 .offer-group__head {
@@ -1910,7 +2012,7 @@ html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none
 .offer-card .check-list .icon--blue { color: var(--signal); }
 .offer-card .service-card__cta { margin-top: auto; padding-top: 24px; }
 
-/* ───────────── ACADEMY — 9 formations avec visuels ───────────── */
+/* ───────────── ACADEMY · 9 formations avec visuels ───────────── */
 .academy { background: var(--cloud); color: var(--night); padding-bottom: calc(var(--section-space) * 0.9); }
 .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .course-card {
@@ -2072,7 +2174,7 @@ html.has-cursor .cursor-signal.is-hover { width: 46px; height: 46px; margin: -23
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   EXPÉRIENCE MOBILE IMMERSIVE — ≤ 960 px (portrait & tablette)
+   EXPÉRIENCE MOBILE IMMERSIVE · ≤ 960 px (portrait & tablette)
    Hero épinglé + HUD, mastheads pleine hauteur, FX visibles, rail skills,
    panneau Collaborer scrubbé, cartes Réalisations en relief, rail de scroll.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -2154,7 +2256,7 @@ html.has-cursor .cursor-signal.is-hover { width: 46px; height: 46px; margin: -23
   }
   .collab__steps li { border-bottom: 1px solid var(--hairline-dark); }
   .collab__steps li:nth-last-child(-n + 2) { border-bottom: 0; }
-  .collab-step { padding: 6px 0; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 6px; }
+  .collab-step { padding: 6px 0; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
   .collab-step:hover, .collab-step.is-active { padding-left: 0; }
   .collab-step__label { font-size: 13px; line-height: 1.2; }
   .collab__progress { margin-top: 6px; max-width: none; }
@@ -2169,6 +2271,24 @@ html.has-cursor .cursor-signal.is-hover { width: 46px; height: 46px; margin: -23
   .collab-slide__deliverable { margin-top: 12px; gap: 6px 8px; }
   .collab-slide__deliverable .tag-chip { font-size: 10.5px; padding: 4px 8px; }
   .collab__cta { margin-top: 10px; font-size: 14px; }
+
+  /* ── Rails portes / Services / Academy : épinglés, cartes tactiles ── */
+  .rail__pin { height: 100svh; min-height: 540px; padding-top: 68px; }
+  .rail__track { gap: 14px; padding-inline: var(--gutter); }
+  .rail__intro { width: min(80vw, 400px); padding-right: 6px; }
+  .rail__hint { margin-top: 24px; }
+  .rail__hud { bottom: 16px; }
+  .rail__hud-line { width: 64px; }
+  .rail .portal-card { width: min(78vw, 340px); height: min(50svh, 360px); min-height: 260px; }
+  .rail .offer-card { width: min(82vw, 400px); height: min(70svh, 560px); min-height: 430px; }
+  .rail .course-card { width: min(82vw, 380px); height: min(68svh, 550px); min-height: 420px; }
+  .rail .offer-card__body { padding: 20px 20px 22px; }
+  .rail .offer-card__title { font-size: 1.32rem; }
+  .rail .offer-card__desc { font-size: 14.5px; line-height: 1.5; }
+  .rail .offer-card .check-list li { font-size: 13.5px; }
+  .rail .course-card__body { padding: 20px 20px 22px; }
+  .rail .course-card__promise { font-size: 14px; line-height: 1.5; }
+  .rail .course-card__skills li { font-size: 13.5px; line-height: 1.4; }
 
   /* ── Réalisations : cartes en relief, maquettes et numéros en parallaxe ── */
   .case-card__body,
@@ -2287,6 +2407,20 @@ html.has-cursor .cursor-signal.is-hover { width: 46px; height: 46px; margin: -23
   .collab__slides { flex: none; margin-top: 0; }
   .collab-slide { max-width: 560px; }
   .collab-step:hover, .collab-step.is-active { padding-left: 0; }
+
+  .rail__pin { height: auto; min-height: 0; display: block; overflow: visible; padding-top: 0; }
+  .rail__track {
+    display: flex; flex-direction: column; align-items: stretch; gap: 18px;
+    width: min(calc(100% - 2 * var(--gutter)), var(--page-max));
+    margin-inline: auto; padding-inline: 0; transform: none !important;
+  }
+  .rail__intro { width: 100%; padding-right: 0; margin-bottom: 6px; }
+  .rail__hint, .rail__hud { display: none; }
+  .rail .portal-card,
+  .rail .offer-card,
+  .rail .course-card { width: 100%; height: auto; min-height: 0; }
+  .rail .offer-card__media,
+  .rail .course-card__media { aspect-ratio: 16 / 9; }
 }
 
 /* ───────────── Replis : mouvement réduit, file://, sans script ───────────── */
@@ -2353,7 +2487,7 @@ html.no-js .marquee { overflow-x: auto; }
 .mobile-menu__list a.is-current { color: var(--etincelle); }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   LIQUID GLASS — panneaux translucides, reflets spéculaires et flou doux
+   LIQUID GLASS · panneaux translucides, reflets spéculaires et flou doux
    (nav, cartes, formulaire, bannière logo Contact)
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
