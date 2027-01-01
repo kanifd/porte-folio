@@ -481,8 +481,7 @@ function bootstrap() {
       .to('.hero__eyebrow', { opacity: 1, duration: 0.7 }, 0.5)
       .to('.hero__meta', { opacity: 1, duration: 0.7 }, 0.55)
       .to('.hero__lede', { opacity: 1, duration: 0.8 }, 0.6)
-      .to('.hero__actions', { opacity: 1, duration: 0.8 }, 0.7)
-      .to('.hero__scroll', { opacity: 1, duration: 0.7 }, 0.86);
+      .to('.hero__actions', { opacity: 1, duration: 0.8 }, 0.7);
   }
 
   /* ═════════════════════════════════════════════════════════════════════
@@ -768,7 +767,6 @@ function bootstrap() {
       tl.to('.hero__copy', { yPercent: -10, opacity: 0.04, ease: 'none' }, 0)
         .to('.hero__render', { yPercent: -6, scale: 1.06, ease: 'none' }, 0)
         .to('.hero__banner', { y: -16, opacity: 0, ease: 'none' }, 0)
-        .to('.hero__scroll', { opacity: 0, ease: 'none' }, 0)
         .to('.hero__hud', { rotation: 32, ease: 'none' }, 0);
 
       return () => {
@@ -961,23 +959,88 @@ function bootstrap() {
       });
     });
 
-    /* Mobile / tablette : cartes en flux vertical, mais relief et parallaxe des maquettes
-       animés au scroll pour retrouver la profondeur du stacking desktop. */
+    /* Mobile / tablette : même principe de pile que desktop. Chaque carte
+       précédente se réduit, s'incline et se soulève quand la suivante arrive,
+       tandis que le contenu et la maquette glissent en parallaxe. */
     mm.add('(max-width: 860px) and (prefers-reduced-motion: no-preference)', () => {
       const cards = qsa('.case-card');
       if (!cards.length) return;
       const tweens = [];
 
-      cards.forEach((card) => {
+      cards.forEach((card, i) => {
         const body = qs('.case-card__body', card);
+        const content = qs('.case-card__content', card);
         const visual = qs('.case-card__visual', card);
         const mock = qs('.mock', card);
+        const ghost = qs('.case-card__ghost', card);
+
+        if (body && i < cards.length - 1) {
+          let level = 0;
+          for (let j = i + 1; j < cards.length; j++) {
+            const prevScale = 1 - level * 0.024;
+            const prevY = -level * 6;
+            const prevRotate = level * 0.8;
+            level += 1;
+
+            tweens.push(gsap.fromTo(body,
+              { scale: prevScale, y: prevY, rotationX: prevRotate, transformPerspective: 1100, transformOrigin: 'center top' },
+              {
+                scale: 1 - level * 0.024,
+                y: -level * 6,
+                rotationX: level * 0.8,
+                ease: 'none',
+                immediateRender: false,
+                scrollTrigger: {
+                  trigger: cards[j],
+                  start: 'top 96%',
+                  end: 'top 36%',
+                  scrub: 0.45,
+                  invalidateOnRefresh: true
+                }
+              }
+            ));
+          }
+        }
 
         if (body) {
           tweens.push(gsap.fromTo(body,
-            { y: 42, scale: 0.962, rotationX: 3.2, transformPerspective: 900 },
+            { boxShadow: '0 0 0 rgba(4, 10, 24, 0)' },
+            {
+              boxShadow: '0 26px 54px rgba(4, 10, 24, 0.42)',
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                end: 'top 42%',
+                scrub: 0.6,
+                invalidateOnRefresh: true
+              }
+            }
+          ));
+        }
+
+        if (content) {
+          tweens.push(gsap.fromTo(content,
+            { y: 34, opacity: 0.35 },
             {
               y: 0,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                end: 'top 48%',
+                scrub: 0.55,
+                invalidateOnRefresh: true
+              }
+            }
+          ));
+        }
+
+        if (visual) {
+          tweens.push(gsap.fromTo(visual,
+            { scale: 0.955, rotationX: 4.5, transformPerspective: 900, transformOrigin: 'center bottom' },
+            {
               scale: 1,
               rotationX: 0,
               ease: 'none',
@@ -991,9 +1054,25 @@ function bootstrap() {
             }
           ));
         }
+
         if (mock) {
-          tweens.push(gsap.fromTo(mock, { y: 18 }, {
-            y: -18,
+          tweens.push(gsap.fromTo(mock, { y: 22 }, {
+            y: -22,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+              invalidateOnRefresh: true
+            }
+          }));
+        }
+
+        if (ghost) {
+          tweens.push(gsap.fromTo(ghost, { y: 26, x: 10 }, {
+            y: -26,
+            x: -10,
             ease: 'none',
             scrollTrigger: {
               trigger: card,
@@ -1012,11 +1091,15 @@ function bootstrap() {
           tween.kill();
         });
         cards.forEach((card) => {
-          const body = qs('.case-card__body', card);
-          const visual = qs('.case-card__visual', card);
-          const mock = qs('.mock', card);
-          [body, visual, mock].forEach((el) => {
-            if (el) gsap.set(el, { clearProps: 'transform' });
+          const nodes = [
+            qs('.case-card__body', card),
+            qs('.case-card__content', card),
+            qs('.case-card__visual', card),
+            qs('.mock', card),
+            qs('.case-card__ghost', card)
+          ];
+          nodes.forEach((el) => {
+            if (el) gsap.set(el, { clearProps: 'transform,boxShadow,opacity' });
           });
         });
       };
@@ -1238,27 +1321,76 @@ function bootstrap() {
   function initQuotes() {
     const section = qs('#citations');
     const layout = qs('.quotes__layout');
+    const stage = qs('.quotes__stage');
     const tabs = qsa('.quote-tab');
     const slides = qsa('.quote-slide');
     if (!section || !tabs.length || !slides.length) return null;
 
     const AUTOPLAY_MS = 6500;
     const q = state.quotes;
+    const progressBar = qs('#quotes-progress', section);
+    let progressTween = null;
+    let markTimer = 0;
+
+    /* Chaque citation est découpée en mots masqués : révélation mot à mot à l'entrée. */
+    slides.forEach((slide) => {
+      const paragraph = qs('blockquote p', slide);
+      if (!paragraph) return;
+      const words = paragraph.textContent.trim().split(/\s+/).filter(Boolean);
+      if (words.length < 2) return;
+      paragraph.textContent = '';
+      words.forEach((word, index) => {
+        const outer = document.createElement('span');
+        outer.className = 'quote-word';
+        const inner = document.createElement('span');
+        inner.className = 'quote-word__in';
+        inner.textContent = word;
+        outer.appendChild(inner);
+        paragraph.appendChild(outer);
+        if (index < words.length - 1) paragraph.appendChild(document.createTextNode(' '));
+      });
+    });
 
     function stopAutoplay() {
       if (q.timer) {
         window.clearInterval(q.timer);
         q.timer = 0;
       }
+      if (progressTween) {
+        progressTween.kill();
+        progressTween = null;
+      }
+    }
+
+    function restartProgress() {
+      if (progressTween) {
+        progressTween.kill();
+        progressTween = null;
+      }
+      if (!progressBar || reduceMotion || !q.inView || q.hovered || q.focused || document.hidden) return;
+      progressTween = gsap.fromTo(progressBar,
+        { scaleX: 0 },
+        { scaleX: 1, duration: AUTOPLAY_MS / 1000, ease: 'none', overwrite: true }
+      );
     }
 
     function startAutoplay() {
       stopAutoplay();
       if (reduceMotion || !q.inView || q.hovered || q.focused || document.hidden) return;
+      restartProgress();
       q.timer = window.setInterval(() => {
         if (q.hovered || q.focused || !q.inView || document.hidden) return;
-        showSlide((q.index + 1) % slides.length, true);
+        showSlide(q.index + 1, true, 1);
       }, AUTOPLAY_MS);
+    }
+
+    function pulseMark() {
+      if (!stage || reduceMotion) return;
+      stage.classList.remove('is-switching');
+      void stage.offsetWidth;
+      stage.classList.add('is-switching');
+      window.clearTimeout(markTimer);
+      markTimer = window.setTimeout(() => stage.classList.remove('is-switching'), 840);
     }
 
     function setTabState(index) {
@@ -1269,10 +1401,13 @@ function bootstrap() {
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
       });
+      const counter = qs('#quote-current', section);
+      if (counter) counter.textContent = String(q.index + 1).padStart(2, '0');
     }
 
-    function showSlide(nextIndex, animate = true) {
-      const next = (nextIndex + slides.length) % slides.length;
+    function showSlide(nextIndex, animate = true, requestedDir = 0) {
+      const raw = nextIndex;
+      const next = ((raw % slides.length) + slides.length) % slides.length;
       const previousIndex = q.index;
       const previousSlide = slides[previousIndex];
       const nextSlide = slides[next];
@@ -1282,6 +1417,8 @@ function bootstrap() {
         return;
       }
 
+      const dir = requestedDir || (raw < 0 ? -1 : raw >= slides.length ? 1 : next > previousIndex ? 1 : -1);
+
       setTabState(next);
 
       if (!animate || reduceMotion) {
@@ -1290,17 +1427,34 @@ function bootstrap() {
           slide.hidden = !active;
           slide.classList.toggle('is-active', active);
           gsap.set(slide, { clearProps: 'opacity,transform' });
+          const words = qsa('.quote-word__in', slide);
+          if (words.length) gsap.set(words, { clearProps: 'transform' });
+          const bits = qsa('.quote-slide__author, .quote-slide__meaning', slide);
+          if (bits.length) gsap.set(bits, { clearProps: 'opacity,transform' });
         });
+        restartProgress();
         return;
       }
+
+      pulseMark();
+
+      const inwardX = dir > 0 ? 74 : -74;
+      const outwardX = dir > 0 ? -58 : 58;
+      const inwardRot = dir > 0 ? 14 : -14;
+      const outwardRot = dir > 0 ? -12 : 12;
 
       if (previousSlide) {
         gsap.killTweensOf(previousSlide);
         gsap.to(previousSlide, {
+          x: outwardX,
+          rotationY: outwardRot,
+          scale: 0.94,
           opacity: 0,
-          y: -12,
-          duration: 0.26,
+          transformPerspective: 1200,
+          transformOrigin: 'center center',
+          duration: 0.42,
           ease: 'power2.in',
+          overwrite: true,
           onComplete() {
             previousSlide.hidden = true;
             previousSlide.classList.remove('is-active');
@@ -1313,22 +1467,70 @@ function bootstrap() {
       nextSlide.hidden = false;
       nextSlide.classList.add('is-active');
       gsap.fromTo(nextSlide,
-        { opacity: 0, y: 16 },
         {
+          x: inwardX,
+          rotationY: inwardRot,
+          scale: 0.94,
+          opacity: 0,
+          transformPerspective: 1200,
+          transformOrigin: 'center center'
+        },
+        {
+          x: 0,
+          rotationY: 0,
+          scale: 1,
           opacity: 1,
-          y: 0,
-          duration: 0.55,
+          duration: 0.72,
           ease: 'power3.out',
+          overwrite: true,
           onComplete() {
             gsap.set(nextSlide, { clearProps: 'opacity,transform' });
           }
         }
       );
+
+      const words = qsa('.quote-word__in', nextSlide);
+      if (words.length) {
+        gsap.fromTo(words,
+          { yPercent: 118 },
+          {
+            yPercent: 0,
+            duration: 0.72,
+            ease: 'power4.out',
+            stagger: 0.032,
+            overwrite: true,
+            onComplete() {
+              gsap.set(words, { clearProps: 'transform' });
+            }
+          }
+        );
+      }
+
+      const captionBits = qsa('.quote-slide__author, .quote-slide__meaning', nextSlide);
+      if (captionBits.length) {
+        gsap.fromTo(captionBits,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: 'power3.out',
+            stagger: 0.08,
+            delay: 0.12,
+            overwrite: true,
+            onComplete() {
+              gsap.set(captionBits, { clearProps: 'opacity,transform' });
+            }
+          }
+        );
+      }
+
+      restartProgress();
     }
 
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => {
-        showSlide(index, true);
+        showSlide(index, true, index > q.index ? 1 : -1);
         startAutoplay();
       });
 
@@ -1340,11 +1542,38 @@ function bootstrap() {
         else if (event.key === 'End') target = tabs.length - 1;
         if (target === null) return;
         event.preventDefault();
-        showSlide(target, true);
+        showSlide(target, true, target > index ? 1 : -1);
         tabs[target].focus();
         startAutoplay();
       });
     });
+
+    /* Balayage tactile gauche / droite sur la carte citation (mobile et tablette). */
+    if (stage) {
+      let touchX = 0;
+      let touchY = 0;
+      let touching = false;
+      stage.addEventListener('touchstart', (event) => {
+        if (event.touches.length !== 1) {
+          touching = false;
+          return;
+        }
+        touching = true;
+        touchX = event.touches[0].clientX;
+        touchY = event.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener('touchend', (event) => {
+        if (!touching) return;
+        touching = false;
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchX;
+        const dy = touch.clientY - touchY;
+        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+        showSlide(q.index + (dx < 0 ? 1 : -1), true, dx < 0 ? 1 : -1);
+        startAutoplay();
+      }, { passive: true });
+    }
 
     if (layout) {
       layout.addEventListener('pointerenter', (event) => {

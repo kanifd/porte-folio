@@ -272,6 +272,8 @@ html.lenis, html.lenis body { height: auto; }
 
 .constellation { position: absolute; z-index: 0; pointer-events: none; overflow: visible; }
 .constellation--services { top: 0; right: 0; width: min(62vw, 880px); height: auto; }
+.services__head .section-head { position: relative; z-index: 1; }
+.services__head .constellation--services { z-index: 0; opacity: 0.55; }
 .constellation--work { top: 0; right: 0; width: min(58vw, 840px); height: auto; }
 .constellation--contact { left: 0; bottom: 0; width: min(58vw, 760px); height: auto; opacity: 0.85; }
 .constellation--footer { inset: 0; width: 100%; height: 100%; opacity: 0.6; }
@@ -538,9 +540,10 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 }
 
 .about__cards {
-  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.86fr);
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: 22px; margin-top: clamp(50px, 6vw, 94px); align-items: stretch;
 }
+.about__cards .card { padding: clamp(26px, 3.2vw, 44px); }
 .card--now, .card--method { transition: border-color 0.5s ease; }
 .card--now { background: var(--night); border-color: transparent; color: var(--cloud); }
 .card--now:hover { border-color: rgba(61, 214, 198, 0.36); }
@@ -561,7 +564,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 
 .method-list { margin-top: clamp(26px, 3vw, 40px); border-top: 1px solid var(--hairline); }
 .method-list li {
-  display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
   padding: 18px 0; border-bottom: 1px solid var(--hairline); align-items: start;
 }
 .method-list li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -973,14 +976,33 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
   background: var(--night); color: var(--cloud);
   border: 1px solid transparent;
   border-radius: var(--radius-card);
+  perspective: 1400px;
 }
 .quotes__mark {
   display: block; height: 0.46em; margin-bottom: 8px;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(5rem, 6.8vw, 6.8rem); line-height: 0.78; color: var(--etincelle);
-  user-select: none;
+  user-select: none; transform-origin: 30% 70%;
 }
-.quotes__slides { flex: 1; display: grid; align-items: stretch; }
+.quotes__stage.is-switching .quotes__mark { animation: quoteMarkPop 0.8s var(--ease-out); }
+@keyframes quoteMarkPop {
+  0% { scale: 0.76; rotate: -16deg; opacity: 0.35; }
+  60% { scale: 1.08; rotate: 4deg; opacity: 1; }
+  100% { scale: 1; rotate: 0deg; opacity: 1; }
+}
+.quotes__progress {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: rgba(242, 244, 248, 0.12); overflow: hidden; z-index: 3;
+  pointer-events: none;
+}
+.quotes__progress i {
+  display: block; width: 100%; height: 100%;
+  background: linear-gradient(90deg, var(--signal), var(--etincelle));
+  transform: scaleX(0); transform-origin: left center;
+}
+.quote-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.quote-word__in { display: inline-block; will-change: transform; }
+.quotes__slides { flex: 1; display: grid; align-items: stretch; transform-style: preserve-3d; }
 .quote-slide {
   grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0;
   opacity: 0; visibility: hidden; transform: translateY(18px);
@@ -1575,7 +1597,7 @@ html.file-fallback .rail .offer-card__media,
 html.no-js .rail .offer-card__media,
 html.reduce-motion .rail .course-card__media,
 html.file-fallback .rail .course-card__media,
-html.no-js .rail .course-card__media { aspect-ratio: 16 / 9; }
+html.no-js .rail .course-card__media { aspect-ratio: 16 / 10; }
 
 html.file-fallback .collab__pin,
 html.no-js .collab__pin { height: auto; min-height: 0; padding: 0; }
@@ -1608,7 +1630,10 @@ html.file-fallback .collab__cta,
 html.no-js .collab__cta { margin-top: 20px; }
 
 html.file-fallback .quotes__tabs,
-html.no-js .quotes__tabs { display: none; }
+html.no-js .quotes__tabs,
+html.file-fallback .quotes__progress,
+html.no-js .quotes__progress,
+html.reduce-motion .quotes__progress { display: none; }
 html.file-fallback .quotes__stage,
 html.no-js .quotes__stage { min-height: 0; }
 html.file-fallback .quotes__slides,
@@ -1925,10 +1950,10 @@ html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none
 .rail .offer-group__text { padding-bottom: 0; }
 .rail .offer-group__title { font-size: clamp(1.9rem, 3vw, 2.8rem); }
 .rail .portal-card { flex: none; width: clamp(280px, 26vw, 360px); height: min(52svh, 360px); min-height: 280px; }
-.rail .offer-card { flex: none; width: clamp(360px, 32vw, 440px); height: min(74svh, 600px); min-height: 480px; }
-.rail .course-card { flex: none; width: clamp(300px, 27vw, 380px); height: min(72svh, 590px); min-height: 470px; }
-.rail .offer-card__media { aspect-ratio: 16 / 8; flex: none; }
-.rail .course-card__media { aspect-ratio: 16 / 8; flex: none; }
+.rail .offer-card { flex: none; width: clamp(360px, 32vw, 440px); height: auto; min-height: 0; }
+.rail .course-card { flex: none; width: clamp(300px, 27vw, 380px); height: auto; min-height: 0; }
+.rail .offer-card__media { aspect-ratio: 16 / 10; flex: none; }
+.rail .course-card__media { aspect-ratio: 16 / 10; flex: none; }
 .rail .offer-card__body { padding: clamp(22px, 2.2vw, 30px); }
 .rail .offer-card__title { margin-top: 14px; font-size: clamp(1.35rem, 1.75vw, 1.65rem); }
 .rail .offer-card__desc { margin-top: 10px; font-size: 15px; line-height: 1.56; }
@@ -1966,8 +1991,8 @@ html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none
 .focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .focus-card { display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-card); color: var(--night); transition: border-color 0.45s ease; }
 .focus-card:hover { border-color: rgba(11, 111, 106, 0.42); }
-.focus-card__media { margin: 0; overflow: hidden; aspect-ratio: 16 / 9; background: var(--night); border-bottom: 1px solid var(--hairline); }
-.focus-card__media img { width: 100%; height: 120%; margin-top: -10%; object-fit: cover; display: block; will-change: transform; }
+.focus-card__media { margin: 0; overflow: hidden; aspect-ratio: 16 / 10; background: var(--night); border-bottom: 1px solid var(--hairline); }
+.focus-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .focus-card__body { display: flex; flex-direction: column; flex: 1; padding: clamp(26px, 3vw, 42px); }
 .focus-card__body .tag-chip--blue { border-color: var(--signal-deep); color: var(--signal-deep); align-self: flex-start; }
 .focus-card__title { margin-top: 18px; font-size: clamp(1.7rem, 2.5vw, 2.3rem); line-height: 1.06; color: var(--night); }
@@ -1999,8 +2024,8 @@ html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none
   will-change: transform;
 }
 .offer-card:hover { border-color: rgba(61, 214, 198, 0.42); }
-.offer-card__media { margin: 0; overflow: hidden; aspect-ratio: 16 / 9; background: var(--night); border-bottom: 1px solid var(--hairline-dark); }
-.offer-card__media img { width: 100%; height: 120%; margin-top: -10%; object-fit: cover; display: block; will-change: transform; }
+.offer-card__media { margin: 0; overflow: hidden; aspect-ratio: 16 / 10; background: var(--night); border-bottom: 1px solid var(--hairline-dark); }
+.offer-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .offer-card__body { display: flex; flex-direction: column; flex: 1; padding: clamp(24px, 2.7vw, 36px); }
 .offer-card__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; }
 .offer-card__format { font-size: 11px; line-height: 1.4; color: var(--cloud-soft); text-align: right; }
@@ -2024,7 +2049,7 @@ html.reduce-motion .page-fx *, html.reduce-motion .hero__hud * { animation: none
 }
 .course-card:hover { border-color: rgba(11, 111, 106, 0.45); }
 .course-card__media { margin: 0; overflow: hidden; aspect-ratio: 16 / 10; background: var(--night); border-bottom: 1px solid var(--hairline); }
-.course-card__media img { width: 100%; height: 120%; margin-top: -10%; object-fit: cover; display: block; will-change: transform; }
+.course-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .course-card__body { display: flex; flex-direction: column; flex: 1; padding: 24px 24px 26px; }
 .course-card__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
 .course-card__top .tag-chip--blue { border-color: var(--signal-deep); color: var(--signal-deep); }
@@ -2280,8 +2305,8 @@ html.has-cursor .cursor-signal.is-hover { width: 46px; height: 46px; margin: -23
   .rail__hud { bottom: 16px; }
   .rail__hud-line { width: 64px; }
   .rail .portal-card { width: min(78vw, 340px); height: min(50svh, 360px); min-height: 260px; }
-  .rail .offer-card { width: min(82vw, 400px); height: min(70svh, 560px); min-height: 430px; }
-  .rail .course-card { width: min(82vw, 380px); height: min(68svh, 550px); min-height: 420px; }
+  .rail .offer-card { width: min(82vw, 400px); height: auto; min-height: 0; }
+  .rail .course-card { width: min(82vw, 380px); height: auto; min-height: 0; }
   .rail .offer-card__body { padding: 20px 20px 22px; }
   .rail .offer-card__title { font-size: 1.32rem; }
   .rail .offer-card__desc { font-size: 14.5px; line-height: 1.5; }
@@ -2420,7 +2445,7 @@ html.has-cursor .cursor-signal.is-hover { width: 46px; height: 46px; margin: -23
   .rail .offer-card,
   .rail .course-card { width: 100%; height: auto; min-height: 0; }
   .rail .offer-card__media,
-  .rail .course-card__media { aspect-ratio: 16 / 9; }
+  .rail .course-card__media { aspect-ratio: 16 / 10; }
 }
 
 /* ───────────── Replis : mouvement réduit, file://, sans script ───────────── */
