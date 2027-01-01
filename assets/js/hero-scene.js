@@ -400,29 +400,23 @@ export function initHeroScene(canvas, options = {}) {
     let hudSize = 0;
 
     if (aspect < 0.72) {
-      /* Téléphone portrait : la puce occupe la bande libre entre bannière et texte */
+      /* Téléphone portrait : la puce occupe la bande libre au-dessus du titre */
       camera.position.z = 13.2;
       const pxPerWorld = height / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z);
       const hostRect = host.getBoundingClientRect();
-      const banner = pin ? pin.querySelector('.hero__banner') : null;
       const copy = pin ? pin.querySelector('.hero__copy') : null;
-      let bandTop = height * 0.15;
-      let bandBottom = height * 0.48;
-      if (banner && copy) {
-        const b = banner.getBoundingClientRect();
+      let bandTop = height * 0.11;
+      let bandBottom = height * 0.5;
+      if (copy) {
         const c = copy.getBoundingClientRect();
-        const top = b.bottom - hostRect.top + 2;
         const bottom = c.top - hostRect.top + 8;
-        if (bottom - top > 90) {
-          bandTop = top;
-          bandBottom = bottom;
-        }
+        if (bottom - bandTop > 110) bandBottom = bottom;
       }
-      const bandHeight = Math.max(90, bandBottom - bandTop);
-      const fitScale = (bandHeight * 0.94) / (3.4 * pxPerWorld);
-      layoutState.x = 0.18;
+      const bandHeight = Math.max(110, bandBottom - bandTop);
+      const fitScale = (bandHeight * 0.92) / (3.2 * pxPerWorld);
+      layoutState.x = 0.08;
       layoutState.y = (height / 2 - (bandTop + bandBottom) / 2) / pxPerWorld;
-      layoutState.scale = Math.max(0.42, Math.min(0.82, fitScale));
+      layoutState.scale = Math.max(0.4, Math.min(0.84, fitScale));
       hudX = width / 2 + layoutState.x * pxPerWorld;
       hudY = (bandTop + bandBottom) / 2;
       hudSize = Math.min(width * 0.94, Math.max(width * 0.66, bandHeight * 1.55));
@@ -447,11 +441,11 @@ export function initHeroScene(canvas, options = {}) {
       hudY = height / 2 - layoutState.y * pxPerWorld;
       hudSize = Math.min(height * 0.95, width * 0.72);
     } else {
-      /* Desktop : la puce libérée à droite du titre */
+      /* Desktop : la puce libérée à droite du titre, entièrement dans le cadre */
       camera.position.z = 9.4;
-      layoutState.x = aspect < 1.55 ? 2.32 : 2.72;
-      layoutState.y = aspect < 1.55 ? -0.05 : -0.14;
-      layoutState.scale = aspect < 1.55 ? 0.94 : 1.02;
+      layoutState.x = aspect < 1.55 ? 1.95 : 2.25;
+      layoutState.y = 0.04;
+      layoutState.scale = aspect < 1.55 ? 0.78 : 0.86;
     }
 
     layoutState.camZ = camera.position.z;

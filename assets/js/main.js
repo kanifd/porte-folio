@@ -477,8 +477,6 @@ function bootstrap() {
     tl.to('.nav-wrap', { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out' }, 0.05)
       .to('.hero__render', { opacity: 1, duration: 1.55, ease: 'power2.out' }, 0.05)
       .to('.hero__line-inner', { yPercent: 0, duration: 1.2, stagger: 0.09, ease: 'expo.out' }, 0.14)
-      .to('.hero__banner', { opacity: 1, duration: 0.8 }, 0.38)
-      .to('.hero__eyebrow', { opacity: 1, duration: 0.7 }, 0.5)
       .to('.hero__meta', { opacity: 1, duration: 0.7 }, 0.55)
       .to('.hero__lede', { opacity: 1, duration: 0.8 }, 0.6)
       .to('.hero__actions', { opacity: 1, duration: 0.8 }, 0.7);
@@ -766,7 +764,6 @@ function bootstrap() {
 
       tl.to('.hero__copy', { yPercent: -10, opacity: 0.04, ease: 'none' }, 0)
         .to('.hero__render', { yPercent: -6, scale: 1.06, ease: 'none' }, 0)
-        .to('.hero__banner', { y: -16, opacity: 0, ease: 'none' }, 0)
         .to('.hero__hud', { rotation: 32, ease: 'none' }, 0);
 
       return () => {
@@ -1815,7 +1812,7 @@ function bootstrap() {
       const gmailParams = [
         'view=cm',
         'fs=1',
-        `to=${encodeURIComponent('knifuturedigital@gmail.com')}`,
+        `to=${encodeURIComponent('kni.future.digital@gmail.com')}`,
         `su=${encodeURIComponent(subject)}`,
         `body=${encodeURIComponent(body)}`
       ];
@@ -1990,7 +1987,7 @@ function bootstrap() {
         if (liveStatus) {
           liveStatus.textContent = copied
             ? 'Adresse e-mail copiée dans le presse-papiers.'
-            : "La copie automatique est indisponible. L'adresse est knifuturedigital@gmail.com.";
+            : "La copie automatique est indisponible. L'adresse est kni.future.digital@gmail.com.";
         }
 
         if (!copied) return;
