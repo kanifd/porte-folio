@@ -549,19 +549,18 @@ function bootstrap() {
     window.scrollTo(0, 0);
 
     const barEl = qs('#intro-bar', intro);
-    const skipBtn = qs('#intro-skip', intro);
     const counter = { value: 0 };
     let finished = false;
 
     gsap.set('.intro__letter', { yPercent: 115 });
     gsap.set('.intro__word', { opacity: 1 });
     gsap.set('.intro__sub', { opacity: 0, y: 8 });
-    gsap.set(['.intro__bottom', '.intro__skip'], { opacity: 0 });
+    gsap.set(['.intro__bottom'], { opacity: 0 });
 
     const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
     introTl
-      .to(['.intro__bottom', '.intro__skip'], { opacity: 1, duration: 0.45, stagger: 0.04 }, 0.05)
+      .to(['.intro__bottom'], { opacity: 1, duration: 0.45, stagger: 0.04 }, 0.05)
       .to('.intro__letter', { yPercent: 0, duration: 0.82, stagger: 0.045, ease: 'expo.out' }, 0.3)
       .to('.intro__sub', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.95)
       .to(counter, {
@@ -601,7 +600,7 @@ function bootstrap() {
       });
 
       exit
-        .to('.intro__center, .intro__bottom, .intro__skip', {
+        .to('.intro__center, .intro__bottom', {
           y: -26,
           opacity: 0,
           duration: instant ? 0.2 : 0.38,
@@ -615,7 +614,6 @@ function bootstrap() {
       if (event.key === 'Escape') finishIntro(true);
     }
 
-    if (skipBtn) skipBtn.addEventListener('click', () => finishIntro(true));
     document.addEventListener('keydown', onIntroKey);
   }
 

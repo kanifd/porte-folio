@@ -463,30 +463,30 @@ export function initHeroScene(canvas, options = {}) {
 
   function applyPose(time) {
     const s = scrollState.value;
-    const burst = s * s * (3 - 2 * s);
 
     rig.position.set(
       layoutState.x + pointer.x * 0.22,
-      layoutState.y + Math.sin(time * 0.66) * 0.055 - s * 0.32,
-      s * 0.55
+      layoutState.y + Math.sin(time * 0.66) * 0.055 - s * 0.18,
+      s * 0.25
     );
-    rig.scale.setScalar(layoutState.scale * (1 - s * 0.1));
+    rig.scale.setScalar(layoutState.scale * (1 - s * 0.03));
     rig.rotation.set(
-      -0.06 + pointer.y * 0.28 + Math.sin(time * 0.33) * 0.04 + s * 0.42,
-      -0.38 + pointer.x * 0.46 + Math.sin(time * 0.24) * 0.07 + s * 1.35,
-      0.02 - pointer.x * 0.09 + s * 0.12
+      -0.06 + pointer.y * 0.28 + Math.sin(time * 0.33) * 0.04 + s * 0.08,
+      -0.38 + pointer.x * 0.46 + Math.sin(time * 0.24) * 0.07 + s * 0.22,
+      0.02 - pointer.x * 0.09 + s * 0.02
     );
 
     camera.position.x = pointer.x * 0.46;
-    camera.position.y = -pointer.y * 0.3 + s * 0.2;
-    camera.position.z = layoutState.camZ + s * 2.3;
+    camera.position.y = -pointer.y * 0.3 + s * 0.12;
+    camera.position.z = layoutState.camZ + s * 0.9;
     camera.lookAt(0, 0, 0);
 
     /* Respiration de la puce */
     const breathe = 1 + Math.sin(time * 1.15) * 0.008;
     chip.scale.setScalar(breathe);
 
-    /* Libération : les pièces s'écartent et montent en l'air au scroll */
+    /* La puce reste entière au scroll : aucune pièce ne se détache */
+    const burst = 0;
     for (let i = 0; i < explode.length; i++) {
       const item = explode[i];
       item.mesh.position.copy(item.base).addScaledVector(item.dir, item.amount * burst);

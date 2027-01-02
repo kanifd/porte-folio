@@ -460,7 +460,8 @@ html.reduce-motion #hero-canvas { transition: none; }
   position: absolute; top: 128px; right: 0;
   display: flex; flex-direction: column; gap: 3px; align-items: flex-end;
   max-width: 240px; text-align: right;
-  font-size: 12px; line-height: 1.45; color: var(--cloud-soft);
+  font-size: 12px; line-height: 1.45; color: rgba(242, 244, 248, 0.9);
+  text-shadow: 0 1px 14px rgba(11, 24, 51, 0.85);
 }
 .hero__meta .label { color: var(--signal); letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; }
 
@@ -1019,7 +1020,7 @@ html.reduce-motion .about__statement .w { opacity: 1 !important; }
 .quotes__count { display: inline-flex; align-items: baseline; gap: 3px; font-variant-numeric: tabular-nums; }
 .quotes__count b { font-weight: 600; color: var(--cloud); }
 .quotes__count span { color: var(--cloud-soft); }
-.quotes__source { font-size: 12px; line-height: 1.4; color: var(--ink-soft); max-width: 220px; text-align: right; }
+.quotes__source { font-size: 12px; line-height: 1.4; color: var(--cloud-muted); max-width: 220px; text-align: right; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    07 · CONTACT · Nuit Profonde, carte formulaire Nuage
@@ -2790,11 +2791,11 @@ html.file-fallback .contact-banner__inner::before { animation: none !important; 
 .rail__hud,
 .skills__hud,
 .collab-step,
-.quotes__foot,
 .mobile-menu__foot {
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
 }
+.quotes__foot { -webkit-backdrop-filter: none; backdrop-filter: none; background: none; box-shadow: none; }
 .contact-banner__badge {
   background: rgba(242, 244, 248, 0.1);
   border-color: rgba(242, 244, 248, 0.24);
@@ -2822,4 +2823,101 @@ html.file-fallback .contact-banner__inner::before { animation: none !important; 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .nav, .nav-toggle, .portal-card, .service-card, .offer-card, .case-card__body, .collab__panel, .quotes__stage, .card--now, .contact-banner__inner { background-color: rgba(15, 31, 62, 0.94); }
   .card:not(.card--now), .card--method, .focus-card, .course-card, .skill-card, .contact__form-wrap { background-color: rgba(255, 255, 255, 0.92); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LIQUID GLASS v3 · verre sur les sections claires (À propos, KNI·FD Academy,
+   Compétences, Citations, focus Accueil) : halos colorés derrière le givre
+   ═══════════════════════════════════════════════════════════════════════ */
+.about, .academy, .skills, .home-focus, .quotes {
+  background-image:
+    radial-gradient(34% 30% at 86% 6%, rgba(61, 214, 198, 0.34), transparent 68%),
+    radial-gradient(30% 28% at 8% 24%, rgba(255, 122, 26, 0.22), transparent 68%),
+    radial-gradient(38% 34% at 72% 86%, rgba(61, 214, 198, 0.24), transparent 70%),
+    radial-gradient(30% 30% at 24% 78%, rgba(255, 122, 26, 0.18), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(242, 244, 248, 0) 40%);
+}
+
+/* Cartes et panneaux clairs : givre plus translucide + reflets multicouches */
+.role-card,
+.course-card,
+.skill-card,
+.focus-card,
+.card--method,
+.card:not(.card--now),
+.contact__form-wrap {
+  background-color: rgba(255, 255, 255, 0.42);
+  background-image:
+    radial-gradient(130% 100% at 6% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 38%, rgba(242, 244, 248, 0.38) 72%, rgba(61, 214, 198, 0.16) 100%);
+  border-color: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(30px) saturate(210%);
+  backdrop-filter: blur(30px) saturate(210%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -30px 44px -34px rgba(61, 214, 198, 0.34),
+    0 24px 52px rgba(11, 24, 51, 0.16),
+    0 2px 12px rgba(61, 214, 198, 0.1);
+}
+.role-card:hover,
+.course-card:hover,
+.skill-card:hover,
+.focus-card:hover,
+.card--method:hover {
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -30px 44px -34px rgba(61, 214, 198, 0.44),
+    0 28px 60px rgba(11, 24, 51, 0.2),
+    0 0 0 1px rgba(61, 214, 198, 0.18);
+}
+
+/* Portrait À propos : cadre en verre et voile spéculaire */
+.about__portrait-frame {
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    0 26px 56px rgba(11, 24, 51, 0.2),
+    0 2px 14px rgba(61, 214, 198, 0.12);
+}
+.about__portrait-frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 26%, rgba(255, 255, 255, 0) 46%, rgba(61, 214, 198, 0.08) 100%);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Bandeau « Une question sur le bon parcours ? » de KNI·FD Academy : verre Nuit */
+.academy__note {
+  background-color: rgba(11, 24, 51, 0.78);
+  background-image:
+    radial-gradient(120% 90% at 8% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 42%, rgba(61, 214, 198, 0.12) 100%);
+  border: 1px solid rgba(242, 244, 248, 0.2);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -24px 40px -30px rgba(61, 214, 198, 0.32),
+    0 24px 52px rgba(4, 10, 24, 0.32);
+}
+
+/* Onglet Citations actif : surbrillance de verre discrète */
+.quote-tab {
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+.quote-tab.is-active {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.14));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Repli sans backdrop-filter pour le verre clair v3 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .role-card, .course-card, .skill-card, .focus-card, .card--method, .card:not(.card--now), .contact__form-wrap { background-color: rgba(255, 255, 255, 0.93); }
+  .academy__note { background-color: rgba(11, 24, 51, 0.95); }
 }

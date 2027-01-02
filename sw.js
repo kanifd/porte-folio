@@ -2,7 +2,7 @@
    - Navigations : réseau d'abord, repli sur le cache hors ligne.
    - Ressources statiques : cache immédiat + rafraîchissement en arrière-plan.
    - Mettre à jour CACHE_VERSION à chaque déploiement pour purger l'ancien cache. */
-const CACHE_VERSION = 'knifd-portfolio-v5';
+const CACHE_VERSION = 'knifd-portfolio-v6';
 
 const PRECACHE = [
   './index.html',
